@@ -100,3 +100,21 @@ export function fraseDoRemedio(med) {
 function primeiraMaiuscula(t) {
   return t.charAt(0).toUpperCase() + t.slice(1)
 }
+
+const compacto = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '')
+
+// "Losartana 50 mg", sem repetir a dosagem quando ela já está no nome ("Soro fisiológico 0,9%").
+export function nomeComDose(m) {
+  return m.dosagem && !compacto(m.nome).includes(compacto(m.dosagem)) ? `${m.nome} ${m.dosagem}` : m.nome
+}
+
+// Horas reais da receita que não são a hora de referência do momento: { janta: '18h' }.
+export function horasForaDaFaixa(med) {
+  const fora = {}
+  for (const h of med.horarios || []) {
+    const p = periodoDe(h)
+    const referencia = `${p.hora.replace('h', '').padStart(2, '0')}:00`
+    if (h !== referencia) fora[p.id] = fora[p.id] ? `${fora[p.id]} e ${horaCurta(h)}` : horaCurta(h)
+  }
+  return fora
+}

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Pilula from './Pilula'
 import Icone from './Icone'
 import { corDoIndice, gerarId } from '../lib/cores'
-import { ordemDoDia, DIAS_SEMANA, fraseDoRemedio, horaCurta, ritmo } from '../lib/horarios'
+import { ordemDoDia, DIAS_SEMANA, fraseDoRemedio, horaCurta, ritmo, nomeComDose } from '../lib/horarios'
 import { contaDaReceita, dadosFaltando } from '../lib/contaReceita'
 import { falar, falaDisponivel } from '../lib/fala'
 
@@ -34,8 +34,6 @@ const juntarNem = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} nem ${l.a
 const juntar = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l[0] || '')
 const primeiraMaiuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 const semAcento = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '')
-// Não repete a dosagem quando ela já está no nome ("Soro fisiológico 0,9%").
-const nomeComDose = (m) => (m.dosagem && !semAcento(m.nome).includes(semAcento(m.dosagem)) ? `${m.nome} ${m.dosagem}` : m.nome)
 
 // "1 cápsula às 6h, 14h e 22h, por 7 dias"
 function Frase({ m }) {

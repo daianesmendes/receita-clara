@@ -382,3 +382,4 @@ main.inicio-cheia { max-width: none; padding: 0; }
   .botao:hover { background: #fff; }
   .botao-primario:hover { background: var(--tinta); }
 }
+.mm-hora-real { font-weight: 800; opacity: 1; text-decoration: underline; text-underline-offset: 4px; }

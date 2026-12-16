@@ -1,6 +1,7 @@
 // Testes da comparação do "Me Mostra". Uso: npm test
 import assert from 'node:assert/strict'
 import { compararDemonstracao, conferirRemedio, quandoTomar, resumoDoRemedio } from '../src/lib/meMostra.js'
+import { horasForaDaFaixa, nomeComDose } from '../src/lib/horarios.js'
 
 const losartana = { id: 'l', nome: 'Losartana', horarios: ['08:00', '20:00'], se_necessario: false }
 const sinva = { id: 's', nome: 'Sinvastatina', horarios: ['22:00'], se_necessario: false }
@@ -61,6 +62,16 @@ teste('horário fora da faixa: mostra a hora real, sem arredondar', () => {
 teste('resumo depois de acertar', () => {
   assert.equal(resumoDoRemedio({ ...losartana, uso_continuo: true }), 'Duas vezes por dia, todos os dias, sem parar.')
   assert.equal(resumoDoRemedio({ id: 'a', nome: 'A', horarios: ['06:00', '14:00', '22:00'], duracao_dias: 7 }), 'Três vezes por dia, por 7 dias.')
+})
+
+teste('faixa mostra a hora real quando a receita foge da referência', () => {
+  assert.deepEqual(horasForaDaFaixa({ horarios: ['06:00', '12:00', '18:00'] }), { janta: '18h' })
+  assert.deepEqual(horasForaDaFaixa({ horarios: ['08:00', '20:00'] }), {})
+  assert.deepEqual(horasForaDaFaixa({ horarios: ['07:00'] }), { acordar: '7h' })
+})
+teste('nome sem repetir a dosagem', () => {
+  assert.equal(nomeComDose({ nome: 'Soro fisiológico 0,9%', dosagem: '0,9%' }), 'Soro fisiológico 0,9%')
+  assert.equal(nomeComDose({ nome: 'Losartana', dosagem: '50 mg' }), 'Losartana 50 mg')
 })
 
 console.log(`\n${n} testes passaram`)

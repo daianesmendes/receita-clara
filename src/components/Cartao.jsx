@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import Pilula from './Pilula'
 import Icone from './Icone'
-import { PERIODOS, periodoDe, ordemDoDia, comPreposicao, fraseDoRemedio, ritmo, horaCurta } from '../lib/horarios'
+import { PERIODOS, periodoDe, ordemDoDia, comPreposicao, fraseDoRemedio, ritmo, horaCurta, nomeComDose } from '../lib/horarios'
 import { contaDaReceita, dadosFaltando, unidadeDoTexto } from '../lib/contaReceita'
 import { buscarNaFarmaciaPopular, fonteFarmaciaPopular } from '../lib/farmaciaPopular'
 import { falar, pararFala, falaDisponivel } from '../lib/fala'
@@ -191,7 +191,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
               <li key={med.id}>
                 <Pilula forma={med.forma} cor={med.cor} tamanho={44} />
                 <div>
-                  <h3>{med.nome}{med.dosagem && ` ${med.dosagem}`}</h3>
+                  <h3>{nomeComDose(med)}</h3>
                   <p>{frase}</p>
                   {sus && (
                     <p className="ct-gratis">

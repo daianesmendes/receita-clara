@@ -3,6 +3,7 @@ import Pilula from './Pilula'
 import Icone from './Icone'
 import { ZONAS, conferirRemedio, explicarRemedio, resumoDoRemedio } from '../lib/meMostra'
 import { falar, pararFala, falaDisponivel } from '../lib/fala'
+import { nomeComDose, horasForaDaFaixa } from '../lib/horarios'
 
 // Fundo e texto de cada momento (tokens do redesenho).
 const FAIXA = {
@@ -32,6 +33,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
 
   const terminou = indice >= medicamentos.length
   const med = medicamentos[indice]
+  const foraDaFaixa = med ? horasForaDaFaixa(med) : {}
 
   const perguntar = () => falar(`Quando você toma ${med.nome}? Toque na hora do dia. Se toma mais de uma vez, toque em mais de uma.`)
 
@@ -128,7 +130,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
           <Pilula forma={med.forma} cor={med.cor} tamanho={84} />
         </button>
         <div className="mm-titulo">
-          <p className="mm-progresso">Remédio {indice + 1} de {medicamentos.length} · {med.nome}{med.dosagem ? ` ${med.dosagem}` : ''}</p>
+          <p className="mm-progresso">Remédio {indice + 1} de {medicamentos.length} · {nomeComDose(med)}</p>
           <h1 id="mm-pergunta">Quando você toma este?</h1>
         </div>
         {falaDisponivel && (
@@ -140,6 +142,8 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
 
       <div className="mm-faixa">
         {ZONAS.map((z) => {
+          // Hora real da receita quando ela não é a hora de referência do momento (ex.: janta às 18h).
+          const hora = foraDaFaixa[z.id] || z.hora
           const ligado = marcados.includes(z.id)
           const faltou = conferido?.faltou.includes(z.id)
           const sobrou = conferido?.sobrou.includes(z.id)
@@ -152,13 +156,13 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
               className={`mm-momento ${z.id === 'sos' ? 'mm-sos' : ''}`}
               style={{ background: fundo, color: texto }}
               aria-pressed={ligado}
-              aria-label={`${z.rotulo}${z.hora ? `, ${z.hora}` : ''}${faltou ? '. Faltou' : ''}${sobrou ? '. Sobrou' : ''}`}
+              aria-label={`${z.rotulo}${hora ? `, ${hora}` : ''}${faltou ? '. Faltou' : ''}${sobrou ? '. Sobrou' : ''}`}
               onClick={() => alternar(z.id)}
             >
               <Icone nome={z.id} tamanho={z.id === 'sos' ? 32 : 40} />
               <span className="mm-rotulo">
                 {z.rotulo}
-                {z.hora && <span className="mm-hora">{z.hora}</span>}
+                {hora && <span className={`mm-hora ${foraDaFaixa[z.id] ? 'mm-hora-real' : ''}`}>{hora}</span>}
               </span>
               {faltou && <span className="mm-marca">Faltou</span>}
               {sobrou && <span className="mm-marca">Sobrou</span>}

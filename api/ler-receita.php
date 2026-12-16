@@ -103,6 +103,9 @@ function limparResultado(array $r): array
         ));
         sort($horarios);
         $seNecessario = (bool) ($m['se_necessario'] ?? false);
+        if ($seNecessario) {
+            $horarios = []; // "se precisar" não tem horário fixo
+        }
         $confianca = in_array($m['confianca'] ?? '', ['alta', 'media', 'baixa'], true) ? $m['confianca'] : 'baixa';
         $motivo = trim((string) ($m['motivo_duvida'] ?? ''));
         // Regras de segurança: dúvida escrita ou horário faltando nunca aparecem como "leitura clara".
