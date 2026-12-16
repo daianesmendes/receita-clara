@@ -29,6 +29,8 @@ const novoRemedio = (i) => ({
   confianca: 'alta', motivo_duvida: '', trecho_original: '', cor: corDoIndice(i), manual: true,
 })
 
+// "não diz X nem Y": numa frase negativa, a lista termina com "nem".
+const juntarNem = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} nem ${l.at(-1)}` : l[0] || '')
 const juntar = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l[0] || '')
 const primeiraMaiuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 const semAcento = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '')
@@ -144,7 +146,7 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
                 <Frase m={m} />
                 {conta && <p className={conta.bate ? 'cf-conta' : 'cf-aviso'}>{conta.texto}</p>}
                 {duvida && m.motivo_duvida && <p className="cf-aviso">A leitura ficou em dúvida: {m.motivo_duvida}</p>}
-                {falta.length > 0 && <p className="cf-aviso">A receita não diz {juntar(falta)}.</p>}
+                {falta.length > 0 && <p className="cf-aviso">A receita não diz {juntarNem(falta)}.</p>}
 
                 {aberto && (
                   <div className="cf-campos">

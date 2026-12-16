@@ -38,7 +38,7 @@ teste('não faz a conta: uso contínuo, "se precisar", dado faltando ou unidade 
   assert.equal(contaDaReceita({ ...ok, intervalo_dias: 7 }), null)
 })
 teste('avisa o que falta, sem inventar', () => {
-  assert.deepEqual(dadosFaltando({ quantidade_por_dose: '', horarios: ['08:00', '14:00', '20:00'], duracao_dias: 0 }), ['a quantidade', 'por quantos dias'])
+  assert.deepEqual(dadosFaltando({ quantidade_por_dose: '', horarios: ['08:00', '14:00', '20:00'], duracao_dias: 0 }), ['quanto usar de cada vez', 'por quantos dias'])
   assert.deepEqual(dadosFaltando({ quantidade_por_dose: '1 cp', horarios: ['08:00'], uso_continuo: true }), [])
   assert.deepEqual(dadosFaltando({ quantidade_por_dose: '1 cp', horarios: [], se_necessario: true }), [])
 })

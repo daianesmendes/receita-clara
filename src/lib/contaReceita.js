@@ -61,7 +61,7 @@ export function contaDaReceita(med) {
 /** O que falta na receita e precisa de aviso. Nunca inventa o valor. */
 export function dadosFaltando(med) {
   const falta = []
-  if (!normalizar(med.quantidade_por_dose)) falta.push('a quantidade')
+  if (!normalizar(med.quantidade_por_dose)) falta.push('quanto usar de cada vez')
   if (!med.se_necessario && !med.uso_continuo && !med.duracao_dias) falta.push('por quantos dias')
   if (!med.se_necessario && !med.horarios?.length) falta.push('os horários')
   return falta
