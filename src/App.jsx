@@ -6,6 +6,7 @@ import MeMostra from './components/MeMostra'
 import { lerReceita } from './lib/api'
 import { prepararImagem } from './lib/imagem'
 import { decodificarCartao } from './lib/compartilhar'
+import { leituraSalva } from './lib/exemplosSalvos'
 import { corDoIndice, gerarId } from './lib/cores'
 import './App.css'
 
@@ -45,29 +46,40 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [etapa])
 
-  const ler = async (preparar) => {
+  // reserva: leitura salva usada se a API falhar (só nas receitas de exemplo).
+  const ler = async (preparar, reserva) => {
     setErro('')
     setMensagem(0)
     setEtapa('lendo')
-    try {
-      const corpo = await preparar()
-      const r = await lerReceita(corpo)
-      setResultado({ ...r, medicamentos: comIdECor(r.medicamentos) })
+    const mostrar = (r, extra = {}) => {
+      setResultado({ ...r, ...extra, medicamentos: comIdECor(r.medicamentos) })
       setConferidoPor(null)
       setDemonstracao(null)
       setEtapa('conferir')
+    }
+    try {
+      const corpo = await preparar()
+      mostrar(await lerReceita(corpo))
     } catch (e) {
+      const salva = reserva?.()
+      if (salva) {
+        mostrar(salva, { modoDemonstracao: true })
+        return
+      }
       setErro(e.message)
       setEtapa('inicio')
     }
   }
 
   const lerImagem = (fonte) =>
-    ler(async () => {
-      const img = await prepararImagem(fonte)
-      setPrevia(img.previa)
-      return { imagem: img.base64, tipo: img.tipo }
-    })
+    ler(
+      async () => {
+        const img = await prepararImagem(fonte)
+        setPrevia(img.previa)
+        return { imagem: img.base64, tipo: img.tipo }
+      },
+      () => (typeof fonte === 'string' ? leituraSalva(fonte) : null),
+    )
 
   const lerTexto = (texto) =>
     ler(async () => {

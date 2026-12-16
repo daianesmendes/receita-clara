@@ -42,6 +42,12 @@ export default function Conferir({ resultado, previa, conferidoInicial, onConfir
         Compare com a receita e corrija o que for preciso. Use 🔊 para ouvir como o app entendeu cada remédio.
       </p>
 
+      {resultado.modoDemonstracao && (
+        <div className="alerta alerta-info">
+          📦 <strong>Modo demonstração:</strong> o serviço de leitura não respondeu agora, então mostramos uma leitura
+          que a IA já tinha feito desta receita de exemplo. Com uma receita nova, tente de novo em instantes.
+        </div>
+      )}
       {!resultado.eh_receita && (
         <div className="alerta alerta-erro">Essa imagem não parece uma receita médica. Tente outra foto.</div>
       )}

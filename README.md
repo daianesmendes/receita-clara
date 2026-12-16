@@ -1,58 +1,88 @@
 # 💊 Receita Clara
 
-**Transforma uma receita médica em algo que qualquer pessoa consegue seguir, mesmo quem não lê bem.**
+**Toda consulta termina com "entendeu?". Aqui, a pergunta é "me mostra?".**
 
-Projeto para o 1º Hackathon Tech Girls · tema Saúde Pública.
+Uma ferramenta para agentes de saúde, farmacêuticos e famílias garantirem que a pessoa entendeu como tomar os remédios, mesmo quem não lê bem. A IA lê a receita, quem lê bem confere, e a própria pessoa **mostra** como vai tomar, arrastando os remédios para a hora do dia. O app aponta onde houve confusão, e ela leva para casa um cartão com desenhos, voz e QR code.
+
+Projeto individual para o 1º Hackathon Tech Girls · tema Saúde Pública. **Todos os dados são fictícios.**
+
+- 🌐 App no ar: _(link da HostGator, em breve)_
+- 📊 Como medimos a qualidade: página `/avaliacao.html` do app no ar
+
+---
 
 ## O problema
 
-- Cerca de 3 em cada 10 brasileiros são analfabetos funcionais (INAF). Muita gente sai da UBS com uma receita que não consegue entender.
-- Idosos que tomam vários remédios confundem horários e doses. Pela OMS, perto de metade dos pacientes crônicos não segue o tratamento como foi prescrito, e isso volta para o SUS como internação evitável.
-- Muita gente compra remédio que poderia pegar **de graça** pela Farmácia Popular, por não saber que tem esse direito.
+- **51,1% de 227 idosos** atendidos na atenção primária em Belo Horizonte não compreendiam bem os próprios remédios (nome, dose, frequência, cuidados). Escolaridade baixa e depender de ajuda para tomar os remédios estavam associadas a essa falta de compreensão. ([Pinto et al., Ciência & Saúde Coletiva](https://scielo.br/j/csc/a/4nf4VVSkNMJF7ghy3CXNnnd/?lang=en))
+- **29% dos brasileiros de 15 a 64 anos são analfabetos funcionais**, o mesmo patamar de 2018. ([Inaf 2024, via UNICEF](https://www.unicef.org/brazil/comunicados-de-imprensa/analfabetismo-funcional-nao-apresenta-melhora-e-alcanca-29-por-cento-dos-brasileiros-mesmo-patamar-de-2018-aponta-novo-levantamento-do-inaf))
+- No fim da consulta, a pergunta costuma ser "entendeu?". Muita gente responde "entendi" por vergonha e erra o remédio em casa.
+
+## A ideia: do "entendeu?" ao "me mostra"
+
+Pedir que o paciente explique ou demonstre o que entendeu é uma técnica conhecida na área da saúde, o *teach-back*. O Receita Clara transforma isso em algo que dá para fazer em 1 ou 2 minutos, sem a pessoa precisar ler.
+
+| Quem confere (lê bem) | Quem usa o cartão (pode não ler) |
+|---|---|
+| Agente comunitário de saúde, na visita | Família atendida pela UBS |
+| Farmacêutico(a), na entrega do remédio | Quem retira na Farmácia Popular |
+| Filho, neta, vizinha, cuidador(a) | Idoso que toma vários remédios |
 
 ## Como funciona
 
-1. A pessoa (ou um familiar, ou o agente comunitário de saúde) fotografa a receita ou digita o que está escrito.
-2. A IA lê a receita e separa remédio, dose, frequência, duração e orientações.
-3. **A pessoa confere e corrige tudo** numa tela de revisão. Itens difíceis de ler aparecem destacados.
-4. O app gera:
-   - um **cartão por período do dia** (☀️ manhã, 🍽️ almoço, 🌙 noite…) com desenho e cor de cada remédio, pronto para imprimir;
-   - **áudio em português simples**, pela voz do próprio navegador;
-   - o aviso **"Pode ser de graça"** quando o remédio está na lista da Farmácia Popular;
-   - um **QR code / link** para a família ver o mesmo cartão no celular;
-   - **lembretes** no app de agenda do celular (arquivo .ics).
+1. **Fotografe a receita**, cole o texto ou preencha à mão.
+2. **A IA lê** e separa remédio, dose, quantas vezes ao dia, intervalo de dias, duração e orientações. Ela só transcreve: não sugere, troca nem corrige dose.
+3. **Quem lê bem confere**, com a foto ao lado. Itens duvidosos aparecem em amarelo ou vermelho, e um botão 🔊 lê como o app entendeu cada remédio. A pessoa escolhe quem conferiu: familiar, farmacêutico(a), agente de saúde ou a própria pessoa.
+4. **Me Mostra:** a pessoa arrasta cada remédio para Manhã, Almoço, Tarde, Noite, Hora de dormir ou "Só quando precisar". Também dá para tocar no remédio e depois tocar no horário. O app compara com a receita e aponta a confusão ("Colocou a losartana de manhã, mas é à noite"). Quem acompanha reexplica só aquilo.
+5. **Cartão para levar:** remédios agrupados por período do dia, com desenho e cor de cada um, frases simples, áudio, **QR code impresso** (a família aponta o celular e ouve a orientação) e lembretes no app de agenda do celular. O cartão mostra quem conferiu e se a pessoa demonstrou que entendeu.
 
-## Cuidados com segurança e privacidade
+**E se não houver quem confira?** O cartão sai com o selo "⚠️ Ainda não conferido". Na farmácia, o farmacêutico aponta a câmera para o QR code, toca em "Sou profissional de saúde: conferir agora" e confirma. O cartão passa a mostrar "✅ Conferido por farmacêutico(a)".
 
-- A IA **só transcreve**. Ela não sugere, troca nem corrige dose. As frases do cartão são montadas por código, a partir do que a pessoa conferiu.
+Quando o remédio está na lista da Farmácia Popular, o cartão avisa: **"Pode ser gratuito… pergunte se há estoque"**, com a data da lista consultada.
+
+## Trabalhos relacionados
+
+O **[Cuidado para Todos](https://site.cff.org.br/noticia/Noticias-gerais/07/05/2026/plataforma-gratuita-cria-receitas-ilustradas-para-pacientes-com-baixa-alfabetizacao)** é uma plataforma gratuita, criada em Pernambuco e já usada em unidades de saúde de vários estados, em que o profissional monta receitas ilustradas para pacientes com baixa alfabetização. A receita ilustrada já existe, e o Receita Clara se inspira nela.
+
+O que o Receita Clara acrescenta:
+- **verificar se a pessoa entendeu** (Me Mostra), em vez de só entregar a receita ilustrada;
+- **leitura da receita por foto com IA**, para não precisar digitar tudo;
+- **QR code impresso com voz** e o caminho "farmacêutico confere depois";
+- **avaliação pública da leitura**, com gabarito e erros documentados.
+
+## Segurança e privacidade
+
+- **A IA não decide nada sozinha.** Ela só transcreve, e uma pessoa que lê bem confere. As frases do cartão e a comparação do Me Mostra são montadas por regras simples, sem IA, e têm testes automáticos (`npm test`).
+- **Na dúvida, o app avisa.** Se a IA escrever qualquer dúvida, ou se faltar horário, o servidor nunca marca o item como "leitura clara".
+- **Sem banco de dados.** O app não guarda a foto. O cartão compartilhado vai inteiro dentro do link (depois do `#`), que nunca chega ao servidor.
 - Nome do paciente, do médico, CRM e CPF **não são extraídos**.
-- O app não tem banco de dados: a foto não é guardada, e o cartão compartilhado fica inteiro dentro do link.
-- Aviso fixo: o cartão não substitui médico, farmacêutico ou bula.
-- Todas as receitas de exemplo são **fictícias**.
+- A chave da API fica no servidor, fora do `public_html` e fora do GitHub. Há limite de leituras por pessoa por hora.
+- Aviso fixo: o cartão não substitui médico, farmacêutico ou bula. Emergência: 192 (SAMU).
 
-## Como medimos a qualidade
+## Como medimos a qualidade da leitura
 
-A página [`/avaliacao.html`](avaliacao.html) mostra o resultado de 16 receitas fictícias com gabarito, das fáceis às difíceis: digitada, escrita à mão, pediátrica, idoso com 6 remédios, foto torta e desfocada, letra a lápis apagada, foto escura, foto cortada no meio, dose riscada e corrigida, só nomes comerciais, meio comprimido, remédio semanal e de dia sim, dia não, siglas médicas (SL, SN) e uma foto que não é receita.
+A página `/avaliacao.html` mostra o resultado de **16 receitas fictícias com gabarito**: digitada, escrita à mão, pediátrica, idoso com 6 remédios, foto torta e desfocada, letra a lápis apagada, foto escura, foto cortada no meio, dose riscada e corrigida, só nomes comerciais, meio comprimido, remédio semanal e de dia sim, dia não, siglas médicas (SL, SN) e uma foto que não é receita.
 
-Para cada remédio conferimos se foi encontrado, a dosagem, quantas vezes ao dia e a duração; quando a receita pede, também o princípio ativo a partir da marca, a quantidade por dose, o intervalo de dias, o dia da semana e a orientação de uso. Também contamos:
+Para cada remédio conferimos se foi encontrado, a dosagem, quantas vezes ao dia e a duração. Quando a receita pede, também o princípio ativo a partir da marca, a quantidade por dose, o intervalo de dias, o dia da semana e a orientação de uso. Contamos ainda:
 - **remédios inventados:** a IA listou algo que não está na receita;
 - **erros sem aviso:** a IA errou e marcou a leitura como clara, ou deixou um remédio de fora. É o pior tipo de erro, e o número que queremos em zero.
 
-**Resultado atual:** 16 receitas, 169 de 169 itens conferidos certos, 40 de 40 remédios encontrados, 0 inventados e 0 erros sem aviso.
+**Resultado atual:** 169 de 169 itens certos, 40 de 40 remédios encontrados, 0 inventados e 0 erros sem aviso.
 
 **O que a avaliação revelou e corrigimos:**
-1. Remédio de "1 vez por semana" e "dia sim, dia não" virava diário no cartão, sem aviso. O app agora entende o intervalo de dias e o dia da semana.
-2. Na foto cortada, a IA percebia o corte, mas marcava a leitura como clara ou deixava o remédio de fora. Agora qualquer dúvida derruba a confiança e o item fica destacado para conferir.
-3. O plano gratuito às vezes ficava sobrecarregado. O servidor tenta de novo sozinho.
+1. **Remédio semanal virava diário.** Com "1 vez por semana" e "dia sim, dia não", o cartão mandava tomar todo dia, sem aviso. O app agora entende o intervalo de dias e o dia da semana, e avisa "não é todo dia".
+2. **Foto cortada.** A IA percebia o corte, mas marcava a leitura como clara ou deixava o remédio de fora. Agora qualquer dúvida derruba a confiança e o item fica destacado.
+3. **Serviço gratuito sobrecarregado.** O servidor tenta de novo sozinho. Se mesmo assim a leitura falhar, as receitas de exemplo abrem em **modo demonstração**, com uma leitura salva, para a demo nunca parar.
 
-Para rodar de novo: `npm run dev`, abra `/avaliacao.html` e clique em "Rodar avaliação". O resultado é salvo em `src/avaliacao/resultados.json`. O gabarito fica em `src/avaliacao/casos.json`, e as imagens são geradas com `npm run gerar-receitas`.
+**Limite honesto:** as imagens de teste são geradas por computador, mais limpas que uma foto de celular de verdade. Fotos reais estão nos próximos passos.
+
+Para rodar de novo: `npm run dev`, abra `/avaliacao.html` e clique em "Rodar avaliação". O gabarito fica em `src/avaliacao/casos.json`, e as imagens são geradas com `npm run gerar-receitas`.
 
 ## Tecnologias
 
 - **Front:** React + Vite (gera arquivos estáticos)
-- **Back:** um endpoint PHP (`api/ler-receita.php`), sem banco de dados
-- **IA:** Google Gemini (plano gratuito do Google AI Studio) com leitura de imagem e saída estruturada em JSON (JSON Schema). O mesmo endpoint também funciona com o Claude, da Anthropic: basta trocar `provedor` no `config.php`
-- **No navegador:** Web Speech API (voz), `qrcode.react` (QR code), canvas (reduz a foto antes de enviar), geração de .ics
+- **Back:** um endpoint PHP (`api/ler-receita.php`), sem banco de dados, rodando em hospedagem compartilhada (HostGator)
+- **IA:** Google Gemini (plano gratuito do Google AI Studio), com leitura de imagem e saída estruturada em JSON Schema. O mesmo endpoint também funciona com o Claude, da Anthropic: basta trocar `provedor` no `config.php`
+- **No navegador:** Web Speech API (voz), `qrcode.react` (QR code), arrastar com Pointer Events (dedo e mouse), canvas (reduz a foto antes de enviar), geração de .ics (lembretes)
 - **Dados:** lista de medicamentos da Farmácia Popular em JSON (`src/data/farmacia-popular.json`)
 
 ## Rodar localmente
@@ -64,6 +94,7 @@ npm install
 cp api/config.example.php api/config.php   # e coloque a sua chave gratuita do Gemini
 php -S localhost:8000 -t .                  # terminal 1: API
 npm run dev                                 # terminal 2: front (proxy /api -> :8000)
+npm test                                    # testes do Me Mostra
 ```
 
 ## Publicar na HostGator (hospedagem compartilhada)
@@ -74,10 +105,11 @@ npm run dev                                 # terminal 2: front (proxy /api -> :
 4. Crie `/home/SEU_USUARIO/receita-clara-config.php` (fora do `public_html`) a partir de `api/config.example.php`, com a sua chave.
 5. No cPanel: PHP 8.1 ou mais novo e SSL (AutoSSL) ativado. A câmera do celular só abre com HTTPS.
 
-## Limitações conhecidas
+## Limitações e próximos passos
 
-- No plano gratuito do Gemini, o Google pode usar o conteúdo enviado para melhorar os produtos dele. Por isso o projeto usa só dados fictícios; para uso real, seria preciso o plano pago.
-- O plano gratuito tem limite de pedidos por minuto e por dia. Se passar do limite, o app pede para tentar de novo em instantes.
-
-- Letra manuscrita muito difícil pode ser lida errado. Por isso a conferência é obrigatória.
-- A lista da Farmácia Popular é de referência: a dosagem e a disponibilidade devem ser confirmadas na farmácia.
+- **Fotos reais:** incluir na avaliação fotos de celular (luz ruim, papel amassado, ângulo torto).
+- **Teste com pessoas:** validar o Me Mostra com idosos e cuidadores, principalmente o arrastar no celular.
+- **Letra manuscrita difícil** pode ser lida errado, e a IA pode confundir remédios de nome parecido. Por isso a conferência por quem lê bem é obrigatória, com a foto ao lado.
+- **Plano gratuito do Gemini:** o Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.
+- **Lista da Farmácia Popular:** é uma lista de referência. Estar na lista não garante estoque: a dosagem e a disponibilidade devem ser confirmadas na farmácia ou na UBS.
+- **Remédio com doses diferentes ao longo do dia** (ex.: insulina com 10 UI de manhã e 6 UI à noite) ainda aparece com uma única quantidade por dose.
