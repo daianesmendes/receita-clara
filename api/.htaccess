@@ -1,0 +1,6 @@
+# Só o endpoint público pode ser acessado pela web
+Options -Indexes
+<FilesMatch "^(config\.php|config\.example\.php|prompt\.php|composer\.(json|lock))$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/api/vendor/

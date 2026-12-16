@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  <defs>
+    <filter id="g"><feGaussianBlur stdDeviation="1.3"/></filter>
+    <radialGradient id="sombra" cx=".35" cy=".3" r=".9">
+      <stop offset="0" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".62"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="1250" fill="#2b241d"/>
+  <g transform="translate(95 80) rotate(-5 410 550)" filter="url(#g)">
+  <defs></defs>
+  <rect width="820" height="1100" fill="#fbf8ef"/>
+  <g stroke="#c9d7e8" stroke-width="1.5"><line x1="0" y1="300" x2="820" y2="300"/><line x1="0" y1="360" x2="820" y2="360"/><line x1="0" y1="420" x2="820" y2="420"/><line x1="0" y1="480" x2="820" y2="480"/><line x1="0" y1="540" x2="820" y2="540"/><line x1="0" y1="600" x2="820" y2="600"/><line x1="0" y1="660" x2="820" y2="660"/><line x1="0" y1="720" x2="820" y2="720"/><line x1="0" y1="780" x2="820" y2="780"/><line x1="0" y1="840" x2="820" y2="840"/><line x1="0" y1="900" x2="820" y2="900"/></g>
+  <g font-family="Georgia, serif" fill="#334">
+    <text x="410" y="80" font-size="24" text-anchor="middle" font-weight="bold">Pronto Atendimento Exemplo</text>
+    <text x="410" y="110" font-size="16" text-anchor="middle">Plantão · Documento de demonstração</text>
+    <line x1="60" y1="135" x2="760" y2="135" stroke="#334" stroke-width="1.5"/>
+  </g>
+  <g font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Snell Roundhand', cursive" fill="#24305e" opacity="1" transform="rotate(-1.5 410 550)">
+    <text x="70" y="220" font-size="28">Paciente: Rafael Exemplo (fictício)</text>
+    <text x="70" y="352" font-size="30">Uso oral</text>
+    <text x="70" y="412" font-size="30">1. Azitromicina 500mg ——— 3 cp</text>
+    <text x="120" y="472" font-size="30">1 cp ao dia por 3 dias</text>
+    <text x="70" y="532" font-size="30">2. Ibuprofeno 400mg ——— 15 cp</text>
+    <text x="120" y="592" font-size="30">1 cp de 8/8h por 5 dias, após comer</text>
+    <text x="480" y="960" font-size="40">Assinatura</text>
+  </g>
+  <text x="410" y="1060" font-family="Arial, sans-serif" font-size="14" fill="#888" text-anchor="middle">EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO · RECEITA CLARA</text></g>
+  <rect width="1000" height="1250" fill="url(#sombra)"/>
+</svg>

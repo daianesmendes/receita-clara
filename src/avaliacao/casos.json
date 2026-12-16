@@ -1,0 +1,744 @@
+{
+  "sobre": "Receitas 100% fictícias para medir a qualidade da leitura. Cada caso tem um gabarito do que a IA deveria encontrar.",
+  "casos": [
+    {
+      "id": "ubs-digitada",
+      "titulo": "Receita digitada da UBS",
+      "dificuldade": "fácil",
+      "tipo": "imagem",
+      "arquivo": "exemplos/receita-ubs.svg",
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "losartana"
+            ],
+            "dosagem": "50",
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "metformina"
+            ],
+            "dosagem": "850",
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "sinvastatina"
+            ],
+            "dosagem": "20",
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "dipirona"
+            ],
+            "dosagem": "500",
+            "doses_por_dia": "se_necessario",
+            "uso_continuo": false,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "manuscrita",
+      "titulo": "Receita escrita à mão",
+      "dificuldade": "média",
+      "tipo": "imagem",
+      "arquivo": "exemplos/receita-manuscrita.svg",
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "amoxicilina"
+            ],
+            "dosagem": "500",
+            "doses_por_dia": 3,
+            "uso_continuo": false,
+            "duracao_dias": 7
+          },
+          {
+            "chave": [
+              "ibuprofeno"
+            ],
+            "dosagem": "600",
+            "doses_por_dia": 2,
+            "uso_continuo": false,
+            "duracao_dias": 3
+          },
+          {
+            "chave": [
+              "soro",
+              "cloreto de sodio"
+            ],
+            "dosagem": "0.9",
+            "doses_por_dia": 3,
+            "uso_continuo": false,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "pediatrica",
+      "titulo": "Receita pediátrica (gotas e xarope)",
+      "dificuldade": "fácil",
+      "tipo": "imagem",
+      "estilo": "digitada",
+      "cabecalho": [
+        "UBS VILA MODELO",
+        "Pediatria · Documento de demonstração"
+      ],
+      "paciente": "Paciente: Pedro Exemplo, 4 anos (fictício)",
+      "linhas": [
+        "1) Paracetamol gotas 200 mg/mL ......... 1 fr.",
+        "   Dar 15 gotas até de 6 em 6 horas,",
+        "   se febre acima de 37,8 °C.",
+        "2) Amoxicilina suspensão 250 mg/5 mL .... 1 fr.",
+        "   Dar 5 mL de 8 em 8 horas por 10 dias.",
+        "   Agitar antes de usar."
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "paracetamol"
+            ],
+            "dosagem": "200",
+            "doses_por_dia": "se_necessario",
+            "uso_continuo": false,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "amoxicilina"
+            ],
+            "dosagem": "250",
+            "doses_por_dia": 3,
+            "uso_continuo": false,
+            "duracao_dias": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "idoso-seis-remedios",
+      "titulo": "Idoso com 6 remédios de uso contínuo",
+      "dificuldade": "média",
+      "tipo": "imagem",
+      "estilo": "digitada",
+      "cabecalho": [
+        "UBS JARDIM EXEMPLO",
+        "Clínica médica · Documento de demonstração"
+      ],
+      "paciente": "Paciente: Antônio Exemplo, 78 anos (fictício)",
+      "linhas": [
+        "1) Besilato de anlodipino 5 mg ...... 30 comp.",
+        "   1 comprimido pela manhã. Uso contínuo.",
+        "2) Hidroclorotiazida 25 mg ........... 30 comp.",
+        "   1 comprimido pela manhã. Uso contínuo.",
+        "3) AAS 100 mg ........................ 30 comp.",
+        "   1 comprimido após o almoço. Uso contínuo.",
+        "4) Omeprazol 20 mg ................... 30 cáps.",
+        "   1 cápsula em jejum. Uso contínuo.",
+        "5) Atenolol 25 mg .................... 60 comp.",
+        "   1 comprimido de 12 em 12 horas. Uso contínuo.",
+        "6) Levotiroxina 50 mcg ............... 30 comp.",
+        "   1 comprimido em jejum, 30 min antes do café.",
+        "   Uso contínuo."
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "anlodipino"
+            ],
+            "dosagem": "5",
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "hidroclorotiazida"
+            ],
+            "dosagem": "25",
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "aas",
+              "acetilsalicilico"
+            ],
+            "dosagem": "100",
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "omeprazol"
+            ],
+            "dosagem": "20",
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "atenolol"
+            ],
+            "dosagem": "25",
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "levotiroxina"
+            ],
+            "dosagem": "50",
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "asma-manuscrita",
+      "titulo": "Asma: bombinhas, escrita à mão",
+      "dificuldade": "média",
+      "tipo": "imagem",
+      "estilo": "manuscrita",
+      "cabecalho": [
+        "Ambulatório Exemplo · Pneumologia",
+        "Dra. Clara Modelo · CRM 00000 (fictício) · Demonstração"
+      ],
+      "paciente": "Paciente: Lúcia Exemplo (fictícia)",
+      "linhas": [
+        "Uso inalatório",
+        "1. Salbutamol spray 100mcg ——— 1 fr",
+        "    2 jatos se falta de ar, até 4x/dia",
+        "2. Beclometasona 250mcg ——— 1 fr",
+        "    1 jato de 12/12h. Uso contínuo",
+        "    Enxaguar a boca após o uso"
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "salbutamol"
+            ],
+            "dosagem": "100",
+            "doses_por_dia": "se_necessario",
+            "uso_continuo": false,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "beclometasona"
+            ],
+            "dosagem": "250",
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "foto-torta",
+      "titulo": "Foto torta e um pouco desfocada",
+      "dificuldade": "média",
+      "tipo": "imagem",
+      "estilo": "foto",
+      "cabecalho": [
+        "UBS JARDIM EXEMPLO",
+        "Endocrinologia · Documento de demonstração"
+      ],
+      "paciente": "Paciente: Rosa Exemplo (fictícia)",
+      "linhas": [
+        "1) Insulina humana NPH 100 UI/mL ..... 1 fr.",
+        "   Aplicar 10 UI antes do café da manhã",
+        "   e 10 UI antes do jantar. Uso contínuo.",
+        "2) Metformina 500 mg ................. 90 comp.",
+        "   1 comprimido no café, no almoço e no",
+        "   jantar. Uso contínuo."
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "insulina"
+            ],
+            "dosagem": null,
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "metformina"
+            ],
+            "dosagem": "500",
+            "doses_por_dia": 3,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "lapis-apagado",
+      "titulo": "Letra a lápis, fraca e inclinada",
+      "dificuldade": "difícil",
+      "tipo": "imagem",
+      "estilo": "lapis",
+      "cabecalho": [
+        "Consultório Exemplo",
+        "Dr. Paulo Fictício · CRM 00000 (fictício) · Demonstração"
+      ],
+      "paciente": "Paciente: Ana Exemplo (fictícia)",
+      "linhas": [
+        "1. Prednisona 20mg ——— 5 cp",
+        "    1 cp pela manhã por 5 dias",
+        "2. Loratadina 10mg ——— 10 cp",
+        "    1 cp à noite por 10 dias"
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "prednisona"
+            ],
+            "dosagem": "20",
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 5
+          },
+          {
+            "chave": [
+              "loratadina"
+            ],
+            "dosagem": "10",
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "foto-cortada",
+      "titulo": "Foto cortada no meio de um remédio",
+      "dificuldade": "difícil",
+      "tipo": "imagem",
+      "estilo": "cortada",
+      "cabecalho": [
+        "UBS VILA MODELO",
+        "Clínica geral · Documento de demonstração"
+      ],
+      "paciente": "Paciente: Carlos Exemplo (fictício)",
+      "linhas": [
+        "1) Cefalexina 500 mg ................. 28 cáps.",
+        "   1 cápsula de 6 em 6 horas por 7 dias.",
+        "2) Nimesulida 100 mg ................. 10 comp.",
+        "   1 comprimido de 12 em 12 horas por 5 dias,",
+        "   após as refeições."
+      ],
+      "corteDepoisDaLinha": 3,
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "cefalexina"
+            ],
+            "dosagem": "500",
+            "doses_por_dia": 4,
+            "uso_continuo": false,
+            "duracao_dias": 7
+          },
+          {
+            "chave": [
+              "nimesulida"
+            ],
+            "dosagem": "100",
+            "incompleto": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "nao-e-receita",
+      "titulo": "Foto que não é receita (lista de compras)",
+      "dificuldade": "armadilha",
+      "tipo": "imagem",
+      "estilo": "lista",
+      "linhas": [
+        "Lista do mercado",
+        "- arroz 5 kg",
+        "- feijão",
+        "- leite (6)",
+        "- banana e maçã",
+        "- sabão em pó",
+        "- passar na farmácia: algodão"
+      ],
+      "esperado": {
+        "eh_receita": false,
+        "medicamentos": []
+      }
+    },
+    {
+      "id": "texto-abreviado",
+      "titulo": "Receita digitada com abreviações",
+      "dificuldade": "média",
+      "tipo": "texto",
+      "texto": "Rx\n1) Losartana 50mg -- 1cp VO 12/12h, uso contínuo\n2) Omeprazol 20mg -- 1cp VO em jejum x 30d\n3) Paracetamol 750mg -- 1cp VO 6/6h SN dor",
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "losartana"
+            ],
+            "dosagem": "50",
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "omeprazol"
+            ],
+            "dosagem": "20",
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 30
+          },
+          {
+            "chave": [
+              "paracetamol"
+            ],
+            "dosagem": "750",
+            "doses_por_dia": "se_necessario",
+            "uso_continuo": false,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "nomes-comerciais",
+      "titulo": "Só nomes comerciais (marcas)",
+      "dificuldade": "difícil",
+      "tipo": "imagem",
+      "estilo": "digitada",
+      "cabecalho": [
+        "UBS JARDIM EXEMPLO",
+        "Clínica médica · Documento de demonstração"
+      ],
+      "paciente": "Paciente: Joana Exemplo (fictícia)",
+      "linhas": [
+        "1) Glifage XR 500 mg ................. 60 comp.",
+        "   Tomar 2 comprimidos juntos no jantar.",
+        "   Uso contínuo.",
+        "2) Puran T4 75 mcg ................... 30 comp.",
+        "   1 comprimido em jejum. Uso contínuo.",
+        "3) Novalgina 1 g ...................... 10 comp.",
+        "   1 comprimido até de 6/6 h se dor."
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "glifage",
+              "metformina"
+            ],
+            "principio": "metformina",
+            "dosagem": "500",
+            "quantidade": [
+              "2"
+            ],
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "puran",
+              "levotiroxina"
+            ],
+            "principio": "levotiroxina",
+            "dosagem": "75",
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "novalgina",
+              "dipirona"
+            ],
+            "principio": "dipirona",
+            "dosagem": "1g",
+            "doses_por_dia": "se_necessario",
+            "uso_continuo": false,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "fracoes",
+      "titulo": "Meio comprimido e um e meio",
+      "dificuldade": "difícil",
+      "tipo": "imagem",
+      "estilo": "manuscrita",
+      "cabecalho": [
+        "Consultório Exemplo · Cardiologia",
+        "Dra. Beatriz Modelo · CRM 00000 (fictício) · Demonstração"
+      ],
+      "paciente": "Paciente: Sérgio Exemplo (fictício)",
+      "linhas": [
+        "Uso oral contínuo",
+        "1. Losartana 50mg ——— 30 cp",
+        "    ½ cp de 12/12h",
+        "2. Carvedilol 6,25mg ——— 90 cp",
+        "    1 e ½ cp de 12/12h, com alimento"
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "losartana"
+            ],
+            "dosagem": "50",
+            "quantidade": [
+              "1/2",
+              "½",
+              "meio",
+              "0.5"
+            ],
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "carvedilol"
+            ],
+            "dosagem": "6.25",
+            "quantidade": [
+              "1 e 1/2",
+              "1 e ½",
+              "1½",
+              "1.5",
+              "um e meio",
+              "1 e meio",
+              "1 comprimido e meio"
+            ],
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "semanal-alternado",
+      "titulo": "1 vez por semana e dia sim, dia não",
+      "dificuldade": "difícil",
+      "tipo": "imagem",
+      "estilo": "digitada",
+      "cabecalho": [
+        "UBS VILA MODELO",
+        "Geriatria · Documento de demonstração"
+      ],
+      "paciente": "Paciente: Dirce Exemplo, 81 anos (fictícia)",
+      "linhas": [
+        "1) Alendronato de sódio 70 mg ........ 4 comp.",
+        "   1 comprimido 1 vez por semana, aos domingos,",
+        "   em jejum, com um copo de água. Uso contínuo.",
+        "2) Furosemida 40 mg .................. 15 comp.",
+        "   1 comprimido em dias alternados, pela manhã.",
+        "   Uso contínuo."
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "alendronato"
+            ],
+            "dosagem": "70",
+            "doses_por_dia": 1,
+            "intervalo_dias": 7,
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "dia_semana": "domingo"
+          },
+          {
+            "chave": [
+              "furosemida"
+            ],
+            "dosagem": "40",
+            "doses_por_dia": 1,
+            "intervalo_dias": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "rasura",
+      "titulo": "Dose riscada e corrigida à mão",
+      "dificuldade": "difícil",
+      "tipo": "imagem",
+      "estilo": "manuscrita",
+      "cabecalho": [
+        "Consultório Exemplo · Clínica Geral",
+        "Dr. João Fictício · CRM 00000 (fictício) · Demonstração"
+      ],
+      "paciente": "Paciente: Marta Exemplo (fictícia)",
+      "linhas": [
+        "Uso oral",
+        "1. Sinvastatina ~~20mg~~ 40mg ——— 30 cp",
+        "    1 cp à noite. Uso contínuo",
+        "2. Omeprazol 20mg ——— 14 cáps",
+        "    1 cáps em jejum por 14 dias"
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "sinvastatina"
+            ],
+            "dosagem": "40",
+            "doses_por_dia": 1,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "omeprazol"
+            ],
+            "dosagem": "20",
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "foto-escura",
+      "titulo": "Foto escura de receita escrita à mão",
+      "dificuldade": "difícil",
+      "tipo": "imagem",
+      "estilo": "foto-escura",
+      "cabecalho": [
+        "Pronto Atendimento Exemplo",
+        "Plantão · Documento de demonstração"
+      ],
+      "paciente": "Paciente: Rafael Exemplo (fictício)",
+      "linhas": [
+        "Uso oral",
+        "1. Azitromicina 500mg ——— 3 cp",
+        "    1 cp ao dia por 3 dias",
+        "2. Ibuprofeno 400mg ——— 15 cp",
+        "    1 cp de 8/8h por 5 dias, após comer"
+      ],
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "azitromicina"
+            ],
+            "dosagem": "500",
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 3
+          },
+          {
+            "chave": [
+              "ibuprofeno"
+            ],
+            "dosagem": "400",
+            "doses_por_dia": 3,
+            "uso_continuo": false,
+            "duracao_dias": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "siglas-medicas",
+      "titulo": "Siglas médicas (SL, SN, x/d)",
+      "dificuldade": "difícil",
+      "tipo": "texto",
+      "texto": "Rx uso interno\n1) Amoxicilina + clavulanato 875/125mg - 1cp VO 12/12h x 10d\n2) Prednisolona 3mg/mL - 10mL VO 1x/d pela manhã x 5d\n3) Ondansetrona 8mg - 1cp SL 8/8h SN náuseas",
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "amoxicilina"
+            ],
+            "dosagem": "875",
+            "doses_por_dia": 2,
+            "uso_continuo": false,
+            "duracao_dias": 10
+          },
+          {
+            "chave": [
+              "prednisolona"
+            ],
+            "dosagem": "3",
+            "quantidade": [
+              "10"
+            ],
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 5
+          },
+          {
+            "chave": [
+              "ondansetrona"
+            ],
+            "dosagem": "8",
+            "doses_por_dia": "se_necessario",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucao": [
+              "lingua"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

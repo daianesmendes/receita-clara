@@ -1,0 +1,33 @@
+{
+  "fonte": "Programa Farmácia Popular do Brasil, Ministério da Saúde (gov.br/saude). Desde 14/02/2025 todos os itens da lista são gratuitos.",
+  "aviso": "Lista de referência montada a partir das informações públicas do programa. Confira a dosagem e a disponibilidade na farmácia credenciada antes de comprar.",
+  "atualizadoEm": "2026-12-16",
+  "itens": [
+    { "principio": "losartana", "nome": "Losartana potássica", "indicacao": "Hipertensão" },
+    { "principio": "captopril", "nome": "Captopril", "indicacao": "Hipertensão" },
+    { "principio": "enalapril", "nome": "Maleato de enalapril", "indicacao": "Hipertensão" },
+    { "principio": "atenolol", "nome": "Atenolol", "indicacao": "Hipertensão" },
+    { "principio": "propranolol", "nome": "Cloridrato de propranolol", "indicacao": "Hipertensão" },
+    { "principio": "hidroclorotiazida", "nome": "Hidroclorotiazida", "indicacao": "Hipertensão" },
+    { "principio": "anlodipino", "nome": "Besilato de anlodipino", "indicacao": "Hipertensão" },
+    { "principio": "espironolactona", "nome": "Espironolactona", "indicacao": "Hipertensão" },
+    { "principio": "furosemida", "nome": "Furosemida", "indicacao": "Hipertensão" },
+    { "principio": "metoprolol", "nome": "Succinato de metoprolol", "indicacao": "Hipertensão" },
+    { "principio": "metformina", "nome": "Cloridrato de metformina", "indicacao": "Diabetes" },
+    { "principio": "glibenclamida", "nome": "Glibenclamida", "indicacao": "Diabetes" },
+    { "principio": "insulina", "nome": "Insulina humana (NPH ou regular)", "indicacao": "Diabetes" },
+    { "principio": "dapagliflozina", "nome": "Dapagliflozina", "indicacao": "Diabetes com doença cardiovascular" },
+    { "principio": "salbutamol", "nome": "Sulfato de salbutamol", "indicacao": "Asma" },
+    { "principio": "ipratropio", "nome": "Brometo de ipratrópio", "indicacao": "Asma" },
+    { "principio": "beclometasona", "nome": "Dipropionato de beclometasona", "indicacao": "Asma e rinite" },
+    { "principio": "budesonida", "nome": "Budesonida", "indicacao": "Rinite" },
+    { "principio": "sinvastatina", "nome": "Sinvastatina", "indicacao": "Colesterol alto" },
+    { "principio": "alendronato", "nome": "Alendronato de sódio", "indicacao": "Osteoporose" },
+    { "principio": "levodopa", "nome": "Levodopa + carbidopa ou benserazida", "indicacao": "Doença de Parkinson" },
+    { "principio": "timolol", "nome": "Maleato de timolol (colírio)", "indicacao": "Glaucoma" },
+    { "principio": "latanoprosta", "nome": "Latanoprosta (colírio)", "indicacao": "Glaucoma" },
+    { "principio": "medroxiprogesterona", "nome": "Acetato de medroxiprogesterona", "indicacao": "Anticoncepção" },
+    { "principio": "levonorgestrel", "nome": "Etinilestradiol + levonorgestrel", "indicacao": "Anticoncepção" },
+    { "principio": "noretisterona", "nome": "Noretisterona", "indicacao": "Anticoncepção" }
+  ]
+}

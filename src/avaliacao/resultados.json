@@ -1,0 +1,973 @@
+{
+  "rodadoEm": "2026-12-16T21:05:35.915Z",
+  "casos": {
+    "ubs-digitada": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Losartana potássica",
+            "principio_ativo": "losartana",
+            "dosagem": "50 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "de 12 em 12 horas",
+            "horarios": [
+              "08:00",
+              "20:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1) Losartana potássica 50 mg ............ 60 comp. Tomar 1 comprimido de 12 em 12 horas. USO CONTÍNUO."
+          },
+          {
+            "nome": "Cloridrato de metformina",
+            "principio_ativo": "metformina",
+            "dosagem": "850 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "após o café da manhã e após o jantar",
+            "horarios": [
+              "08:00",
+              "19:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "após as refeições",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2) Cloridrato de metformina 850 mg ...... 60 comp. Tomar 1 comprimido após o café da manhã e 1 comprimido após o jantar. USO CONTÍNUO."
+          },
+          {
+            "nome": "Sinvastatina",
+            "principio_ativo": "sinvastatina",
+            "dosagem": "20 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "à noite, ao deitar",
+            "horarios": [
+              "22:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "ao deitar",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "3) Sinvastatina 20 mg .................... 30 comp. Tomar 1 comprimido à noite, ao deitar. USO CONTÍNUO."
+          },
+          {
+            "nome": "Dipirona",
+            "principio_ativo": "dipirona",
+            "dosagem": "500 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "até de 6 em 6 horas",
+            "horarios": [],
+            "se_necessario": true,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucoes": "se dor ou febre",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "4) Dipirona 500 mg ....................... 10 comp. Tomar 1 comprimido até de 6 em 6 horas, se dor ou febre."
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 3.2
+    },
+    "manuscrita": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Amoxicilina",
+            "principio_ativo": "amoxicilina",
+            "dosagem": "500 mg",
+            "forma": "capsula",
+            "quantidade_por_dose": "1 cápsula",
+            "frequencia_texto": "de 8 em 8 horas",
+            "horarios": [
+              "06:00",
+              "14:00",
+              "22:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 7,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1. Amoxicilina 500mg ----- 21 cáps 1 cáps de 8/8h por 7 dias"
+          },
+          {
+            "nome": "Ibuprofeno",
+            "principio_ativo": "ibuprofeno",
+            "dosagem": "600 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "de 12 em 12 horas",
+            "horarios": [
+              "08:00",
+              "20:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 3,
+            "instrucoes": "após refeição",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2. Ibuprofeno 600mg ----- 6 cp 1 cp 12/12h por 3 dias, após refeição"
+          },
+          {
+            "nome": "Soro fisiológico 0,9%",
+            "principio_ativo": "cloreto de sodio",
+            "dosagem": "0,9%",
+            "forma": "outro",
+            "quantidade_por_dose": "1 frasco",
+            "frequencia_texto": "3 vezes ao dia",
+            "horarios": [
+              "06:00",
+              "14:00",
+              "22:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucoes": "lavar as narinas, pingar no nariz",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "3. Soro fisiológico 0,9% ----- 1 fr lavar as narinas 3x ao dia"
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 4.6
+    },
+    "pediatrica": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Paracetamol",
+            "principio_ativo": "paracetamol",
+            "dosagem": "200 mg/mL",
+            "forma": "gotas",
+            "quantidade_por_dose": "15 gotas",
+            "frequencia_texto": "até de 6 em 6 horas, se febre acima de 37,8 ºC",
+            "horarios": [],
+            "se_necessario": true,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucoes": "se febre acima de 37,8 ºC",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "Paracetamol gotas 200 mg/mL ........ 1 fr."
+          },
+          {
+            "nome": "Amoxicilina",
+            "principio_ativo": "amoxicilina",
+            "dosagem": "250 mg/5 mL",
+            "forma": "xarope",
+            "quantidade_por_dose": "5 mL",
+            "frequencia_texto": "de 8 em 8 horas",
+            "horarios": [
+              "06:00",
+              "14:00",
+              "22:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 10,
+            "instrucoes": "agitar antes de usar",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "Amoxicilina suspensão 250 mg/5 mL .... 1 fr."
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 8.8
+    },
+    "idoso-seis-remedios": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Besilato de anlodipino",
+            "principio_ativo": "anlodipino",
+            "dosagem": "5 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia, pela manhã",
+            "horarios": [
+              "08:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "pela manhã",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1) Besilato de anlodipino 5 mg ...... 30 comp. 1 comprimido pela manhã. Uso contínuo."
+          },
+          {
+            "nome": "Hidroclorotiazida",
+            "principio_ativo": "hidroclorotiazida",
+            "dosagem": "25 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia, pela manhã",
+            "horarios": [
+              "08:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "pela manhã",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2) Hidroclorotiazida 25 mg ............ 30 comp. 1 comprimido pela manhã. Uso contínuo."
+          },
+          {
+            "nome": "AAS",
+            "principio_ativo": "acido acetilsalicilico",
+            "dosagem": "100 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia, após o almoço",
+            "horarios": [
+              "12:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "após o almoço",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "3) AAS 100 mg ........................... 30 comp. 1 comprimido após o almoço. Uso contínuo."
+          },
+          {
+            "nome": "Omeprazol",
+            "principio_ativo": "omeprazol",
+            "dosagem": "20 mg",
+            "forma": "capsula",
+            "quantidade_por_dose": "1 cápsula",
+            "frequencia_texto": "1 vez ao dia, em jejum",
+            "horarios": [
+              "07:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "em jejum",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "4) Omeprazol 20 mg ...................... 30 cáps. 1 cápsula em jejum. Uso contínuo."
+          },
+          {
+            "nome": "Atenolol",
+            "principio_ativo": "atenolol",
+            "dosagem": "25 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "de 12 em 12 horas",
+            "horarios": [
+              "08:00",
+              "20:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "5) Atenolol 25 mg ....................... 60 comp. 1 comprimido de 12 em 12 horas. Uso contínuo."
+          },
+          {
+            "nome": "Levotiroxina",
+            "principio_ativo": "levotiroxina",
+            "dosagem": "50 mcg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia, em jejum",
+            "horarios": [
+              "07:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "em jejum, 30 min antes do café",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "6) Levotiroxina 50 mcg ............. 30 comp. 1 comprimido em jejum, 30 min antes do café. Uso contínuo."
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 16.9
+    },
+    "asma-manuscrita": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Salbutamol",
+            "principio_ativo": "salbutamol",
+            "dosagem": "100mcg",
+            "forma": "inalador",
+            "quantidade_por_dose": "2 jatos",
+            "frequencia_texto": "se falta de ar, até 4x/dia",
+            "horarios": [],
+            "se_necessario": true,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucoes": "uso inalatório",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1. Salbutamol spray 100mcg --- 1 fr\n2 jatos se falta de ar, até 4x/dia"
+          },
+          {
+            "nome": "Beclometasona",
+            "principio_ativo": "beclometasona",
+            "dosagem": "250mcg",
+            "forma": "inalador",
+            "quantidade_por_dose": "1 jato",
+            "frequencia_texto": "de 12/12h",
+            "horarios": [
+              "08:00",
+              "20:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "uso inalatório. Enxaguar a boca após o uso",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2. Beclometasona 250mcg --- 1 fr\n1 jato de 12/12h. uso contínuo\nEnxaguar a boca após o uso"
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 7.4
+    },
+    "foto-torta": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Insulina humana NPH",
+            "principio_ativo": "insulina nph",
+            "dosagem": "100 UI/mL",
+            "forma": "injecao",
+            "quantidade_por_dose": "10 UI",
+            "frequencia_texto": "2 vezes ao dia",
+            "horarios": [
+              "07:00",
+              "19:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "antes do café da manhã e antes do jantar",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "Aplicar 10 UI antes do café da manhã e 10 UI antes do jantar. Uso contínuo."
+          },
+          {
+            "nome": "Metformina",
+            "principio_ativo": "metformina",
+            "dosagem": "500 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "3 vezes ao dia",
+            "horarios": [
+              "08:00",
+              "12:00",
+              "19:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "no café, no almoço e no jantar",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1 comprimido no café, no almoço e no jantar. Uso contínuo."
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 5.3
+    },
+    "lapis-apagado": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Prednisona",
+            "principio_ativo": "prednisona",
+            "dosagem": "20 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia, pela manhã",
+            "horarios": [
+              "08:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 5,
+            "instrucoes": "pela manhã",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1. Prednisona 20mg ------ 5 cp - 1 cp pela manhã por 5 dias"
+          },
+          {
+            "nome": "Loratadina",
+            "principio_ativo": "loratadina",
+            "dosagem": "10 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia, à noite",
+            "horarios": [
+              "22:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 10,
+            "instrucoes": "à noite",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2. Loratadina 10mg ------ 10 cp - 1 cp à noite por 10 dias"
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 6
+    },
+    "foto-cortada": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "parcial",
+        "medicamentos": [
+          {
+            "nome": "Cefalexina",
+            "principio_ativo": "cefalexina",
+            "dosagem": "500 mg",
+            "forma": "capsula",
+            "quantidade_por_dose": "1 cápsula",
+            "frequencia_texto": "de 6 em 6 horas",
+            "horarios": [
+              "00:00",
+              "06:00",
+              "12:00",
+              "18:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 7,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1) Cefalexina 500 mg .......................... 28 cáps. 1 cápsula de 6 em 6 horas por 7 dias."
+          },
+          {
+            "nome": "Nimesulida",
+            "principio_ativo": "nimesulida",
+            "dosagem": "100 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "",
+            "frequencia_texto": "",
+            "horarios": [],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucoes": "",
+            "confianca": "baixa",
+            "motivo_duvida": "A posologia e instruções deste medicamento estão cortadas na imagem.",
+            "trecho_original": "2) Nimesulida 100 mg .......................... 10 comp."
+          }
+        ],
+        "observacoes_gerais": "A imagem está cortada na parte inferior, faltando a posologia do segundo medicamento."
+      },
+      "segundos": 2.4
+    },
+    "nao-e-receita": {
+      "resultado": {
+        "eh_receita": false,
+        "legibilidade": "parcial",
+        "medicamentos": [],
+        "observacoes_gerais": "A imagem enviada é uma lista de compras e não uma receita médica."
+      },
+      "segundos": 3
+    },
+    "texto-abreviado": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Losartana",
+            "principio_ativo": "losartana",
+            "dosagem": "50mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "de 12 em 12 horas",
+            "horarios": [
+              "08:00",
+              "20:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1) Losartana 50mg -- 1cp VO 12/12h, uso contínuo"
+          },
+          {
+            "nome": "Omeprazol",
+            "principio_ativo": "omeprazol",
+            "dosagem": "20mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia",
+            "horarios": [
+              "07:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 30,
+            "instrucoes": "em jejum",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2) Omeprazol 20mg -- 1cp VO em jejum x 30d"
+          },
+          {
+            "nome": "Paracetamol",
+            "principio_ativo": "paracetamol",
+            "dosagem": "750mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "de 6 em 6 horas, se necessário",
+            "horarios": [],
+            "se_necessario": true,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucoes": "em caso de dor",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "3) Paracetamol 750mg -- 1cp VO 6/6h SN dor"
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 4.6
+    },
+    "nomes-comerciais": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Glifage XR",
+            "principio_ativo": "metformina",
+            "dosagem": "500 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "2 comprimidos",
+            "frequencia_texto": "no jantar",
+            "horarios": [
+              "19:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "tomar juntos no jantar",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1) Glifage XR 500 mg .................... 60 comp. Tomar 2 comprimidos juntos no jantar. Uso contínuo."
+          },
+          {
+            "nome": "Puran T4",
+            "principio_ativo": "levotiroxina sodica",
+            "dosagem": "75 mcg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "em jejum",
+            "horarios": [
+              "07:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "em jejum",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2) Puran T4 75 mcg ..................... 30 comp. 1 comprimido em jejum. Uso contínuo."
+          },
+          {
+            "nome": "Novalgina",
+            "principio_ativo": "dipirona",
+            "dosagem": "1 g",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "até de 6/6 h se dor",
+            "horarios": [],
+            "se_necessario": true,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucoes": "se dor",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "3) Novalgina 1 g ....................... 10 comp. 1 comprimido até de 6/6 h se dor."
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 11.5
+    },
+    "fracoes": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Losartana",
+            "principio_ativo": "losartana",
+            "dosagem": "50mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "meio comprimido",
+            "frequencia_texto": "de 12 em 12 horas",
+            "horarios": [
+              "08:00",
+              "20:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1. Losartana 50mg ----- 30 cp 1/2 cp de 12/12h"
+          },
+          {
+            "nome": "Carvedilol",
+            "principio_ativo": "carvedilol",
+            "dosagem": "6,25mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 e meio comprimido",
+            "frequencia_texto": "de 12 em 12 horas",
+            "horarios": [
+              "08:00",
+              "20:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "com alimento",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2. Carvedilol 6,25mg ----- 90 cp 1 e 1/2 cp de 12/12h, com alimento"
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 4.6
+    },
+    "semanal-alternado": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Alendronato de sódio",
+            "principio_ativo": "alendronato de sodio",
+            "dosagem": "70 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez por semana, aos domingos",
+            "horarios": [
+              "07:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 7,
+            "dia_semana": "domingo",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "em jejum, com um copo de água",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1) Alendronato de sódio 70 mg ........ 4 comp. 1 comprimido 1 vez por semana, aos domingos, em jejum, com um copo de água. Uso contínuo."
+          },
+          {
+            "nome": "Furosemida",
+            "principio_ativo": "furosemida",
+            "dosagem": "40 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "em dias alternados, pela manhã",
+            "horarios": [
+              "08:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 2,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "pela manhã",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2) Furosemida 40 mg .................... 15 comp. 1 comprimido em dias alternados, pela manhã. Uso contínuo."
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 5.2
+    },
+    "rasura": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Sinvastatina",
+            "principio_ativo": "sinvastatina",
+            "dosagem": "40mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia, à noite",
+            "horarios": [
+              "22:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": true,
+            "duracao_dias": 0,
+            "instrucoes": "à noite",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1. Sinvastatina 20mg 40mg ----- 30 cp \n 1 cp à noite. uso contínuo"
+          },
+          {
+            "nome": "Omeprazol",
+            "principio_ativo": "omeprazol",
+            "dosagem": "20mg",
+            "forma": "capsula",
+            "quantidade_por_dose": "1 cápsula",
+            "frequencia_texto": "1 vez ao dia, em jejum",
+            "horarios": [
+              "07:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 14,
+            "instrucoes": "em jejum",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2. Omeprazol 20mg ----- 14 cáps \n 1 cáps em jejum por 14 dias"
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 3.3
+    },
+    "foto-escura": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Azitromicina",
+            "principio_ativo": "azitromicina",
+            "dosagem": "500 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "1 vez ao dia",
+            "horarios": [
+              "08:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 3,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1. Azitromicina 500mg ----- 3 cp 1 cp ao dia por 3 dias"
+          },
+          {
+            "nome": "Ibuprofeno",
+            "principio_ativo": "ibuprofeno",
+            "dosagem": "400 mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "de 8 em 8 horas",
+            "horarios": [
+              "06:00",
+              "14:00",
+              "22:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 5,
+            "instrucoes": "após comer",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2. Ibuprofeno 400mg ----- 15 cp 1 cp de 8/8h por 5 dias, após comer"
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 3
+    },
+    "siglas-medicas": {
+      "resultado": {
+        "eh_receita": true,
+        "legibilidade": "boa",
+        "medicamentos": [
+          {
+            "nome": "Amoxicilina + clavulanato",
+            "principio_ativo": "amoxicilina + clavulanato de potassio",
+            "dosagem": "875/125mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "de 12 em 12 horas",
+            "horarios": [
+              "08:00",
+              "20:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 10,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "1) Amoxicilina + clavulanato 875/125mg - 1cp VO 12/12h x 10d"
+          },
+          {
+            "nome": "Prednisolona",
+            "principio_ativo": "prednisolona",
+            "dosagem": "3mg/mL",
+            "forma": "outro",
+            "quantidade_por_dose": "10 ml",
+            "frequencia_texto": "1 vez ao dia, pela manhã",
+            "horarios": [
+              "08:00"
+            ],
+            "se_necessario": false,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 5,
+            "instrucoes": "",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "2) Prednisolona 3mg/mL - 10mL VO 1x/d pela manhã x 5d"
+          },
+          {
+            "nome": "Ondansetrona",
+            "principio_ativo": "ondansetrona",
+            "dosagem": "8mg",
+            "forma": "comprimido",
+            "quantidade_por_dose": "1 comprimido",
+            "frequencia_texto": "de 8 em 8 horas se necessário náuseas",
+            "horarios": [],
+            "se_necessario": true,
+            "intervalo_dias": 1,
+            "dia_semana": "",
+            "uso_continuo": false,
+            "duracao_dias": 0,
+            "instrucoes": "embaixo da língua",
+            "confianca": "alta",
+            "motivo_duvida": "",
+            "trecho_original": "3) Ondansetrona 8mg - 1cp SL 8/8h SN náuseas"
+          }
+        ],
+        "observacoes_gerais": ""
+      },
+      "segundos": 2.6
+    }
+  }
+}

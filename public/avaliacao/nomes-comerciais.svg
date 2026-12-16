@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1100" viewBox="0 0 820 1100">
+  <rect width="820" height="1100" fill="#fdfdfb"/>
+  <rect x="30" y="30" width="760" height="1040" fill="none" stroke="#9bb" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#222">
+    <text x="410" y="90" font-size="26" font-weight="bold" text-anchor="middle">UBS JARDIM EXEMPLO</text>
+    <text x="410" y="122" font-size="17" text-anchor="middle">Clínica médica · Documento de demonstração</text>
+    <line x1="60" y1="145" x2="760" y2="145" stroke="#9bb" stroke-width="2"/>
+    <text x="410" y="195" font-size="30" font-weight="bold" text-anchor="middle" letter-spacing="6">RECEITUÁRIO</text>
+    <text x="70" y="255" font-size="19">Paciente: Joana Exemplo (fictícia)</text>
+    <g font-family="'Courier New', Courier, monospace" font-size="21">
+      <text x="70" y="340" xml:space="preserve" font-weight="bold">1) Glifage XR 500 mg ................. 60 comp.</text>
+      <text x="70" y="380" xml:space="preserve">   Tomar 2 comprimidos juntos no jantar.</text>
+      <text x="70" y="420" xml:space="preserve">   Uso contínuo.</text>
+      <text x="70" y="460" xml:space="preserve" font-weight="bold">2) Puran T4 75 mcg ................... 30 comp.</text>
+      <text x="70" y="500" xml:space="preserve">   1 comprimido em jejum. Uso contínuo.</text>
+      <text x="70" y="540" xml:space="preserve" font-weight="bold">3) Novalgina 1 g ...................... 10 comp.</text>
+      <text x="70" y="580" xml:space="preserve">   1 comprimido até de 6/6 h se dor.</text>
+    </g>
+    <text x="70" y="900" font-size="18">Cidade Fictícia, 16 de dezembro de 2026.</text>
+    <line x1="430" y1="980" x2="740" y2="980" stroke="#333"/>
+    <text x="585" y="1005" font-size="17" text-anchor="middle">Assinatura (fictícia)</text>
+  </g>
+  <text x="410" y="1060" font-family="Arial, sans-serif" font-size="14" fill="#888" text-anchor="middle">EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO · RECEITA CLARA</text>
+</svg>

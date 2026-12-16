@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1100" viewBox="0 0 820 1100">
+  <rect width="820" height="1100" fill="#fbf8ef"/>
+  <g stroke="#c9d7e8" stroke-width="1.5">
+    <line x1="0" y1="300" x2="820" y2="300"/><line x1="0" y1="360" x2="820" y2="360"/><line x1="0" y1="420" x2="820" y2="420"/>
+    <line x1="0" y1="480" x2="820" y2="480"/><line x1="0" y1="540" x2="820" y2="540"/><line x1="0" y1="600" x2="820" y2="600"/>
+    <line x1="0" y1="660" x2="820" y2="660"/><line x1="0" y1="720" x2="820" y2="720"/><line x1="0" y1="780" x2="820" y2="780"/>
+    <line x1="0" y1="840" x2="820" y2="840"/>
+  </g>
+  <g font-family="Georgia, serif" fill="#334">
+    <text x="410" y="80" font-size="24" text-anchor="middle" font-weight="bold">Consultório Exemplo · Clínica Geral</text>
+    <text x="410" y="110" font-size="16" text-anchor="middle">Dr. João Fictício · CRM 00000 (fictício) · Documento de demonstração</text>
+    <line x1="60" y1="135" x2="760" y2="135" stroke="#334" stroke-width="1.5"/>
+  </g>
+  <g font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Snell Roundhand', cursive" fill="#1b2f6b" transform="rotate(-1.5 410 550)">
+    <text x="70" y="220" font-size="28">Paciente: José Exemplo (fictício)</text>
+    <text x="70" y="290" font-size="34">Uso oral</text>
+    <text x="70" y="352" font-size="32">1. Amoxicilina 500mg ———— 21 cáps</text>
+    <text x="120" y="410" font-size="29">1 cáps de 8/8h por 7 dias</text>
+    <text x="70" y="472" font-size="32">2. Ibuprofeno 600mg ———— 6 cp</text>
+    <text x="120" y="530" font-size="29">1 cp 12/12h por 3 dias, após refeição</text>
+    <text x="70" y="592" font-size="32">Uso nasal</text>
+    <text x="70" y="652" font-size="32">3. Soro fisiológico 0,9% ——— 1 fr</text>
+    <text x="120" y="710" font-size="29">lavar as narinas 3x ao dia</text>
+    <text x="480" y="930" font-size="40">J. Fictício</text>
+  </g>
+  <text x="410" y="1060" font-family="Arial, sans-serif" font-size="14" fill="#888" text-anchor="middle">EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO · RECEITA CLARA</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1100" viewBox="0 0 820 1100">
+  <defs></defs>
+  <rect width="820" height="1100" fill="#fbf8ef"/>
+  <g stroke="#c9d7e8" stroke-width="1.5"><line x1="0" y1="300" x2="820" y2="300"/><line x1="0" y1="360" x2="820" y2="360"/><line x1="0" y1="420" x2="820" y2="420"/><line x1="0" y1="480" x2="820" y2="480"/><line x1="0" y1="540" x2="820" y2="540"/><line x1="0" y1="600" x2="820" y2="600"/><line x1="0" y1="660" x2="820" y2="660"/><line x1="0" y1="720" x2="820" y2="720"/><line x1="0" y1="780" x2="820" y2="780"/><line x1="0" y1="840" x2="820" y2="840"/><line x1="0" y1="900" x2="820" y2="900"/></g>
+  <g font-family="Georgia, serif" fill="#334">
+    <text x="410" y="80" font-size="24" text-anchor="middle" font-weight="bold">Ambulatório Exemplo · Pneumologia</text>
+    <text x="410" y="110" font-size="16" text-anchor="middle">Dra. Clara Modelo · CRM 00000 (fictício) · Demonstração</text>
+    <line x1="60" y1="135" x2="760" y2="135" stroke="#334" stroke-width="1.5"/>
+  </g>
+  <g font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Snell Roundhand', cursive" fill="#1b2f6b" opacity="1" transform="rotate(-1.5 410 550)">
+    <text x="70" y="220" font-size="28">Paciente: Lúcia Exemplo (fictícia)</text>
+    <text x="70" y="352" font-size="31">Uso inalatório</text>
+    <text x="70" y="412" font-size="31">1. Salbutamol spray 100mcg ——— 1 fr</text>
+    <text x="120" y="472" font-size="31">2 jatos se falta de ar, até 4x/dia</text>
+    <text x="70" y="532" font-size="31">2. Beclometasona 250mcg ——— 1 fr</text>
+    <text x="120" y="592" font-size="31">1 jato de 12/12h. Uso contínuo</text>
+    <text x="120" y="652" font-size="31">Enxaguar a boca após o uso</text>
+    <text x="480" y="960" font-size="40">Assinatura</text>
+  </g>
+  <text x="410" y="1060" font-family="Arial, sans-serif" font-size="14" fill="#888" text-anchor="middle">EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO · RECEITA CLARA</text>
+</svg>

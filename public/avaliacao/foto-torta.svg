@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  <defs>
+    <filter id="f"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <linearGradient id="luz" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1250" fill="#6b5240"/>
+  <g transform="translate(110 70) rotate(6 410 550)" filter="url(#f)">
+  <rect width="820" height="1100" fill="#fdfdfb"/>
+  <rect x="30" y="30" width="760" height="1040" fill="none" stroke="#9bb" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#222">
+    <text x="410" y="90" font-size="26" font-weight="bold" text-anchor="middle">UBS JARDIM EXEMPLO</text>
+    <text x="410" y="122" font-size="17" text-anchor="middle">Endocrinologia · Documento de demonstração</text>
+    <line x1="60" y1="145" x2="760" y2="145" stroke="#9bb" stroke-width="2"/>
+    <text x="410" y="195" font-size="30" font-weight="bold" text-anchor="middle" letter-spacing="6">RECEITUÁRIO</text>
+    <text x="70" y="255" font-size="19">Paciente: Rosa Exemplo (fictícia)</text>
+    <g font-family="'Courier New', Courier, monospace" font-size="21">
+      <text x="70" y="340" xml:space="preserve" font-weight="bold">1) Insulina humana NPH 100 UI/mL ..... 1 fr.</text>
+      <text x="70" y="380" xml:space="preserve">   Aplicar 10 UI antes do café da manhã</text>
+      <text x="70" y="420" xml:space="preserve">   e 10 UI antes do jantar. Uso contínuo.</text>
+      <text x="70" y="460" xml:space="preserve" font-weight="bold">2) Metformina 500 mg ................. 90 comp.</text>
+      <text x="70" y="500" xml:space="preserve">   1 comprimido no café, no almoço e no</text>
+      <text x="70" y="540" xml:space="preserve">   jantar. Uso contínuo.</text>
+    </g>
+    <text x="70" y="900" font-size="18">Cidade Fictícia, 16 de dezembro de 2026.</text>
+    <line x1="430" y1="980" x2="740" y2="980" stroke="#333"/>
+    <text x="585" y="1005" font-size="17" text-anchor="middle">Assinatura (fictícia)</text>
+  </g>
+  <text x="410" y="1060" font-family="Arial, sans-serif" font-size="14" fill="#888" text-anchor="middle">EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO · RECEITA CLARA</text></g>
+  <rect width="1000" height="1250" fill="url(#luz)"/>
+</svg>
