@@ -6,8 +6,8 @@ Uma ferramenta para agentes de saúde, farmacêuticos e famílias garantirem que
 
 Projeto individual para o 1º Hackathon Tech Girls · tema Saúde Pública. **Todos os dados são fictícios.**
 
-- 🌐 App no ar: _(link da HostGator, em breve)_
-- 📊 Como medimos a qualidade: página `/avaliacao.html` do app no ar
+- 🌐 **App no ar:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br
+- 📊 **Como medimos a qualidade:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html
 
 ---
 
@@ -60,7 +60,7 @@ O que o Receita Clara acrescenta:
 
 ## Como medimos a qualidade da leitura
 
-A página `/avaliacao.html` mostra o resultado de **16 receitas fictícias com gabarito**: digitada, escrita à mão, pediátrica, idoso com 6 remédios, foto torta e desfocada, letra a lápis apagada, foto escura, foto cortada no meio, dose riscada e corrigida, só nomes comerciais, meio comprimido, remédio semanal e de dia sim, dia não, siglas médicas (SL, SN) e uma foto que não é receita.
+A página [`/avaliacao.html`](https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html) mostra o resultado de **16 receitas fictícias com gabarito**: digitada, escrita à mão, pediátrica, idoso com 6 remédios, foto torta e desfocada, letra a lápis apagada, foto escura, foto cortada no meio, dose riscada e corrigida, só nomes comerciais, meio comprimido, remédio semanal e de dia sim, dia não, siglas médicas (SL, SN) e uma foto que não é receita.
 
 Para cada remédio conferimos se foi encontrado, a dosagem, quantas vezes ao dia e a duração. Quando a receita pede, também o princípio ativo a partir da marca, a quantidade por dose, o intervalo de dias, o dia da semana e a orientação de uso. Contamos ainda:
 - **remédios inventados:** a IA listou algo que não está na receita;
@@ -98,6 +98,10 @@ npm test                                    # testes do Me Mostra
 ```
 
 ## Publicar na HostGator (hospedagem compartilhada)
+
+Com um token de API do cPanel salvo em `../.hostgator` (fora do repositório), `npm run publicar` testa, gera o build, envia site, API e configuração, e confere o site no ar.
+
+Ou, à mão:
 
 1. `npm run build` gera a pasta `dist/`.
 2. Envie o **conteúdo** de `dist/` para `public_html/`.

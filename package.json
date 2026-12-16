@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "gerar-receitas": "node scripts/gerar-receitas.mjs",
-    "test": "node scripts/testar-me-mostra.mjs"
+    "test": "node scripts/testar-me-mostra.mjs",
+    "publicar": "bash scripts/publicar.sh"
   },
   "dependencies": {
     "qrcode.react": "^4.2.0",
