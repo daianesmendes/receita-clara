@@ -372,6 +372,10 @@ main.inicio-cheia { max-width: none; padding: 0; }
   .in-hero h1 { font-size: clamp(60px, 21vw, 124px); }
   .in-papel { height: auto; }
   .cf-principal h1 { font-size: clamp(44px, 15.5vw, 72px); }
+  .in-mais { padding-top: 64px; padding-bottom: 64px; }
+  .in-mais h2 { font-size: clamp(44px, 14vw, 60px); }
+  .in-papel { font-size: 20px; padding: 22px 20px; }
+  .in-carta { font-size: 19px; }
 }
 @media (hover: none) {
   a:hover, .link:hover, .in-carta:hover strong { color: var(--tinta); }
