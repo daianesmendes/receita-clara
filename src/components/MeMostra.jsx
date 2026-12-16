@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Pilula from './Pilula'
 import Icone from './Icone'
 import { ZONAS, conferirRemedio, explicarRemedio, resumoDoRemedio } from '../lib/meMostra'
-import { falar, pararFala, falaDisponivel } from '../lib/fala'
+import { falar, falarSozinho, pararFala, falaDisponivel, vozAutomaticaLigada, definirVozAutomatica } from '../lib/fala'
 import { nomeComDose, horasForaDaFaixa } from '../lib/horarios'
 
 // Fundo e texto de cada momento (tokens do redesenho).
@@ -27,6 +27,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
   const [historico, setHistorico] = useState([]) // [{ medId, tentativas, certo }]
   const [tentativas, setTentativas] = useState(1)
   const [arrasto, setArrasto] = useState(null)
+  const [vozLigada, setVozLigada] = useState(vozAutomaticaLigada)
   const inicio = useRef(null)
 
   useEffect(() => pararFala, [])
@@ -34,6 +35,11 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
   const terminou = indice >= medicamentos.length
   const med = medicamentos[indice]
   const foraDaFaixa = med ? horasForaDaFaixa(med) : {}
+
+  const alternarVoz = () => {
+    definirVozAutomatica(!vozLigada)
+    setVozLigada(!vozLigada)
+  }
 
   const perguntar = () => falar(`Quando você toma ${med.nome}? Toque na hora do dia. Se toma mais de uma vez, toque em mais de uma.`)
 
@@ -45,7 +51,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
   const confirmar = () => {
     const r = conferirRemedio(med, marcados)
     setConferido(r)
-    falar(r.certo ? `Isso mesmo. ${resumoDoRemedio(med)}` : `Vamos ver de novo juntos. ${explicarRemedio(med)}`)
+    falarSozinho(r.certo ? `Isso mesmo. ${resumoDoRemedio(med)}` : `Vamos ver de novo juntos. ${explicarRemedio(med)}`)
   }
 
   const proximo = (certo) => {
@@ -132,6 +138,12 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
         <div className="mm-titulo">
           <p className="mm-progresso">Remédio {indice + 1} de {medicamentos.length} · {nomeComDose(med)}</p>
           <h1 id="mm-pergunta">Quando você toma este?</h1>
+          {falaDisponivel && (
+            <button type="button" className="link mm-voz" aria-label="Voz automática" aria-pressed={vozLigada} onClick={alternarVoz}>
+              <Icone nome={vozLigada ? 'som' : 'mudo'} tamanho={20} />
+              {vozLigada ? 'Voz ligada' : 'Voz desligada'}
+            </button>
+          )}
         </div>
         {falaDisponivel && (
           <button type="button" className="mm-som" aria-label="Ouvir a pergunta" onClick={perguntar}>

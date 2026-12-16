@@ -16,3 +16,28 @@ export function falar(texto, aoTerminar) {
 export function pararFala() {
   if (falaDisponivel) window.speechSynthesis.cancel()
 }
+
+// Voz automática (a que fala sozinha no Me Mostra). Os botões de "Ouvir" sempre funcionam.
+// A escolha fica lembrada no aparelho, para quem usa o app no posto ou na farmácia.
+const CHAVE = 'receita-clara:voz-automatica'
+
+export function vozAutomaticaLigada() {
+  try {
+    return localStorage.getItem(CHAVE) !== 'desligada'
+  } catch {
+    return true
+  }
+}
+
+export function definirVozAutomatica(ligada) {
+  try {
+    localStorage.setItem(CHAVE, ligada ? 'ligada' : 'desligada')
+  } catch {
+    // sem armazenamento (navegação privada antiga): vale só nesta visita
+  }
+  if (!ligada) pararFala()
+}
+
+export function falarSozinho(texto) {
+  if (vozAutomaticaLigada()) falar(texto)
+}

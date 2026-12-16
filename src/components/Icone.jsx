@@ -30,6 +30,7 @@ const TRACOS = {
     </>
   ),
   voltar: <path d="M25 8L13 20l12 12" />,
+  mudo: <path d="M5 15v10h7l9 7V8l-9 7zM27 15l9 10M36 15l-9 10" />,
   som: <path d="M5 15v10h7l9 7V8l-9 7zM27 14a8 8 0 0 1 0 12M31 9a15 15 0 0 1 0 22" />,
 }
 
