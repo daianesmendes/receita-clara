@@ -51,9 +51,12 @@ export default function Avaliacao() {
   return (
     <div className="app">
       <header className="topo">
-        <a className="marca" href="./"><span className="marca-icone" aria-hidden>💊</span> Receita <strong>Clara</strong></a>
+        <div className="topo-dentro">
+          <a className="marca" href="./">Receita Clara</a>
+          <a className="topo-link" href="./">Voltar ao app</a>
+        </div>
       </header>
-      <main className="avaliacao">
+      <main className="avaliacao larga">
         <h1>Como medimos a qualidade da leitura</h1>
         <p className="lead">
           Criamos {casos.length} receitas fictícias, das fáceis às difíceis, cada uma com um gabarito. Passamos todas
@@ -79,7 +82,7 @@ export default function Avaliacao() {
         {PODE_RODAR && (
           <div className="barra">
             <button className="botao botao-primario" onClick={rodar} disabled={Boolean(rodando)}>
-              {rodando ? `Lendo ${casos.findIndex((c) => c.id === rodando) + 1} de ${casos.length}…` : '▶️ Rodar avaliação (usa a API)'}
+              {rodando ? `Lendo ${casos.findIndex((c) => c.id === rodando) + 1} de ${casos.length}…` : 'Rodar avaliação (usa a API)'}
             </button>
             {erro && <span className="alerta alerta-erro">{erro}</span>}
           </div>
@@ -113,13 +116,13 @@ export default function Avaliacao() {
             return (
               <details key={c.id} className="caso" open={Boolean(p && ok < p.verificacoes.length)}>
                 <summary>
-                  {c.tipo === 'imagem' ? <img src={caminhoImagem(c)} alt="" /> : <span className="caso-texto" aria-hidden>⌨️</span>}
+                  {c.tipo === 'imagem' ? <img src={caminhoImagem(c)} alt="" /> : <span className="caso-texto">texto</span>}
                   <span className="caso-titulo">
                     <strong>{c.titulo}</strong>
                     <span className={`dificuldade dif-${c.dificuldade}`}>{c.dificuldade}</span>
                   </span>
                   <span className="caso-nota">
-                    {exec?.erro ? '⚠️ erro' : p ? `${ok}/${p.verificacoes.length}` : rodando === c.id ? '…' : '—'}
+                    {exec?.erro ? 'erro' : p ? `${ok}/${p.verificacoes.length}` : rodando === c.id ? '…' : '—'}
                   </span>
                 </summary>
                 {exec?.erro && <p className="alerta alerta-erro">{exec.erro}</p>}
@@ -130,7 +133,7 @@ export default function Avaliacao() {
                     <tbody>
                       {p.verificacoes.map((v, j) => (
                         <tr key={j} className={v.ok ? '' : 'falhou'}>
-                          <td>{v.remedio}</td><td>{v.campo}</td><td>{v.lido}</td><td>{v.ok ? '✅' : '❌'}</td>
+                          <td>{v.remedio}</td><td>{v.campo}</td><td>{v.lido}</td><td>{v.ok ? 'certo' : 'errado'}</td>
                         </tr>
                       ))}
                     </tbody>

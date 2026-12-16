@@ -24,6 +24,7 @@ require __DIR__ . '/provedores/claude.php';
 
 const TAMANHO_MAXIMO_BYTES = 6_000_000;
 const TIPOS_ACEITOS = ['image/jpeg', 'image/png', 'image/webp'];
+const UNIDADES = ['comprimido', 'capsula', 'sache', 'frasco', 'caixa', 'ampola', 'bisnaga', 'ml', 'outro'];
 const DIAS_SEMANA = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
 
 function responder(int $status, array $corpo): never
@@ -124,6 +125,8 @@ function limparResultado(array $r): array
             'dia_semana' => in_array($m['dia_semana'] ?? '', DIAS_SEMANA, true) ? $m['dia_semana'] : '',
             'uso_continuo' => (bool) ($m['uso_continuo'] ?? false),
             'duracao_dias' => max(0, (int) ($m['duracao_dias'] ?? 0)),
+            'quantidade_receitada' => max(0, (int) ($m['quantidade_receitada'] ?? 0)),
+            'unidade_receitada' => in_array($m['unidade_receitada'] ?? '', UNIDADES, true) ? $m['unidade_receitada'] : '',
             'instrucoes' => trim((string) ($m['instrucoes'] ?? '')),
             'confianca' => $confianca,
             'motivo_duvida' => $motivo,

@@ -1,14 +1,36 @@
 import { useRef, useState } from 'react'
+import Icone from './Icone'
+import Pilula from './Pilula'
+import { PERIODOS } from '../lib/horarios'
+import { esperadoDoRemedio } from '../lib/meMostra'
+import { leituraSalva } from '../lib/exemplosSalvos'
+import { corDoIndice } from '../lib/cores'
 
 const EXEMPLOS = [
-  { arquivo: 'exemplos/receita-ubs.svg', titulo: 'Receita digitada da UBS' },
-  { arquivo: 'exemplos/receita-manuscrita.svg', titulo: 'Receita escrita à mão' },
+  {
+    arquivo: 'exemplos/receita-manuscrita.svg',
+    titulo: 'Escrita à mão',
+    detalhe: '3 remédios, dados fictícios',
+    letra: true,
+    previa: ['1. Amoxicilina 500mg', '  1 cáps de 8/8h por 7 dias', '2. Ibuprofeno 600mg', '  1 cp 12/12h por 3 dias', '3. Soro fisiológico 0,9%'],
+  },
+  {
+    arquivo: 'exemplos/receita-ubs.svg',
+    titulo: 'Digitada na UBS',
+    detalhe: '4 remédios, dados fictícios',
+    letra: false,
+    previa: ['Losartana potássica 50 mg', '1 comprimido de 12 em 12 horas', 'Metformina 850 mg', '1 comprimido após o café', 'Sinvastatina 20 mg'],
+  },
 ]
+
+// A faixa do dia mostra os remédios da receita de exemplo escrita à mão, com as mesmas cores e formas do app.
+const meds = (leituraSalva(EXEMPLOS[0].arquivo)?.medicamentos || []).map((m, i) => ({ ...m, cor: corDoIndice(i) }))
+const DIA = PERIODOS.map((p) => ({ ...p, meds: meds.filter((m) => esperadoDoRemedio(m)[p.id]) }))
 
 export default function Inicio({ onImagem, onTexto, onManual, erro }) {
   const camera = useRef(null)
   const galeria = useRef(null)
-  const [digitando, setDigitando] = useState(false)
+  const [colando, setColando] = useState(false)
   const [texto, setTexto] = useState('')
 
   const escolher = (e) => {
@@ -18,83 +40,76 @@ export default function Inicio({ onImagem, onTexto, onManual, erro }) {
   }
 
   return (
-    <section className="inicio">
-      <div className="hero">
-        <p className="etapa-rotulo">Para agentes de saúde, farmacêuticos e famílias</p>
-        <h1>Toda consulta termina com “entendeu?”.<br />Aqui, a pergunta é “me mostra?”.</h1>
-        <p className="lead">
-          Fotografe a receita e confira o que a IA leu. Depois, a pessoa mostra como vai tomar, arrastando cada
-          remédio para a hora do dia, sem precisar ler. O app aponta onde houve confusão, e ela leva para casa um
-          cartão com desenhos, voz e QR code.
-        </p>
-      </div>
-
-      {erro && <div className="alerta alerta-erro" role="alert">{erro}</div>}
-
-      <div className="acoes-principais">
-        <button className="botao botao-grande botao-primario" onClick={() => camera.current.click()}>
-          <span aria-hidden>📷</span> Fotografar a receita
-        </button>
-        <button className="botao botao-grande" onClick={() => galeria.current.click()}>
-          <span aria-hidden>🖼️</span> Escolher uma foto
-        </button>
-        <button className="botao botao-grande" onClick={() => setDigitando((v) => !v)}>
-          <span aria-hidden>⌨️</span> Colar o texto da receita
-        </button>
-        <button className="botao botao-grande" onClick={onManual}>
-          <span aria-hidden>✍️</span> Preencher sem foto
-        </button>
-        <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={escolher} />
-        <input ref={galeria} type="file" accept="image/*" hidden onChange={escolher} />
-      </div>
-
-      {digitando && (
-        <form
-          className="digitar"
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (texto.trim()) onTexto(texto)
-          }}
-        >
-          <label htmlFor="texto-receita">Copie aqui o que está escrito na receita</label>
-          <textarea
-            id="texto-receita"
-            rows={6}
-            value={texto}
-            onChange={(e) => setTexto(e.target.value)}
-            placeholder={'Ex.: Losartana 50 mg — tomar 1 comprimido de 12 em 12 horas. Uso contínuo.'}
-          />
-          <button className="botao botao-primario" disabled={!texto.trim()}>Ler receita</button>
-        </form>
-      )}
-
-      <div className="exemplos">
-        <h2>Quer testar? Use uma receita de exemplo</h2>
-        <p className="pequeno">Receitas fictícias, criadas só para demonstração.</p>
-        <div className="exemplos-lista">
-          {EXEMPLOS.map((ex) => (
-            <button key={ex.arquivo} className="exemplo" onClick={() => onImagem(ex.arquivo)}>
-              <img src={ex.arquivo} alt="" />
-              <span>{ex.titulo}</span>
-            </button>
-          ))}
+    <>
+      <section className="in-hero">
+        <h1>Me mostra como você vai tomar?</h1>
+        <div className="in-hero-lado">
+          <p>
+            Fotografe a receita e peça para a pessoa colocar cada remédio na hora do dia. Onde ela se confundir, você
+            explica antes de ela ir para casa.
+          </p>
+          {erro && <p className="cf-aviso" role="alert">{erro}</p>}
+          <button type="button" className="botao botao-primario" onClick={() => camera.current.click()}>
+            <Icone nome="camera" tamanho={28} /> Fotografar receita
+          </button>
+          <div className="in-links">
+            <button type="button" className="link" onClick={() => galeria.current.click()}>Escolher foto</button>
+            <button type="button" className="link" aria-expanded={colando} onClick={() => setColando((v) => !v)}>Colar texto</button>
+            <button type="button" className="link" onClick={onManual}>Digitar</button>
+          </div>
+          <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={escolher} />
+          <input ref={galeria} type="file" accept="image/*" hidden onChange={escolher} />
+          {colando && (
+            <form className="in-colar" onSubmit={(e) => { e.preventDefault(); if (texto.trim()) onTexto(texto) }}>
+              <label htmlFor="texto-receita">Cole aqui o texto da receita</label>
+              <textarea id="texto-receita" rows={5} value={texto} onChange={(e) => setTexto(e.target.value)}
+                placeholder="Ex.: Losartana 50 mg, 1 comprimido de 12 em 12 horas. Uso contínuo." />
+              <button className="botao" disabled={!texto.trim()}>Ler receita</button>
+            </form>
+          )}
         </div>
-      </div>
+      </section>
 
-      <ul className="como-funciona">
-        <li><strong>1.</strong> Fotografe a receita (ou preencha à mão).</li>
-        <li><strong>2.</strong> Quem lê bem confere o que a IA leu, com a foto ao lado.</li>
-        <li><strong>3.</strong> <strong>Me Mostra:</strong> a pessoa arrasta os remédios para a hora do dia, e o app aponta a confusão.</li>
-        <li><strong>4.</strong> Cartão com desenhos, voz e QR code para a família e o farmacêutico.</li>
-      </ul>
+      <section className="in-dia" aria-label="Um dia de remédios, do acordar até a hora de dormir">
+        {DIA.map((p) => (
+          <div key={p.id} className={`in-momento faixa-${p.id}`}>
+            <div>
+              <Icone nome={p.id} tamanho={48} />
+              <div className="in-hora">{p.hora}</div>
+              <div className="in-rotulo">{p.rotulo}</div>
+            </div>
+            <div className="in-remedios">
+              {p.meds.map((m) => (
+                <span key={m.nome} className="in-bolinha"><Pilula forma={m.forma} cor={m.cor} tamanho={42} rotulo={m.nome} /></span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
 
-      <p className="privacidade">
-        🔒 O Receita Clara não guarda a sua foto: ela é usada só para ler a receita. Nome, CPF e
-        dados do médico não são copiados para o cartão.
-      </p>
-      <p className="privacidade">
-        📊 <a className="link-qualidade" href="./avaliacao.html">Veja como medimos a qualidade da leitura</a>
-      </p>
-    </section>
+      <section className="in-mais">
+        <div className="in-como">
+          <h2>Como funciona</h2>
+          <ol>
+            <li><span className="in-num">1</span><span><strong>Quem lê bem confere</strong><br />Compare a leitura com a foto da receita.</span></li>
+            <li><span className="in-num">2</span><span><strong>Quem vai tomar mostra</strong><br />É só tocar nos desenhos. Não precisa saber ler.</span></li>
+            <li><span className="in-num">3</span><span><strong>O cartão vai para casa</strong><br />Com os mesmos desenhos, áudio e QR code para a família.</span></li>
+          </ol>
+        </div>
+        <div className="in-exemplos">
+          <h2>Sem receita por perto? Teste com uma destas</h2>
+          <div className="in-cartas">
+            {EXEMPLOS.map((ex) => (
+              <button key={ex.arquivo} type="button" className="in-carta" onClick={() => onImagem(ex.arquivo)}>
+                <span aria-hidden="true" className={`in-papel ${ex.letra ? 'letra' : ''}`}>
+                  {ex.previa.map((l, i) => <span key={i}>{l}</span>)}
+                </span>
+                <span><strong>{ex.titulo}</strong><br />{ex.detalhe}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

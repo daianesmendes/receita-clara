@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "gerar-receitas": "node scripts/gerar-receitas.mjs",
-    "test": "node scripts/testar-me-mostra.mjs",
+    "test": "node scripts/testar-me-mostra.mjs && node scripts/testar-conta.mjs",
     "publicar": "bash scripts/publicar.sh"
   },
   "dependencies": {

@@ -1,7 +1,7 @@
 // O cartão vai inteiro dentro do link (depois do #), sem servidor e sem banco:
 // nada fica guardado, e o link funciona para quem receber o QR code.
 const CAMPOS = ['nome', 'dosagem', 'forma', 'quantidade_por_dose', 'horarios', 'se_necessario',
-  'uso_continuo', 'duracao_dias', 'instrucoes', 'principio_ativo', 'cor', 'intervalo_dias', 'dia_semana']
+  'uso_continuo', 'duracao_dias', 'instrucoes', 'principio_ativo', 'cor', 'intervalo_dias', 'dia_semana', 'quantidade_receitada', 'unidade_receitada', 'perguntar_farmacia']
 
 // meta: { conferidoPor, demonstracao } — quem conferiu e o resultado do Me Mostra
 export function codificarCartao(medicamentos, meta = {}) {

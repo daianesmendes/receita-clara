@@ -14,13 +14,14 @@ Regras:
 - confianca: "alta" só quando nome, dose, frequência e duração estão completos e legíveis. Se qualquer parte faltar (ex.: foto cortada) ou estiver duvidosa, use "baixa" ou "media" e explique em motivo_duvida. Nunca use "alta" com motivo_duvida preenchido.
 - trecho_original: copie a linha da receita referente ao medicamento como está escrita (sem dados pessoais).
 - principio_ativo: o princípio ativo em português, sem acentos e em minúsculas (ex.: "losartana", "metformina"). Se a receita trouxer só o nome comercial e você tiver certeza do princípio ativo, use-o; se não tiver certeza, deixe vazio.
-- quantidade_por_dose: em linguagem simples, como "1 comprimido", "meio comprimido", "20 gotas", "2 jatos", "10 ml".
+- quantidade_por_dose: quanto usar de cada vez, em linguagem simples, como "1 comprimido", "meio comprimido", "20 gotas", "2 jatos", "10 ml". Não confunda com o total a comprar no fim da linha ("— 1 fr", "21 cáps"), que vai em quantidade_receitada. Se a receita não disser quanto usar de cada vez, deixe vazio.
 - frequencia_texto: a frequência como está na receita, em linguagem simples (ex.: "de 12 em 12 horas", "1 vez ao dia, pela manhã").
 - horarios: sugira horários no formato HH:MM que sigam exatamente a frequência e as instruções escritas. Se a receita não fixar horários, use este padrão:
   1 vez ao dia: 08:00 · 2 vezes ou 12/12h: 08:00 e 20:00 · 3 vezes ou 8/8h: 06:00, 14:00 e 22:00 · 4 vezes ou 6/6h: 06:00, 12:00, 18:00 e 00:00 · em jejum: 07:00 · no almoço: 12:00 · no jantar: 19:00 · ao deitar: 22:00.
   Remédio "se necessário", "em caso de dor/febre" ou "SOS": horarios vazio e se_necessario true.
 - intervalo_dias: de quantos em quantos dias o remédio é tomado. 1 = todo dia; 2 = dias alternados ("dia sim, dia não"); 7 = 1 vez por semana; outro número se a receita disser "a cada N dias". Nesse caso, horarios são os horários do dia em que toma. Ex.: "1 cp por semana em jejum" = intervalo_dias 7 e horarios ["07:00"].
 - dia_semana: se a receita fixar um dia da semana (ex.: "aos domingos"), o dia em minúsculas sem acento ("domingo", "segunda", "terca", "quarta", "quinta", "sexta", "sabado"); senão vazio.
+- quantidade_receitada e unidade_receitada: a quantidade total que a receita manda dispensar, normalmente no fim da linha do remédio (ex.: "— 21 cáps" = 21 e "capsula"; "60 comp." = 60 e "comprimido"; "1 fr" = 1 e "frasco"). Se a receita não disser, 0 e "". Não calcule esse número: só copie o que está escrito.
 - uso_continuo: true quando a receita indicar "uso contínuo" ou equivalente.
 - duracao_dias: número de dias se a receita disser (ex.: "por 7 dias" = 7); 0 se não disser ou for uso contínuo.
 - instrucoes: orientações escritas na receita (ex.: "em jejum", "após as refeições", "agitar antes de usar"), em linguagem simples. Vazio se não houver. Não repita aqui a via comum ("via oral", "VO") nem a frequência, que já têm campo próprio; só inclua a via se for incomum (ex.: "pingar no olho", "embaixo da língua"). Não acrescente orientação que não está escrita.
@@ -54,6 +55,8 @@ const ESQUEMA_RECEITA = [
                     'dia_semana' => ['type' => 'string', 'enum' => ['', 'domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado']],
                     'uso_continuo' => ['type' => 'boolean'],
                     'duracao_dias' => ['type' => 'integer'],
+                    'quantidade_receitada' => ['type' => 'integer'],
+                    'unidade_receitada' => ['type' => 'string', 'enum' => ['', 'comprimido', 'capsula', 'sache', 'frasco', 'caixa', 'ampola', 'bisnaga', 'ml', 'outro']],
                     'instrucoes' => ['type' => 'string'],
                     'confianca' => ['type' => 'string', 'enum' => ['alta', 'media', 'baixa']],
                     'motivo_duvida' => ['type' => 'string'],
@@ -61,7 +64,7 @@ const ESQUEMA_RECEITA = [
                 ],
                 'required' => [
                     'nome', 'principio_ativo', 'dosagem', 'forma', 'quantidade_por_dose', 'frequencia_texto',
-                    'horarios', 'se_necessario', 'intervalo_dias', 'dia_semana', 'uso_continuo', 'duracao_dias', 'instrucoes', 'confianca',
+                    'horarios', 'se_necessario', 'intervalo_dias', 'dia_semana', 'uso_continuo', 'duracao_dias', 'quantidade_receitada', 'unidade_receitada', 'instrucoes', 'confianca',
                     'motivo_duvida', 'trecho_original',
                 ],
                 'additionalProperties' => false,

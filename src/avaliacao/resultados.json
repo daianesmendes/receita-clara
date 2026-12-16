@@ -1,5 +1,5 @@
 {
-  "rodadoEm": "2026-12-16T21:05:35.915Z",
+  "rodadoEm": "2026-12-16T22:35:07.704Z",
   "casos": {
     "ubs-digitada": {
       "resultado": {
@@ -22,6 +22,8 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 60,
+            "unidade_receitada": "comprimido",
             "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -33,7 +35,7 @@
             "dosagem": "850 mg",
             "forma": "comprimido",
             "quantidade_por_dose": "1 comprimido",
-            "frequencia_texto": "após o café da manhã e após o jantar",
+            "frequencia_texto": "1 comprimido após o café da manhã e 1 comprimido após o jantar",
             "horarios": [
               "08:00",
               "19:00"
@@ -43,7 +45,9 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
-            "instrucoes": "após as refeições",
+            "quantidade_receitada": 60,
+            "unidade_receitada": "comprimido",
+            "instrucoes": "após o café da manhã e após o jantar",
             "confianca": "alta",
             "motivo_duvida": "",
             "trecho_original": "2) Cloridrato de metformina 850 mg ...... 60 comp. Tomar 1 comprimido após o café da manhã e 1 comprimido após o jantar. USO CONTÍNUO."
@@ -63,6 +67,8 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 30,
+            "unidade_receitada": "comprimido",
             "instrucoes": "ao deitar",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -81,6 +87,8 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 0,
+            "quantidade_receitada": 10,
+            "unidade_receitada": "comprimido",
             "instrucoes": "se dor ou febre",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -89,7 +97,7 @@
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 3.2
+      "segundos": 3.7
     },
     "manuscrita": {
       "resultado": {
@@ -102,7 +110,7 @@
             "dosagem": "500 mg",
             "forma": "capsula",
             "quantidade_por_dose": "1 cápsula",
-            "frequencia_texto": "de 8 em 8 horas",
+            "frequencia_texto": "de 8/8h",
             "horarios": [
               "06:00",
               "14:00",
@@ -113,10 +121,12 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 7,
+            "quantidade_receitada": 21,
+            "unidade_receitada": "capsula",
             "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "1. Amoxicilina 500mg ----- 21 cáps 1 cáps de 8/8h por 7 dias"
+            "trecho_original": "1. Amoxicilina 500mg ----- 21 cáps \n 1 cáps de 8/8h por 7 dias"
           },
           {
             "nome": "Ibuprofeno",
@@ -124,7 +134,7 @@
             "dosagem": "600 mg",
             "forma": "comprimido",
             "quantidade_por_dose": "1 comprimido",
-            "frequencia_texto": "de 12 em 12 horas",
+            "frequencia_texto": "12/12h",
             "horarios": [
               "08:00",
               "20:00"
@@ -134,37 +144,41 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 3,
+            "quantidade_receitada": 6,
+            "unidade_receitada": "comprimido",
             "instrucoes": "após refeição",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "2. Ibuprofeno 600mg ----- 6 cp 1 cp 12/12h por 3 dias, após refeição"
+            "trecho_original": "2. Ibuprofeno 600mg ----- 6 cp \n 1 cp 12/12h por 3 dias, após refeição"
           },
           {
             "nome": "Soro fisiológico 0,9%",
             "principio_ativo": "cloreto de sodio",
             "dosagem": "0,9%",
             "forma": "outro",
-            "quantidade_por_dose": "1 frasco",
-            "frequencia_texto": "3 vezes ao dia",
+            "quantidade_por_dose": "",
+            "frequencia_texto": "3x ao dia",
             "horarios": [
               "06:00",
-              "14:00",
-              "22:00"
+              "12:00",
+              "18:00"
             ],
             "se_necessario": false,
             "intervalo_dias": 1,
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 0,
+            "quantidade_receitada": 1,
+            "unidade_receitada": "frasco",
             "instrucoes": "lavar as narinas, pingar no nariz",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "3. Soro fisiológico 0,9% ----- 1 fr lavar as narinas 3x ao dia"
+            "trecho_original": "3. Soro fisiológico 0,9% ----- 1 fr \n lavar as narinas 3x ao dia"
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 4.6
+      "segundos": 2.8
     },
     "pediatrica": {
       "resultado": {
@@ -177,17 +191,19 @@
             "dosagem": "200 mg/mL",
             "forma": "gotas",
             "quantidade_por_dose": "15 gotas",
-            "frequencia_texto": "até de 6 em 6 horas, se febre acima de 37,8 ºC",
+            "frequencia_texto": "até de 6 em 6 horas",
             "horarios": [],
             "se_necessario": true,
             "intervalo_dias": 1,
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 0,
-            "instrucoes": "se febre acima de 37,8 ºC",
+            "quantidade_receitada": 1,
+            "unidade_receitada": "frasco",
+            "instrucoes": "se febre acima de 37,8 °C",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "Paracetamol gotas 200 mg/mL ........ 1 fr."
+            "trecho_original": "1) Paracetamol gotas 200 mg/mL ......... 1 fr. Dar 15 gotas até de 6 em 6 horas, se febre acima de 37,8 °C."
           },
           {
             "nome": "Amoxicilina",
@@ -206,15 +222,17 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 10,
+            "quantidade_receitada": 1,
+            "unidade_receitada": "frasco",
             "instrucoes": "agitar antes de usar",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "Amoxicilina suspensão 250 mg/5 mL .... 1 fr."
+            "trecho_original": "2) Amoxicilina suspensão 250 mg/5 mL .... 1 fr. Dar 5 mL de 8 em 8 horas por 10 dias. Agitar antes de usar."
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 8.8
+      "segundos": 3.2
     },
     "idoso-seis-remedios": {
       "resultado": {
@@ -236,10 +254,12 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 30,
+            "unidade_receitada": "comprimido",
             "instrucoes": "pela manhã",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "1) Besilato de anlodipino 5 mg ...... 30 comp. 1 comprimido pela manhã. Uso contínuo."
+            "trecho_original": "1) Besilato de anlodipino 5 mg ...... 30 comp."
           },
           {
             "nome": "Hidroclorotiazida",
@@ -256,10 +276,12 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 30,
+            "unidade_receitada": "comprimido",
             "instrucoes": "pela manhã",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "2) Hidroclorotiazida 25 mg ............ 30 comp. 1 comprimido pela manhã. Uso contínuo."
+            "trecho_original": "2) Hidroclorotiazida 25 mg ............. 30 comp."
           },
           {
             "nome": "AAS",
@@ -276,10 +298,12 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 30,
+            "unidade_receitada": "comprimido",
             "instrucoes": "após o almoço",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "3) AAS 100 mg ........................... 30 comp. 1 comprimido após o almoço. Uso contínuo."
+            "trecho_original": "3) AAS 100 mg ............................ 30 comp."
           },
           {
             "nome": "Omeprazol",
@@ -296,10 +320,12 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 30,
+            "unidade_receitada": "capsula",
             "instrucoes": "em jejum",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "4) Omeprazol 20 mg ...................... 30 cáps. 1 cápsula em jejum. Uso contínuo."
+            "trecho_original": "4) Omeprazol 20 mg ....................... 30 cáps."
           },
           {
             "nome": "Atenolol",
@@ -317,14 +343,16 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 60,
+            "unidade_receitada": "comprimido",
             "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "5) Atenolol 25 mg ....................... 60 comp. 1 comprimido de 12 em 12 horas. Uso contínuo."
+            "trecho_original": "5) Atenolol 25 mg ........................ 60 comp."
           },
           {
             "nome": "Levotiroxina",
-            "principio_ativo": "levotiroxina",
+            "principio_ativo": "levotiroxina sodica",
             "dosagem": "50 mcg",
             "forma": "comprimido",
             "quantidade_por_dose": "1 comprimido",
@@ -337,15 +365,17 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 30,
+            "unidade_receitada": "comprimido",
             "instrucoes": "em jejum, 30 min antes do café",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "6) Levotiroxina 50 mcg ............. 30 comp. 1 comprimido em jejum, 30 min antes do café. Uso contínuo."
+            "trecho_original": "6) Levotiroxina 50 mcg ................... 30 comp."
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 16.9
+      "segundos": 4.1
     },
     "asma-manuscrita": {
       "resultado": {
@@ -355,25 +385,27 @@
           {
             "nome": "Salbutamol",
             "principio_ativo": "salbutamol",
-            "dosagem": "100mcg",
+            "dosagem": "100 mcg",
             "forma": "inalador",
             "quantidade_por_dose": "2 jatos",
-            "frequencia_texto": "se falta de ar, até 4x/dia",
+            "frequencia_texto": "até 4x/dia, se falta de ar",
             "horarios": [],
             "se_necessario": true,
             "intervalo_dias": 1,
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 0,
-            "instrucoes": "uso inalatório",
+            "quantidade_receitada": 1,
+            "unidade_receitada": "frasco",
+            "instrucoes": "se falta de ar",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "1. Salbutamol spray 100mcg --- 1 fr\n2 jatos se falta de ar, até 4x/dia"
+            "trecho_original": "1. Salbutamol spray 100mcg ——— 1 fr / 2 jatos se falta de ar, até 4x/dia"
           },
           {
             "nome": "Beclometasona",
             "principio_ativo": "beclometasona",
-            "dosagem": "250mcg",
+            "dosagem": "250 mcg",
             "forma": "inalador",
             "quantidade_por_dose": "1 jato",
             "frequencia_texto": "de 12/12h",
@@ -386,15 +418,17 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
-            "instrucoes": "uso inalatório. Enxaguar a boca após o uso",
+            "quantidade_receitada": 1,
+            "unidade_receitada": "frasco",
+            "instrucoes": "Enxaguar a boca após o uso",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "2. Beclometasona 250mcg --- 1 fr\n1 jato de 12/12h. uso contínuo\nEnxaguar a boca após o uso"
+            "trecho_original": "2. Beclometasona 250mcg ——— 1 fr / 1 jato de 12/12h. uso contínuo / Enxaguar a boca após o uso"
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 7.4
+      "segundos": 3.1
     },
     "foto-torta": {
       "resultado": {
@@ -417,10 +451,12 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 1,
+            "unidade_receitada": "frasco",
             "instrucoes": "antes do café da manhã e antes do jantar",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "Aplicar 10 UI antes do café da manhã e 10 UI antes do jantar. Uso contínuo."
+            "trecho_original": "1) Insulina humana NPH 100 UI/mL ..... 1 fr. Aplicar 10 UI antes do café da manhã e 10 UI antes do jantar. Uso contínuo."
           },
           {
             "nome": "Metformina",
@@ -439,15 +475,17 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 90,
+            "unidade_receitada": "comprimido",
             "instrucoes": "no café, no almoço e no jantar",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "1 comprimido no café, no almoço e no jantar. Uso contínuo."
+            "trecho_original": "2) Metformina 500 mg ............................. 90 comp. 1 comprimido no café, no almoço e no jantar. Uso contínuo."
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 5.3
+      "segundos": 2.6
     },
     "lapis-apagado": {
       "resultado": {
@@ -469,10 +507,12 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 5,
+            "quantidade_receitada": 5,
+            "unidade_receitada": "comprimido",
             "instrucoes": "pela manhã",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "1. Prednisona 20mg ------ 5 cp - 1 cp pela manhã por 5 dias"
+            "trecho_original": "1. Prednisona 20mg ---- 5 cp 1 cp pela manhã por 5 dias"
           },
           {
             "nome": "Loratadina",
@@ -489,15 +529,17 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 10,
+            "quantidade_receitada": 10,
+            "unidade_receitada": "comprimido",
             "instrucoes": "à noite",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "2. Loratadina 10mg ------ 10 cp - 1 cp à noite por 10 dias"
+            "trecho_original": "2. Loratadina 10mg ---- 10 cp 1 cp à noite por 10 dias"
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 6
+      "segundos": 2.1
     },
     "foto-cortada": {
       "resultado": {
@@ -522,10 +564,12 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 7,
+            "quantidade_receitada": 28,
+            "unidade_receitada": "capsula",
             "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "1) Cefalexina 500 mg .......................... 28 cáps. 1 cápsula de 6 em 6 horas por 7 dias."
+            "trecho_original": "1) Cefalexina 500 mg .................... 28 cáps. 1 cápsula de 6 em 6 horas por 7 dias."
           },
           {
             "nome": "Nimesulida",
@@ -540,24 +584,26 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 0,
+            "quantidade_receitada": 10,
+            "unidade_receitada": "comprimido",
             "instrucoes": "",
             "confianca": "baixa",
-            "motivo_duvida": "A posologia e instruções deste medicamento estão cortadas na imagem.",
-            "trecho_original": "2) Nimesulida 100 mg .......................... 10 comp."
+            "motivo_duvida": "A linha com a posologia do segundo medicamento está cortada na foto.",
+            "trecho_original": "2) Nimesulida 100 mg .................... 10 comp."
           }
         ],
-        "observacoes_gerais": "A imagem está cortada na parte inferior, faltando a posologia do segundo medicamento."
+        "observacoes_gerais": "A parte inferior da imagem está cortada e falta a posologia do segundo medicamento."
       },
-      "segundos": 2.4
+      "segundos": 2.2
     },
     "nao-e-receita": {
       "resultado": {
         "eh_receita": false,
         "legibilidade": "parcial",
         "medicamentos": [],
-        "observacoes_gerais": "A imagem enviada é uma lista de compras e não uma receita médica."
+        "observacoes_gerais": "A imagem apresentada é uma lista de compras de mercado e farmácia, e não uma receita médica."
       },
-      "segundos": 3
+      "segundos": 2.6
     },
     "texto-abreviado": {
       "resultado": {
@@ -580,6 +626,8 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 0,
+            "unidade_receitada": "",
             "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -600,6 +648,8 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 30,
+            "quantidade_receitada": 0,
+            "unidade_receitada": "",
             "instrucoes": "em jejum",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -611,13 +661,15 @@
             "dosagem": "750mg",
             "forma": "comprimido",
             "quantidade_por_dose": "1 comprimido",
-            "frequencia_texto": "de 6 em 6 horas, se necessário",
+            "frequencia_texto": "de 6 em 6 horas se necessário",
             "horarios": [],
             "se_necessario": true,
             "intervalo_dias": 1,
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 0,
+            "quantidade_receitada": 0,
+            "unidade_receitada": "",
             "instrucoes": "em caso de dor",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -626,7 +678,7 @@
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 4.6
+      "segundos": 2.1
     },
     "nomes-comerciais": {
       "resultado": {
@@ -648,7 +700,9 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
-            "instrucoes": "tomar juntos no jantar",
+            "quantidade_receitada": 60,
+            "unidade_receitada": "comprimido",
+            "instrucoes": "no jantar",
             "confianca": "alta",
             "motivo_duvida": "",
             "trecho_original": "1) Glifage XR 500 mg .................... 60 comp. Tomar 2 comprimidos juntos no jantar. Uso contínuo."
@@ -659,7 +713,7 @@
             "dosagem": "75 mcg",
             "forma": "comprimido",
             "quantidade_por_dose": "1 comprimido",
-            "frequencia_texto": "em jejum",
+            "frequencia_texto": "1 vez ao dia",
             "horarios": [
               "07:00"
             ],
@@ -668,10 +722,12 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 30,
+            "unidade_receitada": "comprimido",
             "instrucoes": "em jejum",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "2) Puran T4 75 mcg ..................... 30 comp. 1 comprimido em jejum. Uso contínuo."
+            "trecho_original": "2) Puran T4 75 mcg .................... 30 comp. 1 comprimido em jejum. Uso contínuo."
           },
           {
             "nome": "Novalgina",
@@ -686,15 +742,17 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 0,
+            "quantidade_receitada": 10,
+            "unidade_receitada": "comprimido",
             "instrucoes": "se dor",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "3) Novalgina 1 g ....................... 10 comp. 1 comprimido até de 6/6 h se dor."
+            "trecho_original": "3) Novalgina 1 g .................... 10 comp. 1 comprimido até de 6/6 h se dor."
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 11.5
+      "segundos": 6.1
     },
     "fracoes": {
       "resultado": {
@@ -704,7 +762,7 @@
           {
             "nome": "Losartana",
             "principio_ativo": "losartana",
-            "dosagem": "50mg",
+            "dosagem": "50 mg",
             "forma": "comprimido",
             "quantidade_por_dose": "meio comprimido",
             "frequencia_texto": "de 12 em 12 horas",
@@ -717,6 +775,8 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 30,
+            "unidade_receitada": "comprimido",
             "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -725,7 +785,7 @@
           {
             "nome": "Carvedilol",
             "principio_ativo": "carvedilol",
-            "dosagem": "6,25mg",
+            "dosagem": "6,25 mg",
             "forma": "comprimido",
             "quantidade_por_dose": "1 e meio comprimido",
             "frequencia_texto": "de 12 em 12 horas",
@@ -738,6 +798,8 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 90,
+            "unidade_receitada": "comprimido",
             "instrucoes": "com alimento",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -746,7 +808,7 @@
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 4.6
+      "segundos": 3.4
     },
     "semanal-alternado": {
       "resultado": {
@@ -759,7 +821,7 @@
             "dosagem": "70 mg",
             "forma": "comprimido",
             "quantidade_por_dose": "1 comprimido",
-            "frequencia_texto": "1 vez por semana, aos domingos",
+            "frequencia_texto": "1 vez por semana",
             "horarios": [
               "07:00"
             ],
@@ -768,6 +830,8 @@
             "dia_semana": "domingo",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 4,
+            "unidade_receitada": "comprimido",
             "instrucoes": "em jejum, com um copo de água",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -788,6 +852,8 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
+            "quantidade_receitada": 15,
+            "unidade_receitada": "comprimido",
             "instrucoes": "pela manhã",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -796,7 +862,7 @@
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 5.2
+      "segundos": 5
     },
     "rasura": {
       "resultado": {
@@ -808,8 +874,8 @@
             "principio_ativo": "sinvastatina",
             "dosagem": "40mg",
             "forma": "comprimido",
-            "quantidade_por_dose": "1 comprimido",
-            "frequencia_texto": "1 vez ao dia, à noite",
+            "quantidade_por_dose": "1 cp",
+            "frequencia_texto": "à noite",
             "horarios": [
               "22:00"
             ],
@@ -818,18 +884,20 @@
             "dia_semana": "",
             "uso_continuo": true,
             "duracao_dias": 0,
-            "instrucoes": "à noite",
+            "quantidade_receitada": 30,
+            "unidade_receitada": "comprimido",
+            "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "1. Sinvastatina 20mg 40mg ----- 30 cp \n 1 cp à noite. uso contínuo"
+            "trecho_original": "1. Sinvastatina 20mg 40mg ----- 30 cp / 1 cp à noite. uso contínuo"
           },
           {
             "nome": "Omeprazol",
             "principio_ativo": "omeprazol",
             "dosagem": "20mg",
             "forma": "capsula",
-            "quantidade_por_dose": "1 cápsula",
-            "frequencia_texto": "1 vez ao dia, em jejum",
+            "quantidade_por_dose": "1 cáps",
+            "frequencia_texto": "1 vez ao dia",
             "horarios": [
               "07:00"
             ],
@@ -838,15 +906,17 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 14,
+            "quantidade_receitada": 14,
+            "unidade_receitada": "capsula",
             "instrucoes": "em jejum",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "2. Omeprazol 20mg ----- 14 cáps \n 1 cáps em jejum por 14 dias"
+            "trecho_original": "2. Omeprazol 20mg ----- 14 cáps / 1 cáps em jejum por 14 dias"
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 3.3
+      "segundos": 2.5
     },
     "foto-escura": {
       "resultado": {
@@ -868,10 +938,12 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 3,
+            "quantidade_receitada": 3,
+            "unidade_receitada": "comprimido",
             "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "1. Azitromicina 500mg ----- 3 cp 1 cp ao dia por 3 dias"
+            "trecho_original": "1. Azitromicina 500mg ----- 3 cp\n1 cp ao dia por 3 dias"
           },
           {
             "nome": "Ibuprofeno",
@@ -890,15 +962,17 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 5,
+            "quantidade_receitada": 15,
+            "unidade_receitada": "comprimido",
             "instrucoes": "após comer",
             "confianca": "alta",
             "motivo_duvida": "",
-            "trecho_original": "2. Ibuprofeno 400mg ----- 15 cp 1 cp de 8/8h por 5 dias, após comer"
+            "trecho_original": "2. Ibuprofeno 400mg ----- 15 cp\n1 cp de 8/8h por 5 dias, após comer"
           }
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 3
+      "segundos": 2.9
     },
     "siglas-medicas": {
       "resultado": {
@@ -907,7 +981,7 @@
         "medicamentos": [
           {
             "nome": "Amoxicilina + clavulanato",
-            "principio_ativo": "amoxicilina + clavulanato de potassio",
+            "principio_ativo": "amoxicilina + clavulanato",
             "dosagem": "875/125mg",
             "forma": "comprimido",
             "quantidade_por_dose": "1 comprimido",
@@ -921,6 +995,8 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 10,
+            "quantidade_receitada": 0,
+            "unidade_receitada": "",
             "instrucoes": "",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -941,7 +1017,9 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 5,
-            "instrucoes": "",
+            "quantidade_receitada": 0,
+            "unidade_receitada": "",
+            "instrucoes": "pela manhã",
             "confianca": "alta",
             "motivo_duvida": "",
             "trecho_original": "2) Prednisolona 3mg/mL - 10mL VO 1x/d pela manhã x 5d"
@@ -959,6 +1037,8 @@
             "dia_semana": "",
             "uso_continuo": false,
             "duracao_dias": 0,
+            "quantidade_receitada": 0,
+            "unidade_receitada": "",
             "instrucoes": "embaixo da língua",
             "confianca": "alta",
             "motivo_duvida": "",
@@ -967,7 +1047,7 @@
         ],
         "observacoes_gerais": ""
       },
-      "segundos": 2.6
+      "segundos": 6.7
     }
   }
 }

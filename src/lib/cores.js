@@ -1,5 +1,6 @@
 // Cores bem diferentes entre si, para combinar com a caixinha do remédio.
-export const CORES = ['#2f6fed', '#e8590c', '#2b8a3e', '#c2255c', '#7048e8', '#0c8599', '#b08800', '#5c3d2e']
+// As três primeiras vêm do redesenho; as outras seguem o mesmo traço chapado.
+export const CORES = ['#2F6FDB', '#E8641B', '#3FB6A8', '#D6457A', '#8E5BD9', '#7A9A1E', '#B5651D', '#0F7F8C']
 export const corDoIndice = (i) => CORES[i % CORES.length]
 
 export const gerarId = () => Math.random().toString(36).slice(2, 10)

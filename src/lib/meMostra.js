@@ -1,20 +1,17 @@
-// "Me Mostra": compara como a paciente montou o dia com o que a receita pede.
+// "Me Mostra": compara quando a pessoa diz que toma cada remédio com o que a receita pede.
 // Regras simples e testadas (scripts/testar-me-mostra.mjs). Não usa IA.
-import { PERIODOS, periodoDe } from './horarios.js'
+import { PERIODOS, periodoDe, horaCurta, ritmo } from './horarios.js'
 
+// Os seis momentos da faixa do dia e, para remédio "se precisar", a zona "sos".
 export const ZONAS = [
-  ...PERIODOS.map((p) => ({ id: p.id, rotulo: p.rotulo, icone: p.icone })),
-  { id: 'sos', rotulo: 'Só quando precisar', icone: '🆘' },
+  ...PERIODOS.map((p) => ({ id: p.id, rotulo: p.rotulo, hora: p.hora })),
+  { id: 'sos', rotulo: 'Só quando precisar', hora: '' },
 ]
 
-const NO_PERIODO = {
-  manha: 'de manhã', almoco: 'no almoço', tarde: 'à tarde', noite: 'à noite',
-  dormir: 'na hora de dormir', sos: 'em "só quando precisar"',
-}
-
+const NO_PERIODO = { ...Object.fromEntries(PERIODOS.map((p) => [p.id, p.no])), sos: 'em "só quando precisar"' }
 const vezes = (n) => (n === 1 ? '1 vez' : `${n} vezes`)
 
-// { manha: 1, noite: 1 } a partir dos horários conferidos
+// { cafe: 1, janta: 1 } a partir dos horários conferidos
 export function esperadoDoRemedio(med) {
   if (med.se_necessario) return { sos: 1 }
   const contagem = {}
@@ -25,6 +22,44 @@ export function esperadoDoRemedio(med) {
   return contagem
 }
 
+/**
+ * Um remédio por vez: compara os momentos marcados com os da receita.
+ * @returns { certo, faltou: [zonas], sobrou: [zonas] }
+ */
+export function conferirRemedio(med, marcados) {
+  const esperado = Object.keys(esperadoDoRemedio(med))
+  const faltou = esperado.filter((z) => !marcados.includes(z))
+  const sobrou = marcados.filter((z) => !esperado.includes(z))
+  return { certo: !faltou.length && !sobrou.length, faltou, sobrou }
+}
+
+// "às 7h (ao acordar) e às 20h (na janta)": mostra a hora real da receita, sem arredondar.
+export function quandoTomar(med) {
+  if (med.se_necessario) return 'só quando precisar'
+  const partes = [...med.horarios].map((h) => {
+    const p = periodoDe(h)
+    return h === `${p.hora.replace('h', '').padStart(2, '0')}:00` ? `${p.no}, às ${horaCurta(h)}` : `às ${horaCurta(h)}, ${p.no}`
+  })
+  return partes.length > 1 ? `${partes.slice(0, -1).join('; ')} e ${partes.at(-1)}` : partes[0] || ''
+}
+
+// Frase de reforço depois de acertar: "Duas vezes por dia, por 7 dias."
+export function resumoDoRemedio(med) {
+  if (med.se_necessario) return 'Só quando precisar, como o médico explicou.'
+  const n = med.horarios.length
+  const porExtenso = ['', 'Uma vez', 'Duas vezes', 'Três vezes', 'Quatro vezes', 'Cinco vezes', 'Seis vezes'][n] || `${n} vezes`
+  const base = ritmo(med) || `${porExtenso} por dia`
+  const fim = med.uso_continuo ? ', todos os dias, sem parar.' : med.duracao_dias ? `, por ${med.duracao_dias} ${med.duracao_dias === 1 ? 'dia' : 'dias'}.` : '.'
+  return base.charAt(0).toUpperCase() + base.slice(1) + fim
+}
+
+// Explicação sem tom de bronca, para quando a pessoa se confundiu.
+export function explicarRemedio(med) {
+  if (med.se_necessario) return `${med.nome} não tem hora certa: é só quando precisar.`
+  const r = ritmo(med)
+  return `${med.nome} é ${med.frequencia_texto || `${vezes(med.horarios.length)} por dia`}${r ? `, ${r}` : ''}: ${quandoTomar(med)}.`
+}
+
 function contar(colocacoes, medId) {
   const contagem = {}
   colocacoes.filter((c) => c.medId === medId).forEach((c) => (contagem[c.zona] = (contagem[c.zona] || 0) + 1))
@@ -32,8 +67,8 @@ function contar(colocacoes, medId) {
 }
 
 /**
- * @param meds remédios conferidos
- * @param colocacoes [{ medId, zona }] o que a paciente arrastou
+ * Todos os remédios de uma vez (usado no resumo final e nos testes).
+ * @param colocacoes [{ medId, zona }]
  * @returns { acertou, problemas: [{ medId, texto }] }
  */
 export function compararDemonstracao(meds, colocacoes) {
@@ -65,17 +100,14 @@ export function compararDemonstracao(meds, colocacoes) {
       problemas.push({ medId: med.id, texto: `${nome} tem horário certo: não é só quando precisar.` })
       sobrando.splice(sobrando.indexOf('sos'), 1)
     }
-
-    // Lugar trocado: sobrou num período e faltou em outro.
     while (faltando.length && sobrando.length) {
       const errado = sobrando.shift()
       const certo = faltando.shift()
       problemas.push({ medId: med.id, texto: `Colocou ${nome} ${NO_PERIODO[errado]}, mas é ${NO_PERIODO[certo]}.` })
     }
-    // Doses a mais.
     const aMais = {}
     sobrando.forEach((z) => (aMais[z] = (aMais[z] || 0) + 1))
-    Object.entries(aMais).forEach(([z]) => {
+    Object.keys(aMais).forEach((z) => {
       const certo = esperado[z] || 0
       problemas.push({
         medId: med.id,
@@ -84,12 +116,8 @@ export function compararDemonstracao(meds, colocacoes) {
           : `Colocou ${nome} ${NO_PERIODO[z]}, mas não é para tomar ${NO_PERIODO[z]}.`,
       })
     })
-    // Doses esquecidas.
-    const esquecidas = {}
-    faltando.forEach((z) => (esquecidas[z] = (esquecidas[z] || 0) + 1))
-    Object.keys(esquecidas).forEach((z) => {
-      problemas.push({ medId: med.id, texto: `Esqueceu ${nome} ${NO_PERIODO[z]}.` })
-    })
+    const esquecidas = new Set(faltando)
+    esquecidas.forEach((z) => problemas.push({ medId: med.id, texto: `Esqueceu ${nome} ${NO_PERIODO[z]}.` }))
   }
 
   return { acertou: problemas.length === 0, problemas }

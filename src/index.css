@@ -1,28 +1,56 @@
+/* Tokens do redesenho (redesenho/REDESENHO.md) */
 :root {
-  --fundo: #f5f3ee;
+  --tinta: #17236b;          /* texto, botões, linhas */
+  --tinta-suave: #4a5385;    /* texto secundário */
+  --papel: #e6eef8;          /* papel de receita, rodapé */
+  --aviso: #ffd866;
+  --foco: #2f6fdb;
+  --linha: rgba(23, 35, 107, .22);
+
+  /* faixa do dia: cores chapadas */
+  --acordar: #f7bda6;
+  --cafe: #ffd866;
+  --almoco: #a8daf4;
+  --tarde: #f5a662;
+  --janta: #434b9c;
+  --cama: #161c50;
+
+  /* nomes antigos apontando para os novos tokens */
+  --fundo: #ffffff;
   --superficie: #ffffff;
-  --texto: #1d2321;
-  --texto-suave: #55605c;
-  --primaria: #0f6b58;
-  --primaria-escura: #0a4f41;
-  --primaria-clara: #e3f2ed;
-  --borda: #dcd8cf;
-  --atencao: #b7791f;
-  --atencao-fundo: #fff6e0;
-  --alerta: #c0392b;
-  --alerta-fundo: #fdecea;
-  --raio: 14px;
-  --sombra: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.06);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --texto: var(--tinta);
+  --texto-suave: var(--tinta-suave);
+  --primaria: var(--tinta);
+  --primaria-escura: #0e1650;
+  --primaria-clara: var(--papel);
+  --borda: var(--linha);
+  --atencao: var(--tinta);
+  --atencao-fundo: var(--aviso);
+  --alerta: var(--tinta);
+  --alerta-fundo: var(--aviso);
+  --raio: 8px;
+  --sombra: none;
+
+  font-family: Archivo, Arial, sans-serif;
   font-size: 18px;
-  line-height: 1.5;
-  color: var(--texto);
-  background: var(--fundo);
+  line-height: 1.45;
+  color: var(--tinta);
+  background: #fff;
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+body { margin: 0; background: #fff; }
+h1, h2, h3 {
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.01em;
+  margin: 0 0 .5em;
+  text-wrap: balance;
+}
+a { color: var(--tinta); }
+a:hover { color: var(--foco); }
 button, input, select, textarea { font: inherit; color: inherit; }
+button, a, label { -webkit-tap-highlight-color: transparent; }
 img { max-width: 100%; display: block; }
-:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }

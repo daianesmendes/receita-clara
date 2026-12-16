@@ -29,6 +29,7 @@ export default function App() {
   const [etapa, setEtapa] = useState(doLink ? 'cartao' : 'inicio')
   const [resultado, setResultado] = useState(null)
   const [previa, setPrevia] = useState(null)
+  const [previaTexto, setPreviaTexto] = useState(null)
   const [medicamentos, setMedicamentos] = useState(doLink ? comIdECor(doLink.medicamentos) : [])
   const [compartilhado, setCompartilhado] = useState(Boolean(doLink))
   const [conferidoPor, setConferidoPor] = useState(doLink?.meta.conferidoPor || null)
@@ -76,6 +77,7 @@ export default function App() {
       async () => {
         const img = await prepararImagem(fonte)
         setPrevia(img.previa)
+        setPreviaTexto(null)
         return { imagem: img.base64, tipo: img.tipo }
       },
       () => (typeof fonte === 'string' ? leituraSalva(fonte) : null),
@@ -84,6 +86,7 @@ export default function App() {
   const lerTexto = (texto) =>
     ler(async () => {
       setPrevia(null)
+      setPreviaTexto(texto)
       return { texto }
     })
 
@@ -95,6 +98,7 @@ export default function App() {
     setConferidoPor(null)
     setDemonstracao(null)
     setPrevia(null)
+    setPreviaTexto(null)
     setEtapa('inicio')
   }
 
@@ -109,23 +113,28 @@ export default function App() {
     setResultado({ eh_receita: true, legibilidade: 'boa', observacoes_gerais: '', medicamentos: meds })
     setCompartilhado(false)
     setPrevia(null)
+    setPreviaTexto(null)
     setEtapa('conferir')
   }
 
   return (
     <div className="app">
       <header className="topo nao-imprimir">
-        <button className="marca" onClick={recomecar} aria-label="Receita Clara, voltar ao início">
-          <span className="marca-icone" aria-hidden>💊</span> Receita <strong>Clara</strong>
-        </button>
+        <div className="topo-dentro">
+          <button className="marca" onClick={recomecar} aria-label="Receita Clara, voltar ao início">
+            Receita Clara
+          </button>
+          <a className="topo-link" href="./avaliacao.html">Como medimos a leitura</a>
+        </div>
       </header>
 
-      <main>
+      <main className={{ mostra: 'cheia', conferir: 'larga', inicio: 'inicio-cheia' }[etapa]}>
         {etapa === 'inicio' && <Inicio
             onImagem={lerImagem}
             onTexto={lerTexto}
             onManual={() => {
               setPrevia(null)
+              setPreviaTexto(null)
               setConferidoPor(null)
               setDemonstracao(null)
               setResultado({ eh_receita: true, legibilidade: 'boa', observacoes_gerais: '', medicamentos: [] })
@@ -146,6 +155,7 @@ export default function App() {
           <Conferir
             resultado={resultado}
             previa={previa}
+            previaTexto={previaTexto}
             conferidoInicial={conferidoPor}
             onVoltar={() => setEtapa('inicio')}
             onConfirmar={(meds, quem) => {
@@ -183,10 +193,13 @@ export default function App() {
       </main>
 
       <footer className="rodape nao-imprimir">
-        <p>
-          Receita Clara não substitui orientação médica ou farmacêutica. Projeto do 1º Hackathon Tech Girls · Saúde Pública.
-          Todos os exemplos usam dados fictícios.
-        </p>
+        <div className="rodape-dentro">
+          <p>
+            O Receita Clara não guarda a foto: ela é usada só para ler a receita. Nome, CPF e dados do médico não vão
+            para o cartão. Todos os exemplos usam dados fictícios.
+          </p>
+          <p>O Receita Clara não substitui orientação médica ou farmacêutica. Projeto do 1º Hackathon Tech Girls, Saúde Pública.</p>
+        </div>
       </footer>
     </div>
   )

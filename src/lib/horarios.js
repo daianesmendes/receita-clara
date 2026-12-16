@@ -1,15 +1,26 @@
-// Períodos do dia usados no cartão. A ordem começa de manhã.
+// Os seis momentos da faixa do dia (redesenho). "hora" é a hora de referência mostrada na tela;
+// "ate" é até quando (em minutos do dia) um horário da receita conta como aquele momento.
 export const PERIODOS = [
-  { id: 'manha', rotulo: 'Manhã', icone: '☀️', de: 5, ate: 11 },
-  { id: 'almoco', rotulo: 'Almoço', icone: '🍽️', de: 11, ate: 14 },
-  { id: 'tarde', rotulo: 'Tarde', icone: '🌤️', de: 14, ate: 18 },
-  { id: 'noite', rotulo: 'Noite', icone: '🌙', de: 18, ate: 22 },
-  { id: 'dormir', rotulo: 'Hora de dormir', icone: '😴', de: 22, ate: 5 },
+  { id: 'acordar', rotulo: 'Ao acordar', hora: '6h', no: 'ao acordar', ate: 7 * 60 + 30 },
+  { id: 'cafe', rotulo: 'Café da manhã', hora: '8h', no: 'no café da manhã', ate: 10 * 60 },
+  { id: 'almoco', rotulo: 'Almoço', hora: '12h', no: 'no almoço', ate: 13 * 60 },
+  { id: 'tarde', rotulo: 'Tarde', hora: '14h', no: 'à tarde', ate: 17 * 60 },
+  { id: 'janta', rotulo: 'Janta', hora: '20h', no: 'na janta', ate: 21 * 60 },
+  { id: 'cama', rotulo: 'Na cama', hora: '22h', no: 'na hora de dormir', ate: 5 * 60 },
 ]
 
+// Momento do dia de um horário "HH:MM". Madrugada (antes das 5h) conta como "na cama".
 export function periodoDe(hhmm) {
-  const h = Number(hhmm.split(':')[0])
-  return PERIODOS.find((p) => (p.de < p.ate ? h >= p.de && h < p.ate : h >= p.de || h < p.ate))
+  const [h, m] = hhmm.split(':').map(Number)
+  const min = h * 60 + m
+  if (min < 5 * 60) return PERIODOS[5]
+  return PERIODOS.find((p) => p.id !== 'cama' && min < p.ate) || PERIODOS[5]
+}
+
+// "08:00" -> "8h", "07:30" -> "7h30"
+export function horaCurta(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number)
+  return m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`
 }
 
 // Ordena horários começando às 05:00 (madrugada vai para o fim do dia).

@@ -1,13 +1,13 @@
 // Testes da comparação do "Me Mostra". Uso: npm test
 import assert from 'node:assert/strict'
-import { compararDemonstracao } from '../src/lib/meMostra.js'
+import { compararDemonstracao, conferirRemedio, quandoTomar, resumoDoRemedio } from '../src/lib/meMostra.js'
 
 const losartana = { id: 'l', nome: 'Losartana', horarios: ['08:00', '20:00'], se_necessario: false }
 const sinva = { id: 's', nome: 'Sinvastatina', horarios: ['22:00'], se_necessario: false }
 const dipirona = { id: 'd', nome: 'Dipirona', horarios: [], se_necessario: true }
 const meds = [losartana, sinva, dipirona]
 const certo = [
-  { medId: 'l', zona: 'manha' }, { medId: 'l', zona: 'noite' }, { medId: 's', zona: 'dormir' }, { medId: 'd', zona: 'sos' },
+  { medId: 'l', zona: 'cafe' }, { medId: 'l', zona: 'janta' }, { medId: 's', zona: 'cama' }, { medId: 'd', zona: 'sos' },
 ]
 
 let n = 0
@@ -18,33 +18,49 @@ teste('tudo certo, em qualquer ordem', () => {
   assert.equal(compararDemonstracao(meds, [...certo].reverse()).acertou, true)
 })
 teste('colocou a losartana duas vezes de manhã', () => {
-  assert.deepEqual(textos([{ medId: 'l', zona: 'manha' }, { medId: 'l', zona: 'manha' }, certo[2], certo[3]]),
-    ['Colocou Losartana de manhã, mas é à noite.'])
+  assert.deepEqual(textos([{ medId: 'l', zona: 'cafe' }, { medId: 'l', zona: 'cafe' }, certo[2], certo[3]]),
+    ['Colocou Losartana no café da manhã, mas é na janta.'])
 })
 teste('esqueceu uma dose', () => {
-  assert.deepEqual(textos([certo[0], certo[2], certo[3]]), ['Esqueceu Losartana à noite.'])
+  assert.deepEqual(textos([certo[0], certo[2], certo[3]]), ['Esqueceu Losartana na janta.'])
 })
 teste('dose a mais num período que não tem', () => {
   assert.deepEqual(textos([...certo, { medId: 's', zona: 'almoco' }]),
     ['Colocou Sinvastatina no almoço, mas não é para tomar no almoço.'])
 })
 teste('dose repetida no período certo', () => {
-  assert.deepEqual(textos([...certo, { medId: 's', zona: 'dormir' }]),
+  assert.deepEqual(textos([...certo, { medId: 's', zona: 'cama' }]),
     ['Colocou Sinvastatina 2 vezes na hora de dormir, mas é só 1 vez.'])
 })
 teste('não colocou o remédio em lugar nenhum', () => {
   assert.deepEqual(textos(certo.filter((c) => c.medId !== 's')), ['Não colocou Sinvastatina em nenhum horário.'])
 })
 teste('remédio de "se precisar" colocado com horário', () => {
-  assert.deepEqual(textos([...certo.slice(0, 3), { medId: 'd', zona: 'manha' }]),
+  assert.deepEqual(textos([...certo.slice(0, 3), { medId: 'd', zona: 'cafe' }]),
     ['Dipirona é só quando precisar, não tem horário fixo.'])
 })
 teste('remédio de horário colocado em "se precisar"', () => {
   assert.deepEqual(textos([certo[0], { medId: 'l', zona: 'sos' }, certo[2], certo[3]]),
-    ['Losartana tem horário certo: não é só quando precisar.', 'Esqueceu Losartana à noite.'])
+    ['Losartana tem horário certo: não é só quando precisar.', 'Esqueceu Losartana na janta.'])
 })
 teste('vários erros ao mesmo tempo', () => {
   assert.equal(compararDemonstracao(meds, []).problemas.length, 3)
+})
+
+teste('um remédio por vez: faltou e sobrou', () => {
+  assert.deepEqual(conferirRemedio(losartana, ['cafe', 'almoco']), { certo: false, faltou: ['janta'], sobrou: ['almoco'] })
+  assert.equal(conferirRemedio(losartana, ['janta', 'cafe']).certo, true)
+  assert.equal(conferirRemedio(dipirona, ['sos']).certo, true)
+})
+teste('horário fora da faixa: mostra a hora real, sem arredondar', () => {
+  const levo = { id: 'v', nome: 'Levotiroxina', horarios: ['07:00'], se_necessario: false }
+  assert.equal(conferirRemedio(levo, ['acordar']).certo, true)
+  assert.equal(quandoTomar(levo), 'às 7h, ao acordar')
+  assert.equal(quandoTomar(losartana), 'no café da manhã, às 8h e na janta, às 20h')
+})
+teste('resumo depois de acertar', () => {
+  assert.equal(resumoDoRemedio({ ...losartana, uso_continuo: true }), 'Duas vezes por dia, todos os dias, sem parar.')
+  assert.equal(resumoDoRemedio({ id: 'a', nome: 'A', horarios: ['06:00', '14:00', '22:00'], duracao_dias: 7 }), 'Três vezes por dia, por 7 dias.')
 })
 
 console.log(`\n${n} testes passaram`)

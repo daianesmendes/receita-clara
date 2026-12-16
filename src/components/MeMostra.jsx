@@ -1,186 +1,204 @@
 import { useEffect, useRef, useState } from 'react'
 import Pilula from './Pilula'
-import { ZONAS, compararDemonstracao } from '../lib/meMostra'
-import { fraseDoRemedio } from '../lib/horarios'
+import Icone from './Icone'
+import { ZONAS, conferirRemedio, explicarRemedio, resumoDoRemedio } from '../lib/meMostra'
 import { falar, pararFala, falaDisponivel } from '../lib/fala'
-import { gerarId } from '../lib/cores'
 
-const INSTRUCAO =
-  'Me mostra como você vai tomar. Arraste cada remédio para a hora do dia em que você vai tomar. ' +
-  'Se toma mais de uma vez por dia, coloque o mesmo remédio em mais de um lugar.'
+// Fundo e texto de cada momento (tokens do redesenho).
+const FAIXA = {
+  acordar: ['var(--acordar)', 'var(--tinta)'],
+  cafe: ['var(--cafe)', 'var(--tinta)'],
+  almoco: ['var(--almoco)', 'var(--tinta)'],
+  tarde: ['var(--tarde)', 'var(--tinta)'],
+  janta: ['var(--janta)', '#fff'],
+  cama: ['var(--cama)', '#fff'],
+  sos: ['var(--papel)', 'var(--tinta)'],
+}
 
+/**
+ * Me Mostra: um remédio por vez. Tocar num momento do dia coloca o remédio; tocar de novo tira.
+ * Também dá para arrastar o remédio do topo até o momento. Ao confirmar, marca "Faltou" e "Sobrou".
+ */
 export default function MeMostra({ medicamentos, onConcluir, onPular }) {
-  const [colocacoes, setColocacoes] = useState([])
-  const [selecionado, setSelecionado] = useState(null)
-  const [arrasto, setArrasto] = useState(null)
-  const [resultado, setResultado] = useState(null)
+  const [indice, setIndice] = useState(0)
+  const [marcados, setMarcados] = useState([])
+  const [conferido, setConferido] = useState(null) // resultado de conferirRemedio
+  const [historico, setHistorico] = useState([]) // [{ medId, tentativas, certo }]
   const [tentativas, setTentativas] = useState(1)
+  const [arrasto, setArrasto] = useState(null)
   const inicio = useRef(null)
 
   useEffect(() => pararFala, [])
 
-  const porId = Object.fromEntries(medicamentos.map((m) => [m.id, m]))
+  const terminou = indice >= medicamentos.length
+  const med = medicamentos[indice]
 
-  const colocar = (medId, zona) => {
-    setColocacoes((c) => [...c, { id: gerarId(), medId, zona }])
-    setSelecionado(null)
+  const perguntar = () => falar(`Quando você toma ${med.nome}? Toque na hora do dia. Se toma mais de uma vez, toque em mais de uma.`)
+
+  const alternar = (zona) => {
+    setConferido(null)
+    setMarcados((m) => (m.includes(zona) ? m.filter((z) => z !== zona) : [...m, zona]))
   }
 
-  // Arrastar com o dedo ou com o mouse. Um toque sem arrastar seleciona o remédio.
-  const aoApertar = (e, medId) => {
-    inicio.current = { medId, x: e.clientX, y: e.clientY, arrastando: false }
+  const confirmar = () => {
+    const r = conferirRemedio(med, marcados)
+    setConferido(r)
+    falar(r.certo ? `Isso mesmo. ${resumoDoRemedio(med)}` : `Vamos ver de novo juntos. ${explicarRemedio(med)}`)
+  }
+
+  const proximo = (certo) => {
+    setHistorico((h) => [...h, { medId: med.id, tentativas, certo }])
+    setIndice((i) => i + 1)
+    setMarcados([])
+    setConferido(null)
+    setTentativas(1)
+  }
+
+  const tentarDeNovo = () => {
+    setConferido(null)
+    setTentativas((t) => t + 1)
+  }
+
+  // Arrastar o remédio do topo até um momento: alternativa ao toque.
+  const aoApertar = (e) => {
+    inicio.current = { x: e.clientX, y: e.clientY, arrastando: false }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   const aoMover = (e) => {
     const i = inicio.current
     if (!i) return
     if (!i.arrastando && Math.hypot(e.clientX - i.x, e.clientY - i.y) > 8) i.arrastando = true
-    if (i.arrastando) setArrasto({ medId: i.medId, x: e.clientX, y: e.clientY })
+    if (i.arrastando) setArrasto({ x: e.clientX, y: e.clientY })
   }
   const aoSoltar = (e) => {
     const i = inicio.current
     inicio.current = null
     setArrasto(null)
-    if (!i) return
-    if (!i.arrastando) {
-      const med = porId[i.medId]
-      setSelecionado((s) => (s === i.medId ? null : i.medId))
-      falar(`${med.nome}. Agora toque na hora do dia.`)
-      return
-    }
+    if (!i?.arrastando) return
     const zona = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-zona]')?.dataset.zona
-    if (zona) colocar(i.medId, zona)
+    if (zona && !marcados.includes(zona)) alternar(zona)
   }
 
-  const conferir = () => {
-    const r = compararDemonstracao(medicamentos, colocacoes)
-    setResultado(r)
-    falar(r.acertou ? 'Muito bem! Você mostrou certinho como vai tomar.' : `Quase. Vamos rever ${r.problemas.length === 1 ? 'um ponto' : `${r.problemas.length} pontos`}.`)
-  }
-
-  const tentarDeNovo = () => {
-    setColocacoes([])
-    setResultado(null)
-    setTentativas((t) => t + 1)
-  }
-
-  if (resultado) {
+  if (terminou) {
+    const comDuvida = historico.filter((h) => !h.certo).map((h) => medicamentos.find((m) => m.id === h.medId))
+    const maxTentativas = Math.max(1, ...historico.map((h) => h.tentativas))
+    const resultado = { acertou: comDuvida.length === 0, tentativas: maxTentativas }
     return (
-      <section className="me-mostra">
-        {resultado.acertou ? (
-          <div className="resultado-mostra certo">
-            <span className="resultado-icone" aria-hidden>🎉</span>
-            <h1>Entendeu como tomar!</h1>
-            <p>{tentativas === 1 ? 'Acertou tudo na primeira tentativa.' : `Acertou tudo na ${tentativas}ª tentativa.`}</p>
-            <button className="botao botao-primario botao-grande-centro" onClick={() => onConcluir({ acertou: true, tentativas })}>
-              Ver o cartão de remédios
-            </button>
-          </div>
-        ) : (
-          <div className="resultado-mostra">
-            <h1>Vamos rever {resultado.problemas.length === 1 ? 'este ponto' : 'estes pontos'}</h1>
-            <p className="lead">Para quem está acompanhando: explique de novo só o que está abaixo.</p>
-            <ul className="problemas">
-              {resultado.problemas.map((p, i) => {
-                const med = porId[p.medId]
-                return (
-                  <li key={i}>
-                    <Pilula forma={med.forma} cor={med.cor} tamanho={40} />
-                    <div>
-                      <strong>{p.texto}</strong>
-                      <span className="pequeno">O certo: {fraseDoRemedio(med)}</span>
-                    </div>
-                    {falaDisponivel && (
-                      <button className="botao-ouvir" aria-label={`Ouvir explicação de ${med.nome}`} onClick={() => falar(`${p.texto} O certo é: ${fraseDoRemedio(med)}`)}>🔊</button>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
-            <div className="acoes">
-              <button className="botao botao-primario" onClick={tentarDeNovo}>Tentar de novo</button>
-              <button className="botao" onClick={() => onConcluir({ acertou: false, tentativas })}>Ir para o cartão mesmo assim</button>
-            </div>
-          </div>
+      <section className="mm-fim">
+        <h1>{resultado.acertou ? 'Entendeu como tomar.' : 'Ficou dúvida em alguns remédios.'}</h1>
+        <p className="lead">
+          {resultado.acertou
+            ? maxTentativas === 1 ? 'Acertou todos na primeira vez.' : 'Acertou todos, alguns depois de rever juntos.'
+            : 'Explique de novo só estes, antes de a pessoa ir para casa.'}
+        </p>
+        {comDuvida.length > 0 && (
+          <ul className="mm-duvidas">
+            {comDuvida.map((m) => (
+              <li key={m.id}>
+                <Pilula forma={m.forma} cor={m.cor} tamanho={48} rotulo={m.nome} />
+                <span>{explicarRemedio(m)}</span>
+                {falaDisponivel && (
+                  <button type="button" className="mm-som" aria-label={`Ouvir a explicação de ${m.nome}`} onClick={() => falar(explicarRemedio(m))}>
+                    <Icone nome="som" tamanho={24} />
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
         )}
+        <button type="button" className="botao botao-primario mm-cta" onClick={() => onConcluir(resultado)}>
+          Ver o cartão de remédios
+        </button>
       </section>
     )
   }
 
-  const arrastado = arrasto && porId[arrasto.medId]
-
   return (
-    <section className="me-mostra">
-      <div className="me-mostra-topo">
-        <div>
-          <p className="pequeno etapa-rotulo">Me Mostra</p>
-          <h1>Me mostra como você vai tomar?</h1>
-          <p className="lead">
-            Entregue o celular para quem vai tomar os remédios. Ela arrasta cada remédio para a hora do dia,
-            sem precisar ler. No fim, o app mostra onde houve confusão.
-          </p>
+    <section className="mm" aria-labelledby="mm-pergunta">
+      <div className="mm-topo">
+        <button
+          type="button"
+          className="mm-remedio"
+          aria-label={`${med.nome}. Arraste até a hora do dia ou toque na hora.`}
+          onPointerDown={aoApertar}
+          onPointerMove={aoMover}
+          onPointerUp={aoSoltar}
+          onPointerCancel={() => { inicio.current = null; setArrasto(null) }}
+        >
+          <Pilula forma={med.forma} cor={med.cor} tamanho={84} />
+        </button>
+        <div className="mm-titulo">
+          <p className="mm-progresso">Remédio {indice + 1} de {medicamentos.length} · {med.nome}{med.dosagem ? ` ${med.dosagem}` : ''}</p>
+          <h1 id="mm-pergunta">Quando você toma este?</h1>
         </div>
-        {falaDisponivel && <button className="botao" onClick={() => falar(INSTRUCAO)}>🔊 Ouvir como fazer</button>}
-      </div>
-
-      <div className="bandeja" aria-label="Remédios para arrastar">
-        {medicamentos.map((m) => (
-          <button
-            key={m.id}
-            className={`ficha ${selecionado === m.id ? 'selecionada' : ''}`}
-            style={{ '--cor': m.cor }}
-            onPointerDown={(e) => aoApertar(e, m.id)}
-            onPointerMove={aoMover}
-            onPointerUp={aoSoltar}
-            onPointerCancel={() => { inicio.current = null; setArrasto(null) }}
-            aria-pressed={selecionado === m.id}
-          >
-            <Pilula forma={m.forma} cor={m.cor} tamanho={48} />
-            <span className="ficha-nome">{m.nome}</span>
-            {m.dosagem && <span className="ficha-dose">{m.dosagem}</span>}
+        {falaDisponivel && (
+          <button type="button" className="mm-som" aria-label="Ouvir a pergunta" onClick={perguntar}>
+            <Icone nome="som" tamanho={24} />
           </button>
-        ))}
+        )}
       </div>
-      {selecionado && <p className="dica" role="status">Agora toque na hora do dia para colocar <strong>{porId[selecionado].nome}</strong>.</p>}
 
-      <div className="zonas">
-        {ZONAS.map((z) => (
-          <div
-            key={z.id}
-            data-zona={z.id}
-            className={`zona zona-${z.id} ${selecionado ? 'zona-ativa' : ''}`}
-            onClick={() => selecionado && colocar(selecionado, z.id)}
-            role={selecionado ? 'button' : undefined}
-            aria-label={selecionado ? `Colocar ${porId[selecionado].nome} em ${z.rotulo}` : z.rotulo}
-          >
-            <div className="zona-titulo"><span aria-hidden>{z.icone}</span> {z.rotulo}</div>
-            <div className="zona-itens">
-              {colocacoes.filter((c) => c.zona === z.id).map((c) => {
-                const m = porId[c.medId]
-                return (
-                  <button
-                    key={c.id}
-                    className="colocado"
-                    aria-label={`Tirar ${m.nome} de ${z.rotulo}`}
-                    onClick={(e) => { e.stopPropagation(); setColocacoes((l) => l.filter((x) => x.id !== c.id)) }}
-                  >
-                    <Pilula forma={m.forma} cor={m.cor} tamanho={30} /> {m.nome} <span aria-hidden>×</span>
-                  </button>
-                )
-              })}
-            </div>
+      <div className="mm-faixa">
+        {ZONAS.map((z) => {
+          const ligado = marcados.includes(z.id)
+          const faltou = conferido?.faltou.includes(z.id)
+          const sobrou = conferido?.sobrou.includes(z.id)
+          const [fundo, texto] = FAIXA[z.id]
+          return (
+            <button
+              key={z.id}
+              type="button"
+              data-zona={z.id}
+              className={`mm-momento ${z.id === 'sos' ? 'mm-sos' : ''}`}
+              style={{ background: fundo, color: texto }}
+              aria-pressed={ligado}
+              aria-label={`${z.rotulo}${z.hora ? `, ${z.hora}` : ''}${faltou ? '. Faltou' : ''}${sobrou ? '. Sobrou' : ''}`}
+              onClick={() => alternar(z.id)}
+            >
+              <Icone nome={z.id} tamanho={z.id === 'sos' ? 32 : 40} />
+              <span className="mm-rotulo">
+                {z.rotulo}
+                {z.hora && <span className="mm-hora">{z.hora}</span>}
+              </span>
+              {faltou && <span className="mm-marca">Faltou</span>}
+              {sobrou && <span className="mm-marca">Sobrou</span>}
+              <span className={`mm-lugar ${ligado ? 'ligado' : ''}`} style={{ borderColor: ligado ? 'transparent' : texto }}>
+                {ligado && <Pilula forma={med.forma} cor={med.cor} tamanho={48} />}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="mm-rodape">
+        {conferido && (
+          <div role="status">
+            <strong className="mm-msg">{conferido.certo ? 'Isso mesmo.' : 'Vamos ver de novo juntos.'}</strong>
+            <span className="mm-dica">{conferido.certo ? resumoDoRemedio(med) : explicarRemedio(med)}</span>
           </div>
-        ))}
+        )}
+        {!conferido && (
+          <button type="button" className="botao botao-primario mm-cta" disabled={!marcados.length} onClick={confirmar}>
+            É assim que eu tomo
+          </button>
+        )}
+        {conferido?.certo && (
+          <button type="button" className="botao botao-primario mm-cta" onClick={() => proximo(true)}>
+            {indice + 1 < medicamentos.length ? 'Próximo remédio' : 'Ver o resultado'}
+          </button>
+        )}
+        {conferido && !conferido.certo && (
+          <>
+            <button type="button" className="botao botao-primario mm-cta" onClick={tentarDeNovo}>Tentar de novo</button>
+            <button type="button" className="mm-link" onClick={() => proximo(false)}>Seguir para o próximo remédio</button>
+          </>
+        )}
+        <button type="button" className="mm-link" onClick={onPular}>Pular esta etapa</button>
       </div>
 
-      <div className="acoes acoes-fim">
-        <button className="botao botao-primario" disabled={!colocacoes.length} onClick={conferir}>✅ Pronto, conferir</button>
-        <button className="botao" onClick={onPular}>Pular esta etapa</button>
-      </div>
-
-      {arrastado && (
+      {arrasto && (
         <div className="fantasma" style={{ left: arrasto.x, top: arrasto.y }} aria-hidden>
-          <Pilula forma={arrastado.forma} cor={arrastado.cor} tamanho={56} />
+          <Pilula forma={med.forma} cor={med.cor} tamanho={56} />
         </div>
       )}
     </section>

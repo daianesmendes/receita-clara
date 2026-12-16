@@ -1,22 +1,53 @@
 import { useEffect, useMemo, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import Pilula from './Pilula'
-import { PERIODOS, periodoDe, ordemDoDia, comPreposicao, fraseDoRemedio, ritmo } from '../lib/horarios'
+import Icone from './Icone'
+import { PERIODOS, periodoDe, ordemDoDia, comPreposicao, fraseDoRemedio, ritmo, horaCurta } from '../lib/horarios'
+import { contaDaReceita, dadosFaltando, unidadeDoTexto } from '../lib/contaReceita'
 import { buscarNaFarmaciaPopular, fonteFarmaciaPopular } from '../lib/farmaciaPopular'
 import { falar, pararFala, falaDisponivel } from '../lib/fala'
 import { linkDoCartao, QUEM_CONFERIU } from '../lib/compartilhar'
 import { gerarLembretes } from '../lib/calendario'
 
+const horaPadrao = (p) => `${p.hora.replace('h', '').padStart(2, '0')}:00`
+
+// Linha de um remédio dentro de um momento: "1 comprimido, depois de comer" (+ hora real se não for a do momento).
+function detalhe(med, hora, periodo) {
+  const partes = [med.quantidade_por_dose || '']
+  if (hora && hora !== horaPadrao(periodo)) partes.push(`às ${horaCurta(hora)}`)
+  if (med.instrucoes && med.instrucoes !== med.quantidade_por_dose) partes.push(med.instrucoes.replace(/\.$/, ''))
+  const r = ritmo(med)
+  if (r) partes.push(r)
+  return partes.filter(Boolean).join(', ')
+}
+
+// "Até quando tomar": nunca inventa duração; usa a conta da receita só quando ela fecha.
+function ateQuando(med) {
+  const nome = med.nome
+  if (med.se_necessario) return { titulo: `${nome}, só quando precisar`, texto: med.instrucoes || 'Sem hora certa. Siga o que o médico explicou.' }
+  if (med.uso_continuo) return { titulo: `${nome}, uso contínuo`, texto: 'Todos os dias. Não pare sem falar com o médico.' }
+  if (dadosFaltando(med).includes('por quantos dias') || med.perguntar_farmacia) {
+    return { titulo: `${nome}, confirmar na farmácia`, texto: 'A receita não diz por quantos dias.' }
+  }
+  const conta = contaDaReceita(med)
+  const dias = `${med.duracao_dias} ${med.duracao_dias === 1 ? 'dia' : 'dias'}`
+  if (conta?.bate) {
+    const unidade = unidadeDoTexto(med.quantidade_por_dose) || med.forma
+    const nomeUnidade = { comprimido: 'comprimidos', capsula: 'cápsulas', sache: 'sachês' }[unidade] || ''
+    return { titulo: `${nome}, ${dias}`, texto: `São ${med.quantidade_receitada} ${nomeUnidade}. Tome até acabar.` }
+  }
+  return { titulo: `${nome}, ${dias}`, texto: conta ? 'A quantidade da receita não bate com a conta: confirme na farmácia.' : `Durante ${dias}.` }
+}
+
 export default function Cartao({ medicamentos, compartilhado, conferidoPor, demonstracao, onNova, onEditar, onMeMostra, onConferirRecebido }) {
   const [falando, setFalando] = useState(null)
   const [mostrarQr, setMostrarQr] = useState(false)
   const [copiado, setCopiado] = useState(false)
-  const [hoje] = useState(() => new Date().toLocaleDateString('pt-BR'))
 
   useEffect(() => pararFala, [])
 
-  // Agrupa as doses por período do dia (manhã, almoço…).
-  const porPeriodo = useMemo(() => {
+  // Agrupa as doses pelos seis momentos do dia.
+  const momentos = useMemo(() => {
     const grupos = PERIODOS.map((p) => ({ ...p, doses: [] }))
     medicamentos.forEach((m) => {
       if (m.se_necessario) return
@@ -40,8 +71,8 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
   }
 
   const textoCompleto = () => {
-    const partes = ['Seus remédios.']
-    porPeriodo.forEach((g) => {
+    const partes = ['Seus remédios do dia.']
+    momentos.forEach((g) => {
       partes.push(`${g.rotulo}:`)
       g.doses.forEach(({ hora, med }) => partes.push(`${comPreposicao(hora)}, ${med.quantidade_por_dose || ''} de ${med.nome}${ritmo(med) ? `, ${ritmo(med)}` : ''}.`))
     })
@@ -60,142 +91,133 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
     }
   }
 
+  const rodape = [
+    conferidoPor ? `Conferido com a receita por ${QUEM_CONFERIU[conferidoPor]}.` : 'Ainda não conferido: mostre este cartão ao farmacêutico.',
+    demonstracao && (demonstracao.acertou ? 'A pessoa mostrou como vai tomar.' : 'A pessoa ainda teve dúvidas: rever com a equipe de saúde.'),
+    'Este cartão não substitui a receita nem a orientação médica ou farmacêutica. Emergência: 192 (SAMU).',
+  ].filter(Boolean).join(' ')
+
   return (
-    <section className="cartao-pagina">
+    <section className="ct-pagina">
       {compartilhado && (
-        <div className="alerta alerta-info nao-imprimir">
-          💌 Alguém compartilhou este cartão de remédios com você. Toque em <strong>🔊 Ouvir tudo</strong> para escutar.
+        <div className="ct-aviso nao-imprimir">
+          <p>Alguém compartilhou este cartão de remédios com você. Toque em "Ouvir o cartão" para escutar.</p>
           {!conferidoPor && (
-            <div className="acoes" style={{ marginTop: 10 }}>
-              <button className="botao botao-primario" onClick={onConferirRecebido}>
-                👩‍⚕️ Sou profissional de saúde: conferir agora
-              </button>
-            </div>
+            <button type="button" className="botao botao-primario" onClick={onConferirRecebido}>Sou profissional de saúde: conferir agora</button>
           )}
         </div>
       )}
 
-      <div className="barra nao-imprimir">
+      <div className="ct-barra nao-imprimir">
         {falaDisponivel && (
-          <button className="botao botao-primario" onClick={() => tocar('tudo', textoCompleto())}>
-            {falando === 'tudo' ? '⏹️ Parar' : '🔊 Ouvir tudo'}
+          <button type="button" className="botao botao-primario" onClick={() => tocar('tudo', textoCompleto())}>
+            <Icone nome="som" tamanho={26} /> {falando === 'tudo' ? 'Parar' : 'Ouvir o cartão'}
           </button>
         )}
-        <button className="botao" onClick={() => window.print()}>🖨️ Imprimir cartão</button>
-        <button className="botao" onClick={() => setMostrarQr(true)}>📱 Enviar para a família</button>
-        <button className="botao" onClick={() => gerarLembretes(medicamentos)}>⏰ Lembretes no celular</button>
+        <div className="ct-links">
+          <button type="button" className="link" onClick={() => window.print()}>Imprimir</button>
+          <button type="button" className="link" onClick={() => setMostrarQr(true)}>Enviar para a família</button>
+          <button type="button" className="link" onClick={() => gerarLembretes(medicamentos)}>Lembretes no celular</button>
+        </div>
       </div>
 
-      <article className="cartao" aria-label="Cartão de remédios">
-        <header className="cartao-topo">
-          <h1>Meus remédios</h1>
-          <p className="pequeno">Feito em {hoje} com o Receita Clara</p>
-          <div>
-            {conferidoPor ? (
-              <span className="selo-conferido ok">✅ Conferido por {QUEM_CONFERIU[conferidoPor]}</span>
-            ) : (
-              <span className="selo-conferido pendente">⚠️ Ainda não conferido: mostre este cartão ao farmacêutico</span>
-            )}
-            {demonstracao && (
-              <span className="selo-conferido mostra">
-                {demonstracao.acertou
-                  ? `🙋 Mostrou como vai tomar${demonstracao.tentativas > 1 ? ` (${demonstracao.tentativas}ª tentativa)` : ''}`
-                  : '🙋 Ainda com dúvidas: rever com a equipe de saúde'}
-              </span>
-            )}
-          </div>
-        </header>
+      <article className="ct" aria-label="Cartão de remédios">
+        <h1>Meus remédios do dia</h1>
 
-        <div className="linha-do-dia">
-          {porPeriodo.map((g) => (
-            <div key={g.id} className={`periodo periodo-${g.id}`}>
-              <div className="periodo-titulo">
-                <span className="periodo-icone" aria-hidden>{g.icone}</span>
-                <span>{g.rotulo}</span>
+        {momentos.map((g) => (
+          <div key={g.id} className="ct-linha">
+            <div className="ct-momento">
+              <Icone nome={g.id} tamanho={44} />
+              <div>
+                <div className="ct-hora">{g.hora}</div>
+                <div className="ct-rotulo">{g.rotulo}</div>
               </div>
-              <ul>
-                {g.doses.map(({ hora, med }, i) => (
-                  <li key={i} className="dose">
-                    <Pilula forma={med.forma} cor={med.cor} tamanho={44} />
-                    <div>
-                      <span className="dose-hora">{hora}</span>
-                      <span className="dose-nome">{med.nome} {med.dosagem && <small>{med.dosagem}</small>}</span>
-                      <span className="dose-qtd">{med.quantidade_por_dose}</span>
-                      {ritmo(med) && <span className="dose-ritmo">📅 {ritmo(med)}</span>}
-                    </div>
-                  </li>
-                ))}
-              </ul>
             </div>
-          ))}
-          {quandoPrecisar.length > 0 && (
-            <div className="periodo periodo-sos">
-              <div className="periodo-titulo"><span className="periodo-icone" aria-hidden>🆘</span><span>Só quando precisar</span></div>
-              <ul>
-                {quandoPrecisar.map((med) => (
-                  <li key={med.id} className="dose">
-                    <Pilula forma={med.forma} cor={med.cor} tamanho={44} />
-                    <div>
-                      <span className="dose-nome">{med.nome} {med.dosagem && <small>{med.dosagem}</small>}</span>
-                      <span className="dose-qtd">{med.quantidade_por_dose}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            <div className="ct-doses">
+              {g.doses.map(({ hora, med }, i) => (
+                <div key={i} className="ct-dose">
+                  <Pilula forma={med.forma} cor={med.cor} tamanho={44} rotulo={med.nome} />
+                  <div><strong>{med.nome}</strong><br />{detalhe(med, hora, g)}</div>
+                </div>
+              ))}
             </div>
-          )}
-        </div>
+          </div>
+        ))}
+        {quandoPrecisar.length > 0 && (
+          <div className="ct-linha">
+            <div className="ct-momento">
+              <Icone nome="sos" tamanho={44} />
+              <div><div className="ct-rotulo ct-rotulo-forte">Só quando precisar</div></div>
+            </div>
+            <div className="ct-doses">
+              {quandoPrecisar.map((med) => (
+                <div key={med.id} className="ct-dose">
+                  <Pilula forma={med.forma} cor={med.cor} tamanho={44} rotulo={med.nome} />
+                  <div><strong>{med.nome}</strong><br />{detalhe(med)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
-        <h2 className="titulo-secao">Cada remédio, explicado</h2>
-        <div className="explicacoes">
+        <div className="ct-fim">
+          <div className="ct-ate">
+            <h2>Até quando tomar</h2>
+            {medicamentos.map((med) => {
+              const a = ateQuando(med)
+              return (
+                <div key={med.id} className="ct-dose">
+                  <Pilula forma={med.forma} cor={med.cor} tamanho={36} />
+                  <div><strong>{a.titulo}</strong><br />{a.texto}</div>
+                </div>
+              )
+            })}
+          </div>
+          <div className="ct-qr">
+            <QRCodeSVG value={link} size={172} level="L" marginSize={1} title="QR code do cartão" />
+            <p>Aponte a câmera para ouvir este cartão.</p>
+          </div>
+        </div>
+        <p className="ct-rodape">{rodape}</p>
+      </article>
+
+      <section className="ct-extra nao-imprimir">
+        <h2>Cada remédio, explicado</h2>
+        <ul>
           {medicamentos.map((med) => {
             const sus = buscarNaFarmaciaPopular(med)
             const frase = fraseDoRemedio(med)
             return (
-              <div key={med.id} className="explicacao" style={{ '--cor': med.cor }}>
-                <Pilula forma={med.forma} cor={med.cor} tamanho={48} />
-                <div className="explicacao-texto">
-                  <h3>{med.nome} {med.dosagem && <small>{med.dosagem}</small>}</h3>
+              <li key={med.id}>
+                <Pilula forma={med.forma} cor={med.cor} tamanho={44} />
+                <div>
+                  <h3>{med.nome}{med.dosagem && ` ${med.dosagem}`}</h3>
                   <p>{frase}</p>
                   {sus && (
-                    <p className="selo-sus" title={fonteFarmaciaPopular.aviso}>
-                      💚 <strong>Pode ser gratuito:</strong> este remédio está na lista da Farmácia Popular ({sus.indicacao}),
-                      consultada em dezembro de 2026. Pergunte na farmácia credenciada ou na UBS se há estoque.
-                      Leve a receita e um documento com CPF.
+                    <p className="ct-gratis">
+                      <strong>Pode ser gratuito:</strong> está na lista da Farmácia Popular ({sus.indicacao}), consultada em
+                      dezembro de 2026. Pergunte na farmácia credenciada ou na UBS se há estoque. Leve a receita e um
+                      documento com CPF.
                     </p>
                   )}
                 </div>
                 {falaDisponivel && (
-                  <button className="botao-ouvir nao-imprimir" aria-label={`Ouvir explicação de ${med.nome}`} onClick={() => tocar(med.id, frase)}>
-                    {falando === med.id ? '⏹️' : '🔊'}
+                  <button type="button" className="mm-som" aria-label={falando === med.id ? 'Parar' : `Ouvir a explicação de ${med.nome}`}
+                    onClick={() => tocar(med.id, frase)}>
+                    <Icone nome="som" tamanho={24} />
                   </button>
                 )}
-              </div>
+              </li>
             )
           })}
+        </ul>
+        <div className="ct-links">
+          {!compartilhado && !demonstracao && <button type="button" className="botao botao-primario" onClick={onMeMostra}>Fazer o Me Mostra</button>}
+          {!compartilhado && <button type="button" className="link" onClick={onEditar}>Corrigir remédios</button>}
+          <button type="button" className="link" onClick={onNova}>{compartilhado ? 'Criar meu próprio cartão' : 'Ler outra receita'}</button>
         </div>
-
-        <div className="qr-impresso">
-          <QRCodeSVG value={link} size={120} level="L" marginSize={1} />
-          <p>
-            <strong>📱 Aponte a câmera do celular aqui</strong> para ver este cartão e ouvir a orientação em voz alta.
-            Serve para a família e para o farmacêutico conferir.
-          </p>
-        </div>
-
-        <footer className="aviso-medico">
-          ⚕️ Este cartão organiza o que está escrito na sua receita. <strong>Ele não substitui o médico, o farmacêutico
-          nem a bula.</strong> Em caso de dúvida, mal-estar ou reação diferente, procure o posto de saúde. Emergência: ligue 192 (SAMU).
-        </footer>
-      </article>
-
-      <div className="barra nao-imprimir">
-        {!compartilhado && !demonstracao && <button className="botao botao-primario" onClick={onMeMostra}>🙋 Fazer o Me Mostra</button>}
-        {!compartilhado && <button className="botao" onClick={onEditar}>✏️ Corrigir remédios</button>}
-        <button className="botao" onClick={onNova}>📄 {compartilhado ? 'Criar meu próprio cartão' : 'Ler outra receita'}</button>
-      </div>
-
-      <p className="pequeno fonte nao-imprimir">{fonteFarmaciaPopular.fonte} {fonteFarmaciaPopular.aviso}</p>
+        <p className="cf-conta">{fonteFarmaciaPopular.fonte} {fonteFarmaciaPopular.aviso}</p>
+      </section>
 
       {mostrarQr && (
         <div className="modal-fundo nao-imprimir" onClick={() => setMostrarQr(false)}>
@@ -204,9 +226,9 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             <p>A pessoa aponta a câmera do celular para o código e vê o mesmo cartão. Nada fica salvo em servidor: tudo está dentro do link.</p>
             <div className="qr"><QRCodeSVG value={link} size={240} level="L" marginSize={2} /></div>
             <div className="acoes">
-              <button className="botao botao-primario" onClick={copiar}>{copiado ? '✅ Link copiado' : '🔗 Copiar link'}</button>
-              <a className="botao" href={`https://wa.me/?text=${encodeURIComponent('Meu cartão de remédios: ' + link)}`} target="_blank" rel="noreferrer">💬 WhatsApp</a>
-              <button className="botao" onClick={() => setMostrarQr(false)}>Fechar</button>
+              <button type="button" className="botao botao-primario" onClick={copiar}>{copiado ? 'Link copiado' : 'Copiar link'}</button>
+              <a className="botao" href={`https://wa.me/?text=${encodeURIComponent('Meu cartão de remédios: ' + link)}`} target="_blank" rel="noreferrer">WhatsApp</a>
+              <button type="button" className="botao" onClick={() => setMostrarQr(false)}>Fechar</button>
             </div>
           </div>
         </div>

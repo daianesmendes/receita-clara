@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import Pilula from './Pilula'
+import Icone from './Icone'
 import { corDoIndice, gerarId } from '../lib/cores'
-import { ordemDoDia, DIAS_SEMANA, fraseDoRemedio } from '../lib/horarios'
+import { ordemDoDia, DIAS_SEMANA, fraseDoRemedio, horaCurta, ritmo } from '../lib/horarios'
+import { contaDaReceita, dadosFaltando } from '../lib/contaReceita'
 import { falar, falaDisponivel } from '../lib/fala'
-import { QUEM_CONFERIU } from '../lib/compartilhar'
 
 const FORMAS = [
   ['comprimido', 'Comprimido'], ['capsula', 'Cápsula'], ['gotas', 'Gotas'], ['xarope', 'Xarope / líquido'],
@@ -11,220 +12,281 @@ const FORMAS = [
   ['pomada', 'Pomada / creme'], ['sache', 'Sachê / pó'], ['outro', 'Outro'],
 ]
 
-const CONFIANCA = {
-  alta: { rotulo: 'Leitura clara', classe: 'selo-ok' },
-  media: { rotulo: 'Confira com atenção', classe: 'selo-atencao' },
-  baixa: { rotulo: 'Difícil de ler: confira', classe: 'selo-alerta' },
-}
+const UNIDADES = [
+  ['', '—'], ['comprimido', 'comprimidos'], ['capsula', 'cápsulas'], ['sache', 'sachês'], ['frasco', 'frascos'],
+  ['caixa', 'caixas'], ['ampola', 'ampolas'], ['bisnaga', 'bisnagas'], ['ml', 'mL'], ['outro', 'outro'],
+]
+
+const QUEM = [
+  ['familiar', 'Familiar ou cuidador'], ['farmaceutico', 'Farmacêutico'], ['agente', 'Agente de saúde ou enfermagem'],
+  ['proprio', 'A própria pessoa'], ['ninguem', 'Ninguém ainda'],
+]
 
 const novoRemedio = (i) => ({
   id: gerarId(), nome: '', principio_ativo: '', dosagem: '', forma: 'comprimido',
-  quantidade_por_dose: '1 comprimido', frequencia_texto: '', horarios: ['08:00'], se_necessario: false, intervalo_dias: 1, dia_semana: '',
-  uso_continuo: false, duracao_dias: 0, instrucoes: '', confianca: 'alta', motivo_duvida: '',
-  trecho_original: '', cor: corDoIndice(i), manual: true,
+  quantidade_por_dose: '1 comprimido', frequencia_texto: '', horarios: ['08:00'], se_necessario: false, intervalo_dias: 1,
+  dia_semana: '', uso_continuo: false, duracao_dias: 0, quantidade_receitada: 0, unidade_receitada: '', instrucoes: '',
+  confianca: 'alta', motivo_duvida: '', trecho_original: '', cor: corDoIndice(i), manual: true,
 })
 
-export default function Conferir({ resultado, previa, conferidoInicial, onConfirmar, onVoltar }) {
+const juntar = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l[0] || '')
+const primeiraMaiuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1)
+const semAcento = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '')
+// Não repete a dosagem quando ela já está no nome ("Soro fisiológico 0,9%").
+const nomeComDose = (m) => (m.dosagem && !semAcento(m.nome).includes(semAcento(m.dosagem)) ? `${m.nome} ${m.dosagem}` : m.nome)
+
+// "1 cápsula às 6h, 14h e 22h, por 7 dias"
+function Frase({ m }) {
+  const qtd = m.quantidade_por_dose?.trim()
+  const instr = m.instrucoes?.trim().replace(/\.$/, '')
+  const inicio = primeiraMaiuscula(qtd || instr || 'Tomar')
+  const extra = qtd && instr && semAcento(instr) !== semAcento(qtd) ? `, ${instr}` : ''
+  if (m.se_necessario) {
+    return <p className="cf-frase">{inicio} <strong>só quando precisar</strong>{extra}</p>
+  }
+  const horas = juntar([...m.horarios].sort((a, b) => ordemDoDia(a) - ordemDoDia(b)).map(horaCurta))
+  const r = ritmo(m)
+  return (
+    <p className="cf-frase">
+      {inicio}{horas && <> às <strong>{horas}</strong></>}{r && <>, <strong>{r}</strong></>}{extra}
+      {m.uso_continuo ? <>, <strong>uso contínuo</strong></> : m.duracao_dias ? <>, por <strong>{m.duracao_dias} {m.duracao_dias === 1 ? 'dia' : 'dias'}</strong></> : null}
+    </p>
+  )
+}
+
+export default function Conferir({ resultado, previa, previaTexto, conferidoInicial, onConfirmar, onVoltar }) {
   const [meds, setMeds] = useState(resultado.medicamentos)
   const [quem, setQuem] = useState(conferidoInicial || '')
+  const [abertos, setAbertos] = useState(() => new Set())
+  const [ampliada, setAmpliada] = useState(false)
 
   const alterar = (id, campo, valor) =>
     setMeds((lista) => lista.map((m) => (m.id === id ? { ...m, [campo]: valor } : m)))
+  const alternarAberto = (id) =>
+    setAbertos((s) => {
+      const n = new Set(s)
+      if (n.has(id)) n.delete(id)
+      else n.add(id)
+      return n
+    })
 
-  const nenhum = meds.length === 0
   const valido = meds.every((m) => m.nome.trim() && (m.se_necessario || m.horarios.length))
+  const pendentes = meds.filter((m) => dadosFaltando(m).length && !m.perguntar_farmacia)
+  const podeContinuar = quem && meds.length && valido && !pendentes.length
+
+  const continuar = () =>
+    onConfirmar(
+      meds.map((m) => ({ ...m, horarios: [...m.horarios].sort((a, b) => ordemDoDia(a) - ordemDoDia(b)) })),
+      quem === 'ninguem' ? null : quem,
+    )
 
   return (
-    <section className="conferir">
-      <h1>Confira o que foi lido</h1>
-      <p className="lead">
-        Esta etapa é para <strong>quem lê bem</strong>: familiar, cuidador(a), farmacêutico(a) ou agente de saúde.
-        Compare com a receita e corrija o que for preciso. Use 🔊 para ouvir como o app entendeu cada remédio.
-      </p>
-
-      {resultado.modoDemonstracao && (
-        <div className="alerta alerta-info">
-          📦 <strong>Modo demonstração:</strong> o serviço de leitura não respondeu agora, então mostramos uma leitura
-          que a IA já tinha feito desta receita de exemplo. Com uma receita nova, tente de novo em instantes.
+    <section className="cf">
+      {(previa || previaTexto) && (
+        <div className="cf-receita">
+          {previa ? (
+            <>
+              <img className="cf-foto" src={previa} alt="Foto da receita enviada" />
+              <button type="button" className="link" onClick={() => setAmpliada(true)}>Ampliar a foto</button>
+            </>
+          ) : (
+            <pre className="cf-papel">{previaTexto}</pre>
+          )}
         </div>
       )}
-      {!resultado.eh_receita && (
-        <div className="alerta alerta-erro">Essa imagem não parece uma receita médica. Tente outra foto.</div>
-      )}
-      {resultado.legibilidade !== 'boa' && resultado.eh_receita && (
-        <div className="alerta alerta-atencao">
-          Parte da receita estava difícil de ler. Os itens marcados em amarelo ou vermelho precisam de atenção.
-          Na dúvida, pergunte ao farmacêutico.
-        </div>
-      )}
-      {resultado.observacoes_gerais && <div className="alerta">{resultado.observacoes_gerais}</div>}
 
-      <div className="conferir-grade">
-        {previa && (
-          <figure className="previa">
-            <img src={previa} alt="Foto da receita enviada" />
-            <figcaption>Sua receita</figcaption>
-          </figure>
+      <div className="cf-principal">
+        <h1>Está igual à receita?</h1>
+        <p className="cf-lead">
+          Compare com a {previa ? 'foto' : 'receita'}. Esta etapa é para quem lê bem. Os horários são uma sugestão nossa e
+          podem mudar conforme a rotina da pessoa.
+        </p>
+
+        {resultado.modoDemonstracao && (
+          <p className="cf-aviso">
+            Modo demonstração: o serviço de leitura não respondeu agora, então mostramos uma leitura que a IA já tinha
+            feito desta receita de exemplo.
+          </p>
         )}
+        {!resultado.eh_receita && <p className="cf-aviso">Essa imagem não parece uma receita médica. Tente outra foto.</p>}
+        {resultado.eh_receita && resultado.legibilidade !== 'boa' && (
+          <p className="cf-aviso">Parte da receita estava difícil de ler. Confira com atenção os remédios com aviso.</p>
+        )}
+        {resultado.observacoes_gerais && <p className="cf-aviso">{resultado.observacoes_gerais}</p>}
 
-        <div className="lista-conferir">
-          {meds.map((m) => (
-            <article key={m.id} className={`cartao-edicao confianca-${m.confianca}`}>
-              <header>
-                <Pilula forma={m.forma} cor={m.cor} tamanho={36} />
-                <input
-                  className="campo-nome"
-                  aria-label="Nome do remédio"
-                  value={m.nome}
-                  placeholder="Nome do remédio"
-                  onChange={(e) => alterar(m.id, 'nome', e.target.value)}
-                />
-                {!m.manual && CONFIANCA[m.confianca] && <span className={`selo ${CONFIANCA[m.confianca].classe}`}>{CONFIANCA[m.confianca].rotulo}</span>}
-                {falaDisponivel && (
-                  <button type="button" className="botao-ouvir botao-ouvir-pequeno" aria-label={`Ouvir como o app entendeu ${m.nome}`}
-                    onClick={() => falar(fraseDoRemedio(m))}>🔊</button>
-                )}
-              </header>
+        <ul className="cf-lista">
+          {meds.map((m) => {
+            const falta = dadosFaltando(m)
+            const duvida = !m.manual && m.confianca !== 'alta'
+            const forcado = falta.length > 0 || duvida || !m.nome.trim() // falta informação: os campos ficam abertos
+            const aberto = forcado || abertos.has(m.id)
+            const conta = contaDaReceita(m)
+            return (
+              <li key={m.id}>
+                <div className="cf-cabeca">
+                  <Pilula forma={m.forma} cor={m.cor} tamanho={48} />
+                  <h2>{m.nome ? nomeComDose(m) : 'Remédio sem nome'}</h2>
+                  <div className="cf-acoes">
+                    {falaDisponivel && (
+                      <button type="button" className="link" aria-label={`Ouvir ${m.nome}`} onClick={() => falar(fraseDoRemedio(m))}>
+                        <Icone nome="som" tamanho={22} /> Ouvir
+                      </button>
+                    )}
+                    {!forcado && (
+                      <button type="button" className="link" aria-label={`${aberto ? 'Fechar' : 'Corrigir'} ${m.nome}`} aria-expanded={aberto}
+                        onClick={() => alternarAberto(m.id)}>
+                        {aberto ? 'Fechar' : 'Corrigir'}
+                      </button>
+                    )}
+                  </div>
+                </div>
 
-              {m.motivo_duvida && <p className="duvida">⚠️ {m.motivo_duvida}</p>}
-              {m.trecho_original && (
-                <p className="original">Na receita: <q>{m.trecho_original}</q></p>
-              )}
+                <Frase m={m} />
+                {conta && <p className={conta.bate ? 'cf-conta' : 'cf-aviso'}>{conta.texto}</p>}
+                {duvida && m.motivo_duvida && <p className="cf-aviso">A leitura ficou em dúvida: {m.motivo_duvida}</p>}
+                {falta.length > 0 && <p className="cf-aviso">A receita não diz {juntar(falta)}.</p>}
 
-              <div className="campos">
-                <label>Dosagem
-                  <input value={m.dosagem} placeholder="ex.: 50 mg" onChange={(e) => alterar(m.id, 'dosagem', e.target.value)} />
-                </label>
-                <label>Tipo
-                  <select value={m.forma} onChange={(e) => alterar(m.id, 'forma', e.target.value)}>
-                    {FORMAS.map(([v, r]) => <option key={v} value={v}>{r}</option>)}
-                  </select>
-                </label>
-                <label>Quanto tomar de cada vez
-                  <input value={m.quantidade_por_dose} onChange={(e) => alterar(m.id, 'quantidade_por_dose', e.target.value)} />
-                </label>
-                <label className="campo-largo">Orientações
-                  <input value={m.instrucoes} placeholder="ex.: tomar em jejum" onChange={(e) => alterar(m.id, 'instrucoes', e.target.value)} />
-                </label>
-              </div>
-
-              <fieldset className="horarios">
-                <legend>Horários {m.frequencia_texto && <span className="pequeno">({m.frequencia_texto})</span>}</legend>
-                <label className="checkbox">
-                  <input type="checkbox" checked={m.se_necessario} onChange={(e) => alterar(m.id, 'se_necessario', e.target.checked)} />
-                  Só quando precisar (dor, febre…)
-                </label>
-                {!m.se_necessario && (
-                  <div className="campos campos-ritmo">
-                    <label>Com que frequência
-                      <select value={[1, 2, 7].includes(m.intervalo_dias || 1) ? m.intervalo_dias || 1 : 'outro'}
-                        onChange={(e) => alterar(m.id, 'intervalo_dias', e.target.value === 'outro' ? 3 : Number(e.target.value))}>
-                        <option value={1}>Todo dia</option>
-                        <option value={2}>Dia sim, dia não</option>
-                        <option value={7}>1 vez por semana</option>
-                        <option value="outro">A cada tantos dias</option>
+                {aberto && (
+                  <div className="cf-campos">
+                    <label>Nome<input value={m.nome} onChange={(e) => alterar(m.id, 'nome', e.target.value)} /></label>
+                    <label>Dosagem<input value={m.dosagem} placeholder="ex.: 50 mg" onChange={(e) => alterar(m.id, 'dosagem', e.target.value)} /></label>
+                    <label>Tipo
+                      <select value={m.forma} onChange={(e) => alterar(m.id, 'forma', e.target.value)}>
+                        {FORMAS.map(([v, r]) => <option key={v} value={v}>{r}</option>)}
                       </select>
                     </label>
-                    {![1, 2, 7].includes(m.intervalo_dias || 1) && (
-                      <label>A cada quantos dias
-                        <input type="number" min="2" max="90" value={m.intervalo_dias}
-                          onChange={(e) => alterar(m.id, 'intervalo_dias', Math.max(2, Number(e.target.value) || 2))} />
+                    <label>Quanto por vez<input value={m.quantidade_por_dose} placeholder="ex.: 1 jato" onChange={(e) => alterar(m.id, 'quantidade_por_dose', e.target.value)} /></label>
+
+                    <div className="cf-largo cf-linha">
+                      <label className="cf-check">
+                        <input type="checkbox" checked={m.se_necessario} onChange={(e) => alterar(m.id, 'se_necessario', e.target.checked)} />
+                        Só quando precisar (dor, febre…)
+                      </label>
+                      <label className="cf-check">
+                        <input type="checkbox" checked={m.uso_continuo} onChange={(e) => alterar(m.id, 'uso_continuo', e.target.checked)} />
+                        Uso contínuo
+                      </label>
+                    </div>
+
+                    {!m.se_necessario && (
+                      <>
+                        <fieldset className="cf-largo cf-horarios">
+                          <legend>Horários</legend>
+                          {m.horarios.map((h, i) => (
+                            <span key={i} className="cf-hora">
+                              <input type="time" aria-label={`Horário ${i + 1}`} value={h}
+                                onChange={(e) => { const n = [...m.horarios]; n[i] = e.target.value; alterar(m.id, 'horarios', n) }} />
+                              <button type="button" aria-label={`Tirar o horário ${horaCurta(h)}`}
+                                onClick={() => alterar(m.id, 'horarios', m.horarios.filter((_, j) => j !== i))}>×</button>
+                            </span>
+                          ))}
+                          <button type="button" className="link" onClick={() => alterar(m.id, 'horarios', [...m.horarios, '12:00'])}>Mais um horário</button>
+                        </fieldset>
+                        <label>Com que frequência
+                          <select value={[1, 2, 7].includes(m.intervalo_dias || 1) ? m.intervalo_dias || 1 : 'outro'}
+                            onChange={(e) => alterar(m.id, 'intervalo_dias', e.target.value === 'outro' ? 3 : Number(e.target.value))}>
+                            <option value={1}>Todo dia</option>
+                            <option value={2}>Dia sim, dia não</option>
+                            <option value={7}>1 vez por semana</option>
+                            <option value="outro">A cada tantos dias</option>
+                          </select>
+                        </label>
+                        {![1, 2, 7].includes(m.intervalo_dias || 1) && (
+                          <label>A cada quantos dias
+                            <input type="number" min="2" max="90" value={m.intervalo_dias}
+                              onChange={(e) => alterar(m.id, 'intervalo_dias', Math.max(2, Number(e.target.value) || 2))} />
+                          </label>
+                        )}
+                        {m.intervalo_dias === 7 && (
+                          <label>Em qual dia
+                            <select value={m.dia_semana || ''} onChange={(e) => alterar(m.id, 'dia_semana', e.target.value)}>
+                              <option value="">Qualquer dia</option>
+                              {DIAS_SEMANA.map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}
+                            </select>
+                          </label>
+                        )}
+                      </>
+                    )}
+                    {!m.uso_continuo && !m.se_necessario && (
+                      <label>Por quantos dias
+                        <input type="number" min="0" max="365" value={m.duracao_dias || ''} placeholder="ex.: 5"
+                          onChange={(e) => alterar(m.id, 'duracao_dias', Number(e.target.value) || 0)} />
                       </label>
                     )}
-                    {m.intervalo_dias === 7 && (
-                      <label>Em qual dia
-                        <select value={m.dia_semana || ''} onChange={(e) => alterar(m.id, 'dia_semana', e.target.value)}>
-                          <option value="">Qualquer dia</option>
-                          {DIAS_SEMANA.map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}
+                    <label>Quantidade na receita
+                      <span className="cf-par">
+                        <input type="number" min="0" aria-label="Quantidade total na receita" value={m.quantidade_receitada || ''} placeholder="ex.: 21"
+                          onChange={(e) => alterar(m.id, 'quantidade_receitada', Number(e.target.value) || 0)} />
+                        <select aria-label="Unidade" value={m.unidade_receitada || ''} onChange={(e) => alterar(m.id, 'unidade_receitada', e.target.value)}>
+                          {UNIDADES.map(([v, r]) => <option key={v} value={v}>{r}</option>)}
                         </select>
+                      </span>
+                    </label>
+                    <label className="cf-largo">Orientações<input value={m.instrucoes} placeholder="ex.: depois de comer" onChange={(e) => alterar(m.id, 'instrucoes', e.target.value)} /></label>
+
+                    {falta.length > 0 && (
+                      <label className="cf-check cf-largo">
+                        <input type="checkbox" checked={Boolean(m.perguntar_farmacia)} onChange={(e) => alterar(m.id, 'perguntar_farmacia', e.target.checked)} />
+                        O médico não definiu. Perguntar na farmácia.
                       </label>
                     )}
+                    <button type="button" className="link cf-largo cf-remover" onClick={() => setMeds((l) => l.filter((x) => x.id !== m.id))}>
+                      Remover este remédio
+                    </button>
                   </div>
                 )}
-                {!m.se_necessario && (
-                  <div className="lista-horarios">
-                    {m.horarios.map((h, i) => (
-                      <span key={i} className="chip-horario">
-                        <input
-                          type="time"
-                          aria-label={`Horário ${i + 1}`}
-                          value={h}
-                          onChange={(e) => {
-                            const novos = [...m.horarios]
-                            novos[i] = e.target.value
-                            alterar(m.id, 'horarios', novos)
-                          }}
-                        />
-                        <button type="button" aria-label="Remover horário" onClick={() => alterar(m.id, 'horarios', m.horarios.filter((_, j) => j !== i))}>×</button>
-                      </span>
-                    ))}
-                    <button type="button" className="botao botao-pequeno" onClick={() => alterar(m.id, 'horarios', [...m.horarios, '12:00'])}>+ horário</button>
-                  </div>
-                )}
-              </fieldset>
+              </li>
+            )
+          })}
+        </ul>
 
-              <div className="duracao">
-                <label className="checkbox">
-                  <input type="checkbox" checked={m.uso_continuo} onChange={(e) => alterar(m.id, 'uso_continuo', e.target.checked)} />
-                  Uso contínuo
-                </label>
-                {!m.uso_continuo && (
-                  <label>Por quantos dias
-                    <input type="number" min="0" max="365" value={m.duracao_dias || ''} placeholder="—"
-                      onChange={(e) => alterar(m.id, 'duracao_dias', Number(e.target.value) || 0)} />
-                  </label>
-                )}
-              </div>
+        <button type="button" className="link cf-adicionar" onClick={() => {
+          const novo = novoRemedio(meds.length)
+          setMeds((l) => [...l, novo])
+          setAbertos((s) => new Set(s).add(novo.id))
+        }}>
+          Adicionar remédio que faltou
+        </button>
 
-              <button type="button" className="link-remover" onClick={() => setMeds((l) => l.filter((x) => x.id !== m.id))}>
-                Remover este remédio
-              </button>
-            </article>
-          ))}
-
-          <button type="button" className="botao" onClick={() => setMeds((l) => [...l, novoRemedio(l.length)])}>
-            + Adicionar remédio que faltou
-          </button>
-        </div>
-      </div>
-
-      <div className="confirmacao">
-        <fieldset className="quem-conferiu">
-          <legend>Quem conferiu com a receita?</legend>
-          <div className="opcoes-conferiu">
-            {Object.entries(QUEM_CONFERIU).map(([id, rotulo]) => (
-              <label key={id} className="opcao">
+        <fieldset className="cf-quem">
+          <legend>Quem está conferindo?</legend>
+          <div className="cf-opcoes">
+            {QUEM.map(([id, rotulo]) => (
+              <label key={id}>
                 <input type="radio" name="quem" value={id} checked={quem === id} onChange={() => setQuem(id)} />
-                {rotulo.charAt(0).toUpperCase() + rotulo.slice(1)}
+                {rotulo}
               </label>
             ))}
-            <label className="opcao">
-              <input type="radio" name="quem" value="ninguem" checked={quem === 'ninguem'} onChange={() => setQuem('ninguem')} />
-              Ainda não tem quem confira
-            </label>
           </div>
           {quem === 'ninguem' && (
-            <p className="pequeno">
-              Tudo bem: o cartão sai com o aviso "ainda não conferido" e um QR code para o farmacêutico conferir
-              quando você for buscar o remédio.
+            <p className="cf-conta">
+              O cartão sai com o aviso "ainda não conferido" e um QR code para o farmacêutico conferir quando a pessoa for
+              buscar o remédio.
             </p>
           )}
         </fieldset>
-        <div className="acoes">
-          <button className="botao" onClick={onVoltar}>Voltar</button>
-          <button
-            className="botao botao-primario"
-            disabled={!quem || nenhum || !valido}
-            onClick={() => onConfirmar(
-              meds.map((m) => ({ ...m, horarios: [...m.horarios].sort((a, b) => ordemDoDia(a) - ordemDoDia(b)) })),
-              quem === 'ninguem' ? null : quem,
-            )}
-          >
-            Continuar
-          </button>
+
+        {pendentes.length > 0 && (
+          <p className="cf-conta" role="status">
+            Antes de continuar: complete ou marque "perguntar na farmácia" em {juntar(pendentes.map((m) => m.nome || 'remédio sem nome'))}.
+          </p>
+        )}
+        {!valido && <p className="cf-conta" role="status">Cada remédio precisa de um nome e de pelo menos um horário.</p>}
+
+        <div className="cf-fim">
+          <button type="button" className="botao botao-primario" disabled={!podeContinuar} onClick={continuar}>Está igual, continuar</button>
+          <button type="button" className="link" onClick={onVoltar}>{previa ? 'Trocar a foto' : 'Voltar'}</button>
         </div>
-        {!valido && <p className="pequeno">Cada remédio precisa de um nome e de pelo menos um horário.</p>}
       </div>
+
+      {ampliada && (
+        <div className="modal-fundo" onClick={() => setAmpliada(false)}>
+          <div className="cf-ampliada" role="dialog" aria-modal="true" aria-label="Foto da receita ampliada" onClick={(e) => e.stopPropagation()}>
+            <img src={previa} alt="Foto da receita, ampliada" />
+            <button type="button" className="botao" onClick={() => setAmpliada(false)}>Fechar</button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
