@@ -366,3 +366,15 @@ main.inicio-cheia { max-width: none; padding: 0; }
 /* Voltar sempre no canto superior esquerdo */
 .topo-esquerda { display: flex; align-items: center; gap: 4px 24px; flex-wrap: wrap; }
 .topo-voltar { font-size: 18px; }
+
+/* Celular: título ocupa a largura, quadros sem sobra, sem efeito de "hover" grudado no toque */
+@media (max-width: 700px) {
+  .in-hero h1 { font-size: clamp(60px, 21vw, 124px); }
+  .in-papel { height: auto; }
+  .cf-principal h1 { font-size: clamp(44px, 15.5vw, 72px); }
+}
+@media (hover: none) {
+  a:hover, .link:hover, .in-carta:hover strong { color: var(--tinta); }
+  .botao:hover { background: #fff; }
+  .botao-primario:hover { background: var(--tinta); }
+}
