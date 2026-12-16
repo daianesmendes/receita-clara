@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Inicio from './components/Inicio'
+import Icone from './components/Icone'
 import Conferir from './components/Conferir'
 import Cartao from './components/Cartao'
 import MeMostra from './components/MeMostra'
@@ -36,6 +37,30 @@ export default function App() {
   const [demonstracao, setDemonstracao] = useState(doLink?.meta.demonstracao || null)
   const [erro, setErro] = useState('')
   const [mensagem, setMensagem] = useState(0)
+  const passos = useRef(0) // quantas etapas o app empilhou no histórico do navegador
+  // Se o navegador voltar para uma etapa cujos dados já foram limpos, mostra o início.
+  const semDados = (etapa === 'conferir' && !resultado) || (['mostra', 'cartao'].includes(etapa) && !medicamentos.length)
+
+  // Cada etapa vira uma entrada no histórico: o botão Voltar do app e o do navegador fazem a mesma coisa.
+  const ir = (nova) => {
+    passos.current += 1
+    history.pushState({ etapa: nova }, '')
+    setEtapa(nova)
+  }
+  const voltar = () => {
+    if (passos.current > 0) history.back()
+    else recomecar()
+  }
+  useEffect(() => {
+    history.replaceState({ etapa: history.state?.etapa || etapa }, '')
+    const aoVoltar = (e) => {
+      passos.current = Math.max(0, passos.current - 1)
+      setEtapa(e.state?.etapa || 'inicio')
+    }
+    window.addEventListener('popstate', aoVoltar)
+    return () => window.removeEventListener('popstate', aoVoltar)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     if (etapa !== 'lendo') return
@@ -56,7 +81,7 @@ export default function App() {
       setResultado({ ...r, ...extra, medicamentos: comIdECor(r.medicamentos) })
       setConferidoPor(null)
       setDemonstracao(null)
-      setEtapa('conferir')
+      ir('conferir')
     }
     try {
       const corpo = await preparar()
@@ -91,7 +116,8 @@ export default function App() {
     })
 
   const recomecar = () => {
-    history.replaceState(null, '', window.location.pathname + window.location.search)
+    history.replaceState({ etapa: 'inicio' }, '', window.location.pathname + window.location.search)
+    passos.current = 0
     setCompartilhado(false)
     setResultado(null)
     setMedicamentos([])
@@ -104,7 +130,7 @@ export default function App() {
 
   // Farmacêutico ou agente abre o QR de um cartão ainda não conferido e confere na hora.
   const conferirCartaoRecebido = () => {
-    history.replaceState(null, '', window.location.pathname + window.location.search)
+    history.replaceState({ etapa: 'cartao' }, '', window.location.pathname + window.location.search)
     // O link não leva os dados da leitura da IA: o profissional confere direto com a receita em papel.
     const meds = medicamentos.map((m) => ({
       ...m, confianca: 'alta', motivo_duvida: '', trecho_original: '', manual: true,
@@ -114,22 +140,29 @@ export default function App() {
     setCompartilhado(false)
     setPrevia(null)
     setPreviaTexto(null)
-    setEtapa('conferir')
+    ir('conferir')
   }
 
   return (
     <div className="app">
       <header className="topo nao-imprimir">
         <div className="topo-dentro">
-          <button className="marca" onClick={recomecar} aria-label="Receita Clara, voltar ao início">
-            Receita Clara
-          </button>
+          <div className="topo-esquerda">
+            {etapa !== 'inicio' && etapa !== 'lendo' && !semDados && (
+              <button type="button" className="link topo-voltar" onClick={voltar} aria-label="Voltar para a etapa anterior">
+                <Icone nome="voltar" tamanho={22} /> Voltar
+              </button>
+            )}
+            <button className="marca" onClick={recomecar} aria-label="Receita Clara, voltar ao início">
+              Receita Clara
+            </button>
+          </div>
           <a className="topo-link" href="./avaliacao.html">Como medimos a leitura</a>
         </div>
       </header>
 
-      <main className={{ mostra: 'cheia', conferir: 'larga', inicio: 'inicio-cheia' }[etapa]}>
-        {etapa === 'inicio' && <Inicio
+      <main className={{ mostra: 'cheia', conferir: 'larga', inicio: 'inicio-cheia' }[semDados ? 'inicio' : etapa]}>
+        {(etapa === 'inicio' || semDados) && <Inicio
             onImagem={lerImagem}
             onTexto={lerTexto}
             onManual={() => {
@@ -138,7 +171,7 @@ export default function App() {
               setConferidoPor(null)
               setDemonstracao(null)
               setResultado({ eh_receita: true, legibilidade: 'boa', observacoes_gerais: '', medicamentos: [] })
-              setEtapa('conferir')
+              ir('conferir')
             }}
             erro={erro}
           />}
@@ -157,12 +190,12 @@ export default function App() {
             previa={previa}
             previaTexto={previaTexto}
             conferidoInicial={conferidoPor}
-            onVoltar={() => setEtapa('inicio')}
+            onVoltar={voltar}
             onConfirmar={(meds, quem) => {
               setMedicamentos(meds)
               setConferidoPor(quem)
               setResultado((r) => ({ ...r, medicamentos: meds }))
-              setEtapa('mostra')
+              ir('mostra')
             }}
           />
         )}
@@ -172,9 +205,9 @@ export default function App() {
             medicamentos={medicamentos}
             onConcluir={(r) => {
               setDemonstracao(r)
-              setEtapa('cartao')
+              ir('cartao')
             }}
-            onPular={() => setEtapa('cartao')}
+            onPular={() => ir('cartao')}
           />
         )}
 
@@ -185,8 +218,8 @@ export default function App() {
             conferidoPor={conferidoPor}
             demonstracao={demonstracao}
             onNova={recomecar}
-            onEditar={() => setEtapa('conferir')}
-            onMeMostra={() => setEtapa('mostra')}
+            onEditar={() => ir('conferir')}
+            onMeMostra={() => ir('mostra')}
             onConferirRecebido={conferirCartaoRecebido}
           />
         )}

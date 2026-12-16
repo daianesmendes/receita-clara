@@ -362,3 +362,7 @@ main.inicio-cheia { max-width: none; padding: 0; }
 .caso tr.falhou td { background: var(--aviso); }
 .placar-item.bom strong, .placar-item.ruim strong, .placar-item strong { color: var(--tinta); }
 .placar-item.ruim { border-top-color: var(--aviso); border-top-width: 6px; }
+
+/* Voltar sempre no canto superior esquerdo */
+.topo-esquerda { display: flex; align-items: center; gap: 4px 24px; flex-wrap: wrap; }
+.topo-voltar { font-size: 18px; }

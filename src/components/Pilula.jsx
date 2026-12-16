@@ -68,6 +68,14 @@ export default function Pilula({ forma = 'comprimido', cor = '#2F6FDB', tamanho 
           <path d="M8 11h24" stroke="#fff" strokeWidth="2.6" strokeDasharray="3 2" />
         </svg>
       )
+    case 'outro':
+      // Forma neutra (caixinha) para o que não é comprimido nem frasco: não fingir que é pílula.
+      return (
+        <svg {...props}>
+          <rect x="7" y="10" width="26" height="22" rx="3" fill={cor} {...traco} />
+          <path d="M7 17h26" stroke="#fff" strokeWidth="2.6" />
+        </svg>
+      )
     default:
       return (
         <svg {...props}>

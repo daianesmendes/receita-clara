@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import dados from './casos.json'
 import salvos from './resultados.json'
 import { pontuarCaso, resumir } from './pontuar'
+import Icone from '../components/Icone'
 import { prepararImagem } from '../lib/imagem'
 import { lerReceita } from '../lib/api'
 
@@ -52,8 +53,12 @@ export default function Avaliacao() {
     <div className="app">
       <header className="topo">
         <div className="topo-dentro">
-          <a className="marca" href="./">Receita Clara</a>
-          <a className="topo-link" href="./">Voltar ao app</a>
+          <div className="topo-esquerda">
+            <a className="link topo-voltar" href="./" aria-label="Voltar para o app">
+              <Icone nome="voltar" tamanho={22} /> Voltar
+            </a>
+            <a className="marca" href="./">Receita Clara</a>
+          </div>
         </div>
       </header>
       <main className="avaliacao larga">

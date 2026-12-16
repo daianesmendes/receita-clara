@@ -29,6 +29,7 @@ const TRACOS = {
       <circle cx="20" cy="22" r="6.5" />
     </>
   ),
+  voltar: <path d="M25 8L13 20l12 12" />,
   som: <path d="M5 15v10h7l9 7V8l-9 7zM27 14a8 8 0 0 1 0 12M31 9a15 15 0 0 1 0 22" />,
 }
 
