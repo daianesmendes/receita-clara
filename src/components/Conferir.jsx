@@ -96,7 +96,7 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
       )}
 
       <div className="cf-principal">
-        <h1>Está igual à receita?</h1>
+        <h1>Confere com a receita?</h1>
         <p className="cf-lead">
           Compare com a {previa ? 'foto' : 'receita'}. Esta etapa é para quem lê bem. Os horários são uma sugestão nossa e
           podem mudar conforme a rotina da pessoa.
@@ -274,7 +274,7 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
         {!valido && <p className="cf-conta" role="status">Cada remédio precisa de um nome e de pelo menos um horário.</p>}
 
         <div className="cf-fim">
-          <button type="button" className="botao botao-primario" disabled={!podeContinuar} onClick={continuar}>Está igual, continuar</button>
+          <button type="button" className="botao botao-primario" disabled={!podeContinuar} onClick={continuar}>Confere, continuar</button>
           <button type="button" className="link" onClick={onVoltar}>{previa ? 'Trocar a foto' : 'Voltar'}</button>
         </div>
       </div>

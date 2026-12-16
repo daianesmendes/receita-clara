@@ -1,13 +1,13 @@
-# 💊 Receita Clara
+# Receita Clara
 
 **Toda consulta termina com "entendeu?". Aqui, a pergunta é "me mostra?".**
 
-Uma ferramenta para agentes de saúde, farmacêuticos e famílias garantirem que a pessoa entendeu como tomar os remédios, mesmo quem não lê bem. A IA lê a receita, quem lê bem confere, e a própria pessoa **mostra** como vai tomar, arrastando os remédios para a hora do dia. O app aponta onde houve confusão, e ela leva para casa um cartão com desenhos, voz e QR code.
+Uma ferramenta para agentes de saúde, farmacêuticos e famílias garantirem que a pessoa entendeu como tomar os remédios, mesmo quem não lê bem. A IA lê a receita, quem lê bem confere, e a própria pessoa **mostra** como vai tomar, tocando na hora do dia de cada remédio, sem precisar ler. O app aponta onde houve confusão, e ela leva para casa um cartão com desenhos, voz e QR code.
 
 Projeto individual para o 1º Hackathon Tech Girls · tema Saúde Pública. **Todos os dados são fictícios.**
 
-- 🌐 **App no ar:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br
-- 📊 **Como medimos a qualidade:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html
+- **App no ar:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br
+- **Como medimos a qualidade:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html
 
 ---
 
@@ -31,11 +31,15 @@ Pedir que o paciente explique ou demonstre o que entendeu é uma técnica conhec
 
 1. **Fotografe a receita**, cole o texto ou preencha à mão.
 2. **A IA lê** e separa remédio, dose, quantas vezes ao dia, intervalo de dias, duração e orientações. Ela só transcreve: não sugere, troca nem corrige dose.
-3. **Quem lê bem confere**, com a foto ao lado. Itens duvidosos aparecem em amarelo ou vermelho, e um botão 🔊 lê como o app entendeu cada remédio. A pessoa escolhe quem conferiu: familiar, farmacêutico(a), agente de saúde ou a própria pessoa.
-4. **Me Mostra:** a pessoa arrasta cada remédio para Manhã, Almoço, Tarde, Noite, Hora de dormir ou "Só quando precisar". Também dá para tocar no remédio e depois tocar no horário. O app compara com a receita e aponta a confusão ("Colocou a losartana de manhã, mas é à noite"). Quem acompanha reexplica só aquilo.
-5. **Cartão para levar:** remédios agrupados por período do dia, com desenho e cor de cada um, frases simples, áudio, **QR code impresso** (a família aponta o celular e ouve a orientação) e lembretes no app de agenda do celular. O cartão mostra quem conferiu e se a pessoa demonstrou que entendeu.
+3. **Quem lê bem confere ("Confere com a receita?")**, com a foto ao lado. Cada remédio vira uma frase simples ("1 cápsula às **6h, 14h e 22h**, por **7 dias**"), com "Ouvir" e "Corrigir". Os campos só abrem em "Corrigir" ou quando falta informação ou a leitura ficou em dúvida. A pessoa escolhe quem conferiu: familiar, farmacêutico, agente de saúde, a própria pessoa ou "ninguém ainda".
+   - **Conta da receita, feita em código:** unidades por vez × vezes por dia × dias, comparada com a quantidade total da receita. "A conta fecha: 3 por dia em 7 dias são 21 cápsulas, como na receita." Se não fechar, o app avisa e pede conferência, mas nunca corrige sozinho. A conta não é feita para uso contínuo, "se precisar" ou quando falta algum dado.
+   - **Dado que falta:** se a receita não diz a quantidade ou por quantos dias, aparece o aviso, e o app não continua até alguém preencher ou marcar "O médico não definiu. Perguntar na farmácia." Nunca inventa o valor.
+4. **Me Mostra ("Quando você toma este?"):** um remédio por vez. A pessoa toca nos momentos do dia (ao acordar 6h, café da manhã 8h, almoço 12h, tarde 14h, janta 20h, na cama 22h, ou "só quando precisar"); tocar de novo tira. Também dá para arrastar o remédio até o momento. Ao confirmar, o app marca **"Faltou"** e **"Sobrou"** e explica sem tom de bronca ("Amoxicilina é de 8 em 8 horas: ao acordar, às 6h; à tarde, às 14h e na hora de dormir, às 22h"). Se o horário da receita não for um dos seis, o app mostra a hora real, sem arredondar. Quem acompanha reexplica só aquilo.
+5. **Cartão A4 para levar:** "Meus remédios do dia", com uma linha por momento do dia, o desenho e a cor de cada remédio, "Até quando tomar" (com a conta da receita quando ela fecha), **QR code impresso** (a família aponta o celular e ouve a orientação), quem conferiu e se a pessoa mostrou que entendeu. Legível em preto e branco. Na tela, também tem áudio, lembretes no app de agenda e envio pelo WhatsApp.
 
-**E se não houver quem confira?** O cartão sai com o selo "⚠️ Ainda não conferido". Na farmácia, o farmacêutico aponta a câmera para o QR code, toca em "Sou profissional de saúde: conferir agora" e confirma. O cartão passa a mostrar "✅ Conferido por farmacêutico(a)".
+Todas as telas têm "Voltar" no canto superior esquerdo, ligado ao voltar do navegador.
+
+**E se não houver quem confira?** O cartão sai com o aviso "Ainda não conferido: mostre este cartão ao farmacêutico". Na farmácia, o farmacêutico aponta a câmera para o QR code, toca em "Sou profissional de saúde: conferir agora" e confirma. O cartão passa a mostrar "Conferido com a receita por farmacêutico(a)".
 
 Quando o remédio está na lista da Farmácia Popular, o cartão avisa: **"Pode ser gratuito… pergunte se há estoque"**, com a data da lista consultada.
 
@@ -51,7 +55,7 @@ O que o Receita Clara acrescenta:
 
 ## Segurança e privacidade
 
-- **A IA não decide nada sozinha.** Ela só transcreve, e uma pessoa que lê bem confere. As frases do cartão e a comparação do Me Mostra são montadas por regras simples, sem IA, e têm testes automáticos (`npm test`).
+- **A IA não decide nada sozinha.** Ela só transcreve, e uma pessoa que lê bem confere. As frases do cartão, a comparação do Me Mostra e a conta da receita são feitas por regras simples, sem IA, e têm 18 testes automáticos (`npm test`).
 - **Na dúvida, o app avisa.** Se a IA escrever qualquer dúvida, ou se faltar horário, o servidor nunca marca o item como "leitura clara".
 - **Sem banco de dados.** O app não guarda a foto. O cartão compartilhado vai inteiro dentro do link (depois do `#`), que nunca chega ao servidor.
 - Nome do paciente, do médico, CRM e CPF **não são extraídos**.
@@ -82,7 +86,8 @@ Para rodar de novo: `npm run dev`, abra `/avaliacao.html` e clique em "Rodar ava
 - **Front:** React + Vite (gera arquivos estáticos)
 - **Back:** um endpoint PHP (`api/ler-receita.php`), sem banco de dados, rodando em hospedagem compartilhada (HostGator)
 - **IA:** Google Gemini (plano gratuito do Google AI Studio), com leitura de imagem e saída estruturada em JSON Schema. O mesmo endpoint também funciona com o Claude, da Anthropic: basta trocar `provedor` no `config.php`
-- **No navegador:** Web Speech API (voz), `qrcode.react` (QR code), arrastar com Pointer Events (dedo e mouse), canvas (reduz a foto antes de enviar), geração de .ics (lembretes)
+- **No navegador:** Web Speech API (voz), `qrcode.react` (QR code), toque e arrastar com Pointer Events (dedo e mouse), canvas (reduz a foto antes de enviar), geração de .ics (lembretes), History API (Voltar)
+- **Design:** fonte Archivo, cores chapadas da faixa do dia, ícones em SVG próprios, sem emoji; áreas de toque de pelo menos 44px, foco visível e testado em 360px e 1280px. O cartão é pensado para A4.
 - **Dados:** lista de medicamentos da Farmácia Popular em JSON (`src/data/farmacia-popular.json`)
 
 ## Rodar localmente
@@ -94,7 +99,7 @@ npm install
 cp api/config.example.php api/config.php   # e coloque a sua chave gratuita do Gemini
 php -S localhost:8000 -t .                  # terminal 1: API
 npm run dev                                 # terminal 2: front (proxy /api -> :8000)
-npm test                                    # testes do Me Mostra
+npm test                                    # testes do Me Mostra e da conta da receita
 ```
 
 ## Publicar na HostGator (hospedagem compartilhada)
@@ -112,7 +117,7 @@ Ou, à mão:
 ## Limitações e próximos passos
 
 - **Fotos reais:** incluir na avaliação fotos de celular (luz ruim, papel amassado, ângulo torto).
-- **Teste com pessoas:** validar o Me Mostra com idosos e cuidadores, principalmente o arrastar no celular.
+- **Teste com pessoas:** validar o Me Mostra com idosos e cuidadores, principalmente o toque nas faixas e a voz no celular.
 - **Letra manuscrita difícil** pode ser lida errado, e a IA pode confundir remédios de nome parecido. Por isso a conferência por quem lê bem é obrigatória, com a foto ao lado.
 - **Plano gratuito do Gemini:** o Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.
 - **Lista da Farmácia Popular:** é uma lista de referência. Estar na lista não garante estoque: a dosagem e a disponibilidade devem ser confirmadas na farmácia ou na UBS.
