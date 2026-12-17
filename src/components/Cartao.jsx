@@ -108,17 +108,37 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
         </div>
       )}
 
+      {/* Quem monta o cartão é o profissional: o principal é imprimir.
+          Quem abre pelo QR code (a família) recebe "Ouvir o cartão" como principal. */}
       <div className="ct-barra nao-imprimir">
-        {falaDisponivel && (
-          <button type="button" className="botao botao-primario" onClick={() => tocar('tudo', textoCompleto())}>
-            <Icone nome="som" tamanho={26} /> {falando === 'tudo' ? 'Parar' : 'Ouvir o cartão'}
-          </button>
+        {compartilhado ? (
+          <>
+            {falaDisponivel && (
+              <button type="button" className="botao botao-primario" onClick={() => tocar('tudo', textoCompleto())}>
+                <Icone nome="som" tamanho={26} /> {falando === 'tudo' ? 'Parar' : 'Ouvir o cartão'}
+              </button>
+            )}
+            <div className="ct-links">
+              <button type="button" className="link" onClick={() => window.print()}>Imprimir</button>
+              <button type="button" className="link" onClick={() => gerarLembretes(medicamentos)}>Lembretes no celular</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <button type="button" className="botao botao-primario" onClick={() => window.print()}>
+              <Icone nome="impressora" tamanho={26} /> Imprimir cartão
+            </button>
+            <div className="ct-links">
+              {falaDisponivel && (
+                <button type="button" className="link" onClick={() => tocar('tudo', textoCompleto())}>
+                  <Icone nome="som" tamanho={22} /> {falando === 'tudo' ? 'Parar' : 'Ouvir'}
+                </button>
+              )}
+              <button type="button" className="link" onClick={() => setMostrarQr(true)}>Enviar para a família</button>
+              <button type="button" className="link" onClick={() => gerarLembretes(medicamentos)}>Lembretes no celular</button>
+            </div>
+          </>
         )}
-        <div className="ct-links">
-          <button type="button" className="link" onClick={() => window.print()}>Imprimir</button>
-          <button type="button" className="link" onClick={() => setMostrarQr(true)}>Enviar para a família</button>
-          <button type="button" className="link" onClick={() => gerarLembretes(medicamentos)}>Lembretes no celular</button>
-        </div>
       </div>
 
       <article className="ct" aria-label="Cartão de remédios">
