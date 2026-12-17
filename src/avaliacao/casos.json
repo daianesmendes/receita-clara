@@ -739,6 +739,140 @@
           }
         ]
       }
+    },
+    {
+      "id": "foto-real-a",
+      "titulo": "Foto real: letra de forma",
+      "dificuldade": "foto real",
+      "tipo": "imagem",
+      "arquivo": "avaliacao/fotos/foto-real-a-letra-de-forma.jpg",
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "losartana"
+            ],
+            "dosagem": "50",
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "metformina"
+            ],
+            "dosagem": "850",
+            "doses_por_dia": 2,
+            "uso_continuo": true,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "dipirona"
+            ],
+            "dosagem": "500",
+            "doses_por_dia": "se_necessario",
+            "uso_continuo": false,
+            "duracao_dias": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "foto-real-b",
+      "titulo": "Foto real: letra cursiva, papel amassado e pouca luz",
+      "dificuldade": "foto real",
+      "tipo": "imagem",
+      "arquivo": "avaliacao/fotos/foto-real-b-cursiva-amassada.jpg",
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "amoxicilina"
+            ],
+            "dosagem": "500",
+            "doses_por_dia": 3,
+            "uso_continuo": false,
+            "duracao_dias": 7
+          },
+          {
+            "chave": [
+              "prednisona"
+            ],
+            "dosagem": "20",
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 5
+          },
+          {
+            "chave": [
+              "loratadina"
+            ],
+            "dosagem": null,
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 10,
+            "dosagem_ausente": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "foto-real-c",
+      "titulo": "Foto real: torta, com nome escrito errado",
+      "dificuldade": "foto real",
+      "tipo": "imagem",
+      "arquivo": "avaliacao/fotos/foto-real-c-torta.jpg",
+      "esperado": {
+        "eh_receita": true,
+        "medicamentos": [
+          {
+            "chave": [
+              "alendronato",
+              "alentradona",
+              "alendronona"
+            ],
+            "dosagem": "70",
+            "doses_por_dia": 1,
+            "intervalo_dias": 7,
+            "dia_semana": "domingo",
+            "uso_continuo": false,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "carvedilol",
+              "cervedilol",
+              "ceryedilol",
+              "carvedil"
+            ],
+            "dosagem": "6.25",
+            "quantidade": [
+              "1 e 1/2",
+              "1 e ½",
+              "1½",
+              "1.5",
+              "um e meio",
+              "1 e meio",
+              "1 comprimido e meio"
+            ],
+            "doses_por_dia": 2,
+            "uso_continuo": false,
+            "duracao_dias": 0
+          },
+          {
+            "chave": [
+              "omeprazol"
+            ],
+            "dosagem": "20",
+            "doses_por_dia": 1,
+            "uso_continuo": false,
+            "duracao_dias": 0
+          }
+        ]
+      }
     }
   ]
 }

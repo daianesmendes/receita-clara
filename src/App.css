@@ -384,3 +384,4 @@ main.inicio-cheia { max-width: none; padding: 0; }
 }
 .mm-hora-real { font-weight: 800; opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .mm-voz { font-size: 16px; margin-top: 6px; }
+.dif-foto.real, .dificuldade.dif-foto { background: var(--tinta); color: #fff; }

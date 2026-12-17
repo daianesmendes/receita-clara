@@ -64,20 +64,21 @@ O que o Receita Clara acrescenta:
 
 ## Como medimos a qualidade da leitura
 
-A página [`/avaliacao.html`](https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html) mostra o resultado de **16 receitas fictícias com gabarito**: digitada, escrita à mão, pediátrica, idoso com 6 remédios, foto torta e desfocada, letra a lápis apagada, foto escura, foto cortada no meio, dose riscada e corrigida, só nomes comerciais, meio comprimido, remédio semanal e de dia sim, dia não, siglas médicas (SL, SN) e uma foto que não é receita.
+A página [`/avaliacao.html`](https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html) mostra o resultado de **19 receitas fictícias com gabarito**: **3 fotos de celular de receitas escritas à mão** (letra de forma, letra cursiva em papel amassado com pouca luz, e foto torta com nome escrito errado) e 16 imagens geradas no computador: digitada, escrita à mão, pediátrica, idoso com 6 remédios, foto torta e desfocada, letra a lápis apagada, foto escura, foto cortada no meio, dose riscada e corrigida, só nomes comerciais, meio comprimido, remédio semanal e de dia sim, dia não, siglas médicas (SL, SN) e uma foto que não é receita.
 
 Para cada remédio conferimos se foi encontrado, a dosagem, quantas vezes ao dia e a duração. Quando a receita pede, também o princípio ativo a partir da marca, a quantidade por dose, o intervalo de dias, o dia da semana e a orientação de uso. Contamos ainda:
 - **remédios inventados:** a IA listou algo que não está na receita;
 - **erros sem aviso:** a IA errou e marcou a leitura como clara, ou deixou um remédio de fora. É o pior tipo de erro, e o número que queremos em zero.
 
-**Resultado atual:** 169 de 169 itens certos, 40 de 40 remédios encontrados, 0 inventados e 0 erros sem aviso.
+**Resultado atual:** 208 de 208 itens certos, 49 de 49 remédios encontrados, 0 inventados e 0 erros sem aviso. Antes dos ajustes motivados pelas fotos reais, eram 197 de 204, com 5 erros sem aviso.
 
 **O que a avaliação revelou e corrigimos:**
 1. **Remédio semanal virava diário.** Com "1 vez por semana" e "dia sim, dia não", o cartão mandava tomar todo dia, sem aviso. O app agora entende o intervalo de dias e o dia da semana, e avisa "não é todo dia".
 2. **Foto cortada.** A IA percebia o corte, mas marcava a leitura como clara ou deixava o remédio de fora. Agora qualquer dúvida derruba a confiança e o item fica destacado.
 3. **Serviço gratuito sobrecarregado.** O servidor tenta de novo sozinho. Se mesmo assim a leitura falhar, as receitas de exemplo abrem em **modo demonstração**, com uma leitura salva, para a demo nunca parar.
+4. **Fotos reais de celular.** Elas pegaram erros que as imagens geradas não pegavam: a IA marcava "uso contínuo" sem estar escrito, leu "1 e ½ comprimido" como "meio comprimido", completou uma dosagem ausente e trocou um nome escrito errado ("Alentradona") sem avisar. As regras mudaram: ela só marca o que está escrito, avisa quando corrige um nome e trata frações escritas à mão como "confira".
 
-**Limite honesto:** as imagens de teste são geradas por computador, mais limpas que uma foto de celular de verdade. Fotos reais estão nos próximos passos.
+**Limite honesto:** são só 3 fotos reais, todas escritas por nós. A IA também não responde sempre igual: numa rodada, ela deixou de fora um remédio da foto cortada, e na seguinte, não. Por isso a conferência por quem lê bem continua obrigatória.
 
 Para rodar de novo: `npm run dev`, abra `/avaliacao.html` e clique em "Rodar avaliação". O gabarito fica em `src/avaliacao/casos.json`, e as imagens são geradas com `npm run gerar-receitas`.
 
@@ -116,7 +117,7 @@ Ou, à mão:
 
 ## Limitações e próximos passos
 
-- **Fotos reais:** incluir na avaliação fotos de celular (luz ruim, papel amassado, ângulo torto).
+- **Mais fotos reais:** ampliar a avaliação com receitas escritas por outras pessoas, com outras letras.
 - **Teste com pessoas:** validar o Me Mostra com idosos e cuidadores, principalmente o toque nas faixas e a voz no celular.
 - **Letra manuscrita difícil** pode ser lida errado, e a IA pode confundir remédios de nome parecido. Por isso a conferência por quem lê bem é obrigatória, com a foto ao lado.
 - **Plano gratuito do Gemini:** o Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.

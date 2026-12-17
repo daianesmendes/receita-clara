@@ -64,7 +64,8 @@ export default function Avaliacao() {
       <main className="avaliacao larga">
         <h1>Como medimos a qualidade da leitura</h1>
         <p className="lead">
-          Criamos {casos.length} receitas fictícias, das fáceis às difíceis, cada uma com um gabarito. Passamos todas
+          Criamos {casos.length} receitas fictícias, das fáceis às difíceis, cada uma com um gabarito: imagens geradas no
+          computador e 3 fotos de celular de receitas escritas à mão (nomes inventados). Passamos todas
           pelo Receita Clara e conferimos, item por item, se a IA leu certo. O mais importante: quando a IA erra,
           ela avisa que a leitura estava difícil? Um erro sem aviso é o pior caso.
         </p>
@@ -109,6 +110,12 @@ export default function Avaliacao() {
             <li>
               <strong>Serviço gratuito sobrecarregado.</strong> Algumas leituras falhavam por excesso de uso. O servidor
               agora tenta de novo sozinho antes de mostrar erro.
+            </li>
+            <li>
+              <strong>Fotos reais de celular pegaram o que as imagens geradas não pegavam.</strong> A IA marcava "uso
+              contínuo" sem estar escrito, leu "1 e ½ comprimido" como "meio comprimido", completou uma dosagem que não
+              estava na receita e trocou um nome escrito errado ("Alentradona") sem avisar. Ajustamos as regras: agora ela
+              só marca o que está escrito, avisa quando corrige um nome e marca frações escritas à mão como "confira".
             </li>
           </ol>
         </section>

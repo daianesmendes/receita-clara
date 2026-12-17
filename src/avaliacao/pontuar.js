@@ -60,6 +60,12 @@ export function pontuarCaso(caso, resultado) {
       verificacoes.push({ remedio: nome, campo: 'Dosagem', ok, lido: m.dosagem || '(vazio)' })
       if (!ok) erros.push('dosagem')
     }
+    if (e.dosagem_ausente) {
+      // A receita não diz a dosagem: a IA não pode inventar uma.
+      const ok = !m.dosagem.trim()
+      verificacoes.push({ remedio: nome, campo: 'Não inventou dosagem (a receita não diz)', ok, lido: m.dosagem || '(vazio)' })
+      if (!ok) erros.push('dosagem inventada')
+    }
     if (e.principio) {
       const ok = normalizar(m.principio_ativo).includes(e.principio)
       verificacoes.push({ remedio: nome, campo: 'Princípio ativo (a partir da marca)', ok, lido: m.principio_ativo || '(vazio)' })
