@@ -1,33 +1,255 @@
 {
-  "fonte": "Programa Farmácia Popular do Brasil, Ministério da Saúde (gov.br/saude). Desde 14/02/2025 todos os itens da lista são gratuitos.",
-  "aviso": "Lista de referência montada a partir das informações públicas do programa. Confira a dosagem e a disponibilidade na farmácia credenciada antes de comprar.",
-  "atualizadoEm": "2026-12-16",
+  "fonte": "Elenco de Medicamentos e Insumos do Programa Farmácia Popular do Brasil, Ministério da Saúde, atualizado em 31/08/2026 (gov.br/saude). Desde 14/02/2025, todos os itens do elenco são gratuitos.",
+  "url": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/arquivos/lista-de-medicamentos-e-insumos-pfpb.pdf",
+  "atualizadoEm": "31/08/2026",
+  "aviso": "Estar no elenco não garante estoque: confirme na farmácia credenciada.",
   "itens": [
-    { "principio": "losartana", "nome": "Losartana potássica", "indicacao": "Hipertensão" },
-    { "principio": "captopril", "nome": "Captopril", "indicacao": "Hipertensão" },
-    { "principio": "enalapril", "nome": "Maleato de enalapril", "indicacao": "Hipertensão" },
-    { "principio": "atenolol", "nome": "Atenolol", "indicacao": "Hipertensão" },
-    { "principio": "propranolol", "nome": "Cloridrato de propranolol", "indicacao": "Hipertensão" },
-    { "principio": "hidroclorotiazida", "nome": "Hidroclorotiazida", "indicacao": "Hipertensão" },
-    { "principio": "anlodipino", "nome": "Besilato de anlodipino", "indicacao": "Hipertensão" },
-    { "principio": "espironolactona", "nome": "Espironolactona", "indicacao": "Hipertensão" },
-    { "principio": "furosemida", "nome": "Furosemida", "indicacao": "Hipertensão" },
-    { "principio": "metoprolol", "nome": "Succinato de metoprolol", "indicacao": "Hipertensão" },
-    { "principio": "metformina", "nome": "Cloridrato de metformina", "indicacao": "Diabetes" },
-    { "principio": "glibenclamida", "nome": "Glibenclamida", "indicacao": "Diabetes" },
-    { "principio": "insulina", "nome": "Insulina humana (NPH ou regular)", "indicacao": "Diabetes" },
-    { "principio": "dapagliflozina", "nome": "Dapagliflozina", "indicacao": "Diabetes com doença cardiovascular" },
-    { "principio": "salbutamol", "nome": "Sulfato de salbutamol", "indicacao": "Asma" },
-    { "principio": "ipratropio", "nome": "Brometo de ipratrópio", "indicacao": "Asma" },
-    { "principio": "beclometasona", "nome": "Dipropionato de beclometasona", "indicacao": "Asma e rinite" },
-    { "principio": "budesonida", "nome": "Budesonida", "indicacao": "Rinite" },
-    { "principio": "sinvastatina", "nome": "Sinvastatina", "indicacao": "Colesterol alto" },
-    { "principio": "alendronato", "nome": "Alendronato de sódio", "indicacao": "Osteoporose" },
-    { "principio": "levodopa", "nome": "Levodopa + carbidopa ou benserazida", "indicacao": "Doença de Parkinson" },
-    { "principio": "timolol", "nome": "Maleato de timolol (colírio)", "indicacao": "Glaucoma" },
-    { "principio": "latanoprosta", "nome": "Latanoprosta (colírio)", "indicacao": "Glaucoma" },
-    { "principio": "medroxiprogesterona", "nome": "Acetato de medroxiprogesterona", "indicacao": "Anticoncepção" },
-    { "principio": "levonorgestrel", "nome": "Etinilestradiol + levonorgestrel", "indicacao": "Anticoncepção" },
-    { "principio": "noretisterona", "nome": "Noretisterona", "indicacao": "Anticoncepção" }
+    {
+      "principio": "ipratropio",
+      "nome": "Brometo de ipratrópio",
+      "indicacao": "Asma",
+      "doses": [
+        "0.02",
+        "0.25"
+      ],
+      "dosesTexto": "0,02 mg e 0,25 mg"
+    },
+    {
+      "principio": "beclometasona",
+      "nome": "Dipropionato de beclometasona",
+      "indicacao": "Asma e rinite",
+      "doses": [
+        "50",
+        "200",
+        "250"
+      ],
+      "dosesTexto": "50 mcg, 200 mcg e 250 mcg"
+    },
+    {
+      "principio": "salbutamol",
+      "nome": "Sulfato de salbutamol",
+      "indicacao": "Asma",
+      "doses": [
+        "100",
+        "5"
+      ],
+      "dosesTexto": "100 mcg e 5 mg"
+    },
+    {
+      "principio": "metformina",
+      "nome": "Cloridrato de metformina",
+      "indicacao": "Diabetes",
+      "doses": [
+        "500",
+        "850"
+      ],
+      "dosesTexto": "500 mg (comum ou de ação prolongada) e 850 mg"
+    },
+    {
+      "principio": "glibenclamida",
+      "nome": "Glibenclamida",
+      "indicacao": "Diabetes",
+      "doses": [
+        "5"
+      ],
+      "dosesTexto": "5 mg"
+    },
+    {
+      "principio": "insulina",
+      "nome": "Insulina humana (regular ou NPH) 100 UI/mL",
+      "indicacao": "Diabetes",
+      "doses": null,
+      "dosesTexto": "100 UI/mL"
+    },
+    {
+      "principio": "dapagliflozina",
+      "nome": "Dapagliflozina",
+      "indicacao": "Diabetes com doença cardiovascular",
+      "doses": [
+        "10"
+      ],
+      "dosesTexto": "10 mg"
+    },
+    {
+      "principio": "atenolol",
+      "nome": "Atenolol",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "25"
+      ],
+      "dosesTexto": "25 mg"
+    },
+    {
+      "principio": "anlodipino",
+      "nome": "Besilato de anlodipino",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "5"
+      ],
+      "dosesTexto": "5 mg"
+    },
+    {
+      "principio": "captopril",
+      "nome": "Captopril",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "25"
+      ],
+      "dosesTexto": "25 mg"
+    },
+    {
+      "principio": "propranolol",
+      "nome": "Cloridrato de propranolol",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "40"
+      ],
+      "dosesTexto": "40 mg"
+    },
+    {
+      "principio": "hidroclorotiazida",
+      "nome": "Hidroclorotiazida",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "25"
+      ],
+      "dosesTexto": "25 mg"
+    },
+    {
+      "principio": "losartana",
+      "nome": "Losartana potássica",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "50"
+      ],
+      "dosesTexto": "50 mg"
+    },
+    {
+      "principio": "enalapril",
+      "nome": "Maleato de enalapril",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "10"
+      ],
+      "dosesTexto": "10 mg"
+    },
+    {
+      "principio": "espironolactona",
+      "nome": "Espironolactona",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "25"
+      ],
+      "dosesTexto": "25 mg"
+    },
+    {
+      "principio": "furosemida",
+      "nome": "Furosemida",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "40"
+      ],
+      "dosesTexto": "40 mg"
+    },
+    {
+      "principio": "metoprolol",
+      "nome": "Succinato de metoprolol",
+      "indicacao": "Hipertensão",
+      "doses": [
+        "25"
+      ],
+      "dosesTexto": "25 mg"
+    },
+    {
+      "principio": "medroxiprogesterona",
+      "nome": "Acetato de medroxiprogesterona",
+      "indicacao": "Anticoncepção",
+      "doses": [
+        "150"
+      ],
+      "dosesTexto": "150 mg"
+    },
+    {
+      "principio": "levonorgestrel",
+      "nome": "Etinilestradiol + levonorgestrel",
+      "indicacao": "Anticoncepção",
+      "doses": [
+        "0.15",
+        "0.03"
+      ],
+      "dosesTexto": "0,03 mg + 0,15 mg"
+    },
+    {
+      "principio": "estradiol",
+      "nome": "Valerato de estradiol + enantato de noretisterona",
+      "indicacao": "Anticoncepção",
+      "doses": [
+        "5",
+        "50"
+      ],
+      "dosesTexto": "5 mg + 50 mg"
+    },
+    {
+      "principio": "noretisterona",
+      "nome": "Noretisterona",
+      "indicacao": "Anticoncepção",
+      "doses": [
+        "0.35",
+        "50"
+      ],
+      "dosesTexto": "0,35 mg"
+    },
+    {
+      "principio": "alendronato",
+      "nome": "Alendronato de sódio",
+      "indicacao": "Osteoporose",
+      "doses": [
+        "70"
+      ],
+      "dosesTexto": "70 mg"
+    },
+    {
+      "principio": "sinvastatina",
+      "nome": "Sinvastatina",
+      "indicacao": "Colesterol alto",
+      "doses": [
+        "10",
+        "20",
+        "40"
+      ],
+      "dosesTexto": "10 mg, 20 mg e 40 mg"
+    },
+    {
+      "principio": "levodopa",
+      "nome": "Levodopa + carbidopa ou benserazida",
+      "indicacao": "Doença de Parkinson",
+      "doses": [
+        "250",
+        "100"
+      ],
+      "dosesTexto": "25 mg + 250 mg (com carbidopa) e 25 mg + 100 mg (com benserazida)"
+    },
+    {
+      "principio": "timolol",
+      "nome": "Maleato de timolol (colírio)",
+      "indicacao": "Glaucoma",
+      "doses": [
+        "2.5",
+        "5",
+        "0.25",
+        "0.5"
+      ],
+      "dosesTexto": "2,5 mg e 5 mg (colírio)"
+    },
+    {
+      "principio": "budesonida",
+      "nome": "Budesonida",
+      "indicacao": "Rinite",
+      "doses": [
+        "32",
+        "50"
+      ],
+      "dosesTexto": "32 mcg e 50 mcg"
+    }
   ]
 }

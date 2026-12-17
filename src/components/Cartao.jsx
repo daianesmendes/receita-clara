@@ -4,7 +4,7 @@ import Pilula from './Pilula'
 import Icone from './Icone'
 import { PERIODOS, periodoDe, ordemDoDia, comPreposicao, fraseDoRemedio, ritmo, horaCurta, nomeComDose } from '../lib/horarios'
 import { contaDaReceita, dadosFaltando, unidadeDoTexto } from '../lib/contaReceita'
-import { buscarNaFarmaciaPopular, fonteFarmaciaPopular } from '../lib/farmaciaPopular'
+import { buscarNaFarmaciaPopular, fonteFarmaciaPopular, dosesDoPrograma } from '../lib/farmaciaPopular'
 import { falar, pararFala, falaDisponivel } from '../lib/fala'
 import { linkDoCartao, QUEM_CONFERIU } from '../lib/compartilhar'
 import { gerarLembretes } from '../lib/calendario'
@@ -215,9 +215,20 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
                   <p>{frase}</p>
                   {sus && (
                     <p className="ct-gratis">
-                      <strong>Pode ser gratuito:</strong> está na lista da Farmácia Popular ({sus.indicacao}), consultada em
-                      dezembro de 2026. Pergunte na farmácia credenciada ou na UBS se há estoque. Leve a receita e um
-                      documento com CPF.
+                      {sus.dose === 'diferente' ? (
+                        <>
+                          <strong>Farmácia Popular:</strong> o princípio ativo está no programa ({sus.item.indicacao}),
+                          mas o programa só tem {dosesDoPrograma(sus.item)}. Esta receita pede {med.dosagem}: confirme com o
+                          farmacêutico.
+                        </>
+                      ) : (
+                        <>
+                          <strong>Pode ser gratuito:</strong> {sus.dose === 'confere' ? 'este remédio, nesta dosagem, está' : 'o princípio ativo está'} no
+                          elenco da Farmácia Popular ({sus.item.indicacao}), atualizado em {fonteFarmaciaPopular.atualizadoEm}.
+                          {sus.dose === 'sem-dose' && ' Confira a dosagem.'} Pergunte na farmácia credenciada se há estoque. Leve a
+                          receita e um documento com CPF.
+                        </>
+                      )}
                     </p>
                   )}
                 </div>
@@ -236,7 +247,10 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
           {!compartilhado && <button type="button" className="link" onClick={onEditar}>Corrigir remédios</button>}
           <button type="button" className="link" onClick={onNova}>{compartilhado ? 'Criar meu próprio cartão' : 'Ler outra receita'}</button>
         </div>
-        <p className="cf-conta">{fonteFarmaciaPopular.fonte} {fonteFarmaciaPopular.aviso}</p>
+        <p className="cf-conta">
+          {fonteFarmaciaPopular.fonte} {fonteFarmaciaPopular.aviso}{' '}
+          <a href={fonteFarmaciaPopular.url} target="_blank" rel="noreferrer">Ver o elenco oficial</a>
+        </p>
       </section>
 
       {mostrarQr && (

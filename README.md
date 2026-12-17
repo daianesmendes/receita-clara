@@ -41,7 +41,7 @@ Todas as telas têm "Voltar" no canto superior esquerdo, ligado ao voltar do nav
 
 **E se não houver quem confira?** O cartão sai com o aviso "Ainda não conferido: mostre este cartão ao farmacêutico". Na farmácia, o farmacêutico aponta a câmera para o QR code, toca em "Sou profissional de saúde: conferir agora" e confirma. O cartão passa a mostrar "Conferido com a receita por farmacêutico(a)".
 
-Quando o remédio está na lista da Farmácia Popular, o cartão avisa: **"Pode ser gratuito… pergunte se há estoque"**, com a data da lista consultada.
+Quando o remédio está no **elenco oficial da Farmácia Popular** (Ministério da Saúde, atualizado em 31/08/2026), o cartão avisa: **"Pode ser gratuito… pergunte se há estoque"**. O app também confere a **dosagem**: se o princípio ativo está no programa, mas não na dosagem da receita (ex.: losartana 25 mg, quando o programa só tem 50 mg), o aviso diz isso e pede para confirmar com o farmacêutico.
 
 ## Trabalhos relacionados
 
@@ -87,8 +87,8 @@ Para rodar de novo: `npm run dev`, abra `/avaliacao.html` e clique em "Rodar ava
 - **Back:** um endpoint PHP (`api/ler-receita.php`), sem banco de dados, rodando em hospedagem compartilhada (HostGator)
 - **IA:** Google Gemini (plano gratuito do Google AI Studio), com leitura de imagem e saída estruturada em JSON Schema. O mesmo endpoint também funciona com o Claude, da Anthropic: basta trocar `provedor` no `config.php`
 - **No navegador:** Web Speech API (voz), `qrcode.react` (QR code), toque e arrastar com Pointer Events (dedo e mouse), canvas (reduz a foto antes de enviar), geração de .ics (lembretes), History API (Voltar)
-- **Design:** fonte Archivo, cores chapadas da faixa do dia, ícones em SVG próprios, sem emoji; áreas de toque de pelo menos 44px, foco visível e testado em 360px e 1280px. O cartão é pensado para A4.
-- **Dados:** lista de medicamentos da Farmácia Popular em JSON (`src/data/farmacia-popular.json`)
+- **Design:** fonte Archivo, cores chapadas da faixa do dia, ícones em SVG próprios, sem emoji; áreas de toque de pelo menos 44px, foco visível, tudo usável pelo teclado e com nomes para leitor de tela; testado em 360px, 1280px e imitando o Chrome do Android. O cartão é pensado para A4.
+- **Dados:** elenco oficial da Farmácia Popular (PDF do Ministério da Saúde, atualizado em 31/08/2026) transcrito em JSON, com as dosagens (`src/data/farmacia-popular.json`)
 
 ## Rodar localmente
 
@@ -120,5 +120,5 @@ Ou, à mão:
 - **Teste com pessoas:** validar o Me Mostra com idosos e cuidadores, principalmente o toque nas faixas e a voz no celular.
 - **Letra manuscrita difícil** pode ser lida errado, e a IA pode confundir remédios de nome parecido. Por isso a conferência por quem lê bem é obrigatória, com a foto ao lado.
 - **Plano gratuito do Gemini:** o Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.
-- **Lista da Farmácia Popular:** é uma lista de referência. Estar na lista não garante estoque: a dosagem e a disponibilidade devem ser confirmadas na farmácia ou na UBS.
+- **Farmácia Popular:** o elenco foi transcrito do PDF oficial e precisa ser atualizado quando o Ministério mudar a lista. Estar no elenco não garante estoque.
 - **Remédio com doses diferentes ao longo do dia** (ex.: insulina com 10 UI de manhã e 6 UI à noite) ainda aparece com uma única quantidade por dose.
