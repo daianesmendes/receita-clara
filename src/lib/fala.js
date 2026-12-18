@@ -15,17 +15,39 @@ export function paraFala(texto) {
     .replace(/\bVO\b/g, 'pela boca')
 }
 
+// O iPhone só libera a voz depois de um toque, e às vezes descarta a fala que vem logo depois de um "cancelar".
+// Por isso: o primeiro toque em qualquer lugar libera a voz, só cancelamos quando algo está falando,
+// e guardamos a fala atual numa variável (senão o Safari pode apagá-la antes de terminar).
+let atual = null
+
+function liberarVoz() {
+  if (!falaDisponivel) return
+  const u = new SpeechSynthesisUtterance(' ')
+  u.volume = 0
+  window.speechSynthesis.speak(u)
+}
+if (falaDisponivel && typeof document !== 'undefined') {
+  const uma = { once: true, capture: true }
+  document.addEventListener('touchend', liberarVoz, uma)
+  document.addEventListener('click', liberarVoz, uma)
+}
+
 export function falar(texto, aoTerminar) {
   if (!falaDisponivel) return
-  window.speechSynthesis.cancel()
+  const s = window.speechSynthesis
   const fala = new SpeechSynthesisUtterance(paraFala(texto))
   fala.lang = 'pt-BR'
   fala.rate = 0.9
-  const voz = window.speechSynthesis.getVoices().find((v) => v.lang?.startsWith('pt-BR'))
+  const voz = s.getVoices().find((v) => v.lang?.startsWith('pt-BR'))
   if (voz) fala.voice = voz
   fala.onend = () => aoTerminar?.()
   fala.onerror = () => aoTerminar?.()
-  window.speechSynthesis.speak(fala)
+  atual = fala
+  const ocupada = s.speaking || s.pending
+  if (ocupada) s.cancel()
+  s.resume()
+  if (ocupada) setTimeout(() => atual === fala && s.speak(fala), 80)
+  else s.speak(fala)
 }
 
 export function pararFala() {
