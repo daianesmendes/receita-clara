@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Pilula from './Pilula'
 import Icone from './Icone'
 import { corDoIndice, gerarId, CORES_REAIS, nomeDaCor } from '../lib/cores'
-import { ordemDoDia, DIAS_SEMANA, fraseDoRemedio, horaCurta, ritmo, nomeComDose } from '../lib/horarios'
+import { ROTINA_PADRAO, ajustarARotina, rotinaEmOrdem, ordemDoDia, DIAS_SEMANA, fraseDoRemedio, horaCurta, ritmo, nomeComDose } from '../lib/horarios'
 import { contaDaReceita, dadosFaltando } from '../lib/contaReceita'
 import { falar, falaDisponivel } from '../lib/fala'
 
@@ -16,6 +16,8 @@ const UNIDADES = [
   ['', '—'], ['comprimido', 'comprimidos'], ['capsula', 'cápsulas'], ['sache', 'sachês'], ['frasco', 'frascos'],
   ['caixa', 'caixas'], ['ampola', 'ampolas'], ['bisnaga', 'bisnagas'], ['ml', 'mL'], ['outro', 'outro'],
 ]
+
+const ROTINA_CAMPOS = [['acordar', 'Acorda'], ['cafe', 'Café da manhã'], ['almoco', 'Almoço'], ['janta', 'Janta'], ['cama', 'Dorme']]
 
 const QUEM = [
   ['familiar', 'Familiar ou cuidador'], ['farmaceutico', 'Farmacêutico'], ['agente', 'Agente de saúde ou enfermagem'],
@@ -55,11 +57,20 @@ function Frase({ m }) {
   )
 }
 
-export default function Conferir({ resultado, previa, previaTexto, conferidoInicial, onConfirmar, onVoltar }) {
+export default function Conferir({ resultado, previa, previaTexto, conferidoInicial, rotina, onRotina, onConfirmar, onVoltar }) {
   const [meds, setMeds] = useState(resultado.medicamentos)
   const [quem, setQuem] = useState(conferidoInicial || '')
   const [abertos, setAbertos] = useState(() => new Set())
   const [ampliada, setAmpliada] = useState(false)
+  const [rotinaMudou, setRotinaMudou] = useState(false)
+  // A rotina da pessoa mudou: os horários dos remédios acompanham (veja ajustarARotina).
+  const mudarRotina = (campo, valor) => {
+    if (!valor) return
+    const nova = { ...rotina, [campo]: valor }
+    setMeds((lista) => ajustarARotina(lista, rotina, nova))
+    setRotinaMudou(true)
+    onRotina(nova)
+  }
   const [desenhando, setDesenhando] = useState(null) // id do remédio com o seletor de desenho aberto
 
   const alterar = (id, campo, valor) =>
@@ -126,6 +137,37 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
           <p className="cf-aviso">Parte da receita estava difícil de ler. Confira com atenção os remédios com aviso.</p>
         )}
         {resultado.observacoes_gerais && <p className="cf-aviso">{resultado.observacoes_gerais}</p>}
+
+        <fieldset className="cf-rotina">
+          <legend>Rotina da pessoa</legend>
+          <p className="cf-conta">
+            Os horários sugeridos seguem esta rotina. Se a pessoa acorda, come ou dorme em outra hora, mude aqui: os
+            remédios de tantas em tantas horas começam quando ela acorda, e os da refeição acompanham a refeição.
+          </p>
+          <div className="cf-rotina-campos">
+            {ROTINA_CAMPOS.map(([id, rotulo]) => (
+              <label key={id}>
+                {rotulo}
+                <input type="time" step="1800" value={rotina[id]} onChange={(e) => mudarRotina(id, e.target.value)} />
+              </label>
+            ))}
+          </div>
+          {!rotinaEmOrdem(rotina) && (
+            <p className="cf-aviso">Confira a rotina: acordar, café, almoço, janta e dormir precisam estar na ordem do dia.</p>
+          )}
+          {rotinaMudou && rotinaEmOrdem(rotina) && (
+            <p className="cf-conta" role="status">
+              Horários ajustados à rotina. Se a receita marca uma hora exata, corrija no remédio.
+            </p>
+          )}
+          {JSON.stringify(rotina) !== JSON.stringify(ROTINA_PADRAO) && (
+            <button type="button" className="link" onClick={() => {
+              setMeds((lista) => ajustarARotina(lista, rotina, ROTINA_PADRAO))
+              onRotina(ROTINA_PADRAO)
+              setRotinaMudou(false)
+            }}>Voltar à rotina padrão</button>
+          )}
+        </fieldset>
 
         <ul className="cf-lista">
           {meds.map((m) => {

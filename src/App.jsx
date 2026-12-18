@@ -7,6 +7,7 @@ import MeMostra from './components/MeMostra'
 import { lerReceita } from './lib/api'
 import { prepararImagem } from './lib/imagem'
 import { decodificarCartao } from './lib/compartilhar'
+import { ROTINA_PADRAO, definirRotina } from './lib/horarios'
 import { leituraSalva } from './lib/exemplosSalvos'
 import { corDoIndice, gerarId } from './lib/cores'
 import './App.css'
@@ -35,10 +36,15 @@ export default function App() {
   const [compartilhado, setCompartilhado] = useState(Boolean(doLink))
   const [conferidoPor, setConferidoPor] = useState(doLink?.meta.conferidoPor || null)
   const [demonstracao, setDemonstracao] = useState(doLink?.meta.demonstracao || null)
+  // Rotina da pessoa (acorda, refeições, dorme): os momentos da faixa seguem a vida dela.
+  const [rotina, setRotina] = useState(doLink?.meta.rotina || ROTINA_PADRAO)
   const [erro, setErro] = useState('')
   const [mensagem, setMensagem] = useState(0)
   const passos = useRef(0) // quantas etapas o app empilhou no histórico do navegador
   // Se o navegador voltar para uma etapa cujos dados já foram limpos, mostra o início.
+  // A tela inicial mostra o dia de exemplo; as outras, o dia da pessoa.
+  definirRotina(etapa === 'inicio' ? ROTINA_PADRAO : rotina)
+
   const semDados = (etapa === 'conferir' && !resultado) || (['mostra', 'cartao'].includes(etapa) && !medicamentos.length)
 
   // Cada etapa vira uma entrada no histórico: o botão Voltar do app e o do navegador fazem a mesma coisa.
@@ -80,6 +86,7 @@ export default function App() {
     const mostrar = (r, extra = {}) => {
       setResultado({ ...r, ...extra, medicamentos: comIdECor(r.medicamentos) })
       setConferidoPor(null)
+      setRotina(ROTINA_PADRAO)
       setDemonstracao(null)
       ir('conferir')
     }
@@ -122,6 +129,7 @@ export default function App() {
     setResultado(null)
     setMedicamentos([])
     setConferidoPor(null)
+      setRotina(ROTINA_PADRAO)
     setDemonstracao(null)
     setPrevia(null)
     setPreviaTexto(null)
@@ -169,6 +177,7 @@ export default function App() {
               setPrevia(null)
               setPreviaTexto(null)
               setConferidoPor(null)
+      setRotina(ROTINA_PADRAO)
               setDemonstracao(null)
               setResultado({ eh_receita: true, legibilidade: 'boa', observacoes_gerais: '', medicamentos: [] })
               ir('conferir')
@@ -190,6 +199,8 @@ export default function App() {
             previa={previa}
             previaTexto={previaTexto}
             conferidoInicial={conferidoPor}
+            rotina={rotina}
+            onRotina={setRotina}
             onVoltar={voltar}
             onConfirmar={(meds, quem) => {
               setMedicamentos(meds)
@@ -217,6 +228,7 @@ export default function App() {
             compartilhado={compartilhado}
             conferidoPor={conferidoPor}
             demonstracao={demonstracao}
+            rotina={rotina}
             onNova={recomecar}
             onEditar={() => ir('conferir')}
             onMeMostra={() => ir('mostra')}

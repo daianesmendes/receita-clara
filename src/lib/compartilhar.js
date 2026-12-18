@@ -5,7 +5,7 @@ const CAMPOS = ['nome', 'dosagem', 'forma', 'quantidade_por_dose', 'horarios', '
 
 // meta: { conferidoPor, demonstracao } — quem conferiu e o resultado do Me Mostra
 export function codificarCartao(medicamentos, meta = {}) {
-  const compacto = { m: medicamentos.map((m) => CAMPOS.map((c) => m[c])), c: meta.conferidoPor || null, d: meta.demonstracao || null }
+  const compacto = { m: medicamentos.map((m) => CAMPOS.map((c) => m[c])), c: meta.conferidoPor || null, d: meta.demonstracao || null, r: meta.rotina || null }
   const bytes = new TextEncoder().encode(JSON.stringify(compacto))
   let bin = ''
   bytes.forEach((b) => (bin += String.fromCharCode(b)))
@@ -21,7 +21,7 @@ export function decodificarCartao(codigo) {
     const linhas = Array.isArray(compacto) ? compacto : compacto.m
     return {
       medicamentos: linhas.map((linha) => Object.fromEntries(CAMPOS.map((c, i) => [c, linha[i]]))),
-      meta: { conferidoPor: compacto.c || null, demonstracao: compacto.d || null },
+      meta: { conferidoPor: compacto.c || null, demonstracao: compacto.d || null, rotina: compacto.r || null },
     }
   } catch {
     return null

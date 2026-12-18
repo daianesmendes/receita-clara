@@ -10,7 +10,7 @@ import { falar, pararFala, falaDisponivel } from '../lib/fala'
 import { linkDoCartao, QUEM_CONFERIU } from '../lib/compartilhar'
 import { gerarLembretes } from '../lib/calendario'
 
-const horaPadrao = (p) => `${p.hora.replace('h', '').padStart(2, '0')}:00`
+const horaPadrao = (p) => p.referencia
 
 // Linha de um remédio dentro de um momento: "1 comprimido, depois de comer" (+ hora real se não for a do momento).
 function detalhe(med, hora, periodo) {
@@ -40,7 +40,7 @@ function ateQuando(med) {
   return { titulo: `${nome}, ${dias}`, texto: conta ? 'A quantidade da receita não bate com a conta: confirme na farmácia.' : `Durante ${dias}.` }
 }
 
-export default function Cartao({ medicamentos, compartilhado, conferidoPor, demonstracao, onNova, onEditar, onMeMostra, onConferirRecebido }) {
+export default function Cartao({ medicamentos, compartilhado, conferidoPor, demonstracao, rotina, onNova, onEditar, onMeMostra, onConferirRecebido }) {
   const [falando, setFalando] = useState(null)
   const [mostrarQr, setMostrarQr] = useState(false)
   const [copiado, setCopiado] = useState(false)
@@ -59,7 +59,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
   }, [medicamentos])
 
   const quandoPrecisar = medicamentos.filter((m) => m.se_necessario)
-  const link = useMemo(() => linkDoCartao(medicamentos, { conferidoPor, demonstracao }), [medicamentos, conferidoPor, demonstracao])
+  const link = useMemo(() => linkDoCartao(medicamentos, { conferidoPor, demonstracao, rotina }), [medicamentos, conferidoPor, demonstracao, rotina])
 
   const tocar = (chave, texto) => {
     if (falando === chave) {

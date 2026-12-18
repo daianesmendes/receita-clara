@@ -4,7 +4,8 @@ import { PERIODOS, periodoDe, horaCurta, ritmo } from './horarios.js'
 
 // Os seis momentos da faixa do dia e, para remédio "se precisar", a zona "sos".
 export const ZONAS = [
-  ...PERIODOS.map((p) => ({ id: p.id, rotulo: p.rotulo, hora: p.hora })),
+  // "hora" lê o momento na hora em que é usada: muda quando a rotina da pessoa muda.
+  ...PERIODOS.map((p) => ({ id: p.id, rotulo: p.rotulo, get hora() { return p.hora } })),
   { id: 'sos', rotulo: 'Só quando precisar', hora: '' },
 ]
 
@@ -38,7 +39,7 @@ export function quandoTomar(med) {
   if (med.se_necessario) return 'só quando precisar'
   const partes = [...med.horarios].map((h) => {
     const p = periodoDe(h)
-    return h === `${p.hora.replace('h', '').padStart(2, '0')}:00` ? `${p.no}, às ${horaCurta(h)}` : `às ${horaCurta(h)}, ${p.no}`
+    return h === p.referencia ? `${p.no}, às ${horaCurta(h)}` : `às ${horaCurta(h)}, ${p.no}`
   })
   return partes.length > 1 ? `${partes.slice(0, -1).join('; ')} e ${partes.at(-1)}` : partes[0] || ''
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { compararDemonstracao, conferirRemedio, quandoTomar, resumoDoRemedio, frequenciaSimples, explicarRemedio } from '../src/lib/meMostra.js'
 import { paraFala } from '../src/lib/fala.js'
 import { descreverRemedio } from '../src/lib/cores.js'
-import { horasForaDaFaixa, nomeComDose } from '../src/lib/horarios.js'
+import { horasForaDaFaixa, nomeComDose, definirRotina, ajustarARotina, periodoDe, PERIODOS, ROTINA_PADRAO, rotinaEmOrdem } from '../src/lib/horarios.js'
 
 const losartana = { id: 'l', nome: 'Losartana', horarios: ['08:00', '20:00'], se_necessario: false }
 const sinva = { id: 's', nome: 'Sinvastatina', horarios: ['22:00'], se_necessario: false }
@@ -95,6 +95,38 @@ teste('descrição do remédio só usa a cor quando ela é a real', () => {
   assert.equal(descreverRemedio({ forma: 'comprimido', cor: '#FFD23F', cor_real: true, formato: 'comprido' }), 'o comprimido amarelo comprido')
   assert.equal(descreverRemedio({ forma: 'comprimido', cor: '#2F6FDB' }), 'o comprimido')
   assert.equal(descreverRemedio({ forma: 'outro', cor: '#2F6FDB', cor_real: true }), '')
+})
+
+teste('rotina da pessoa: acorda 8h, almoça 12h30, janta 19h, dorme 23h', () => {
+  const rotina = { acordar: '08:00', cafe: '08:30', almoco: '12:30', janta: '19:00', cama: '23:00' }
+  const amox = { id: 'a', nome: 'Amoxicilina', horarios: ['06:00', '14:00', '22:00'], se_necessario: false }
+  const ibu = { id: 'i', nome: 'Ibuprofeno', horarios: ['08:00', '20:00'], se_necessario: false } // 12/12h
+  const metf = { id: 'm', nome: 'Metformina', horarios: ['08:00', '12:00', '20:00'], se_necessario: false } // nas refeições
+  const omep = { id: 'o', nome: 'Omeprazol', horarios: ['06:00'], se_necessario: false } // em jejum
+  const dip = { id: 'd', nome: 'Dipirona', horarios: [], se_necessario: true }
+  const ibuRefeicao = { ...ibu, id: 'ir', instrucoes: 'após refeição' }
+  const [a2, i2, m2, o2, d2, ir2] = ajustarARotina([amox, ibu, metf, omep, dip, ibuRefeicao], ROTINA_PADRAO, rotina)
+  assert.deepEqual(ir2.horarios, ['08:30', '19:00']) // 12/12h mas "após refeição": segue o café e a janta
+  assert.deepEqual(a2.horarios, ['08:00', '16:00', '00:00']) // 8 em 8 horas a partir de quando acorda
+  assert.deepEqual(i2.horarios, ['10:00', '22:00']) // 12 em 12 horas, mantém o intervalo
+  assert.deepEqual(m2.horarios, ['08:30', '12:30', '19:00']) // acompanha as refeições
+  assert.deepEqual(o2.horarios, ['08:00']) // ao acordar
+  assert.equal(d2, dip)
+  definirRotina(rotina)
+  try {
+    assert.equal(PERIODOS[0].hora, '8h')
+    assert.deepEqual(a2.horarios.map((h) => periodoDe(h).id), ['acordar', 'tarde', 'cama'])
+    assert.deepEqual(m2.horarios.map((h) => periodoDe(h).id), ['cafe', 'almoco', 'janta'])
+    assert.deepEqual(horasForaDaFaixa(m2), {})
+    assert.equal(conferirRemedio(a2, ['acordar', 'tarde', 'cama']).certo, true)
+  } finally {
+    definirRotina(ROTINA_PADRAO)
+  }
+  assert.equal(PERIODOS[0].hora, '6h')
+  assert.equal(periodoDe('07:00').id, 'acordar')
+  assert.equal(periodoDe('08:00').id, 'cafe')
+  assert.equal(rotinaEmOrdem(rotina), true)
+  assert.equal(rotinaEmOrdem({ ...rotina, janta: '11:00' }), false)
 })
 
 console.log(`\n${n} testes passaram`)

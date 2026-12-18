@@ -6,6 +6,8 @@ import { falar, falarSozinho, pararFala, falaDisponivel, vozAutomaticaLigada, de
 import { nomeComDose, horasForaDaFaixa } from '../lib/horarios'
 import { descreverRemedio } from '../lib/cores'
 
+const juntarNomes = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l[0] || '')
+
 // Fundo e texto de cada momento (tokens do redesenho).
 const FAIXA = {
   acordar: ['var(--acordar)', 'var(--tinta)'],
@@ -27,6 +29,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
   const [conferido, setConferido] = useState(null) // resultado de conferirRemedio
   const [historico, setHistorico] = useState([]) // [{ medId, tentativas, certo }]
   const [tentativas, setTentativas] = useState(1)
+  const [errou, setErrou] = useState(false) // errou alguma vez neste remédio
   const [arrasto, setArrasto] = useState(null)
   const [vozLigada, setVozLigada] = useState(vozAutomaticaLigada)
   const inicio = useRef(null)
@@ -66,12 +69,14 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
 
   const confirmar = () => {
     const r = conferirRemedio(med, marcados)
+    if (!r.certo) setErrou(true)
     setConferido(r)
     falarSozinho(r.certo ? `Isso mesmo. ${resumoDoRemedio(med)}` : `Vamos ver de novo juntos. ${explicarRemedio(med)}`)
   }
 
   const proximo = (certo) => {
-    setHistorico((h) => [...h, { medId: med.id, tentativas, certo }])
+    setHistorico((h) => [...h, { medId: med.id, tentativas: errou ? Math.max(2, tentativas) : 1, certo }])
+    setErrou(false)
     setIndice((i) => i + 1)
     setMarcados([])
     setConferido(null)
@@ -106,14 +111,16 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
   if (terminou) {
     const comDuvida = historico.filter((h) => !h.certo).map((h) => medicamentos.find((m) => m.id === h.medId))
     const maxTentativas = Math.max(1, ...historico.map((h) => h.tentativas))
+    // Acertou depois de rever: vale reforçar antes de a pessoa ir embora.
+    const revistos = historico.filter((h) => h.certo && h.tentativas > 1).map((h) => medicamentos.find((m) => m.id === h.medId)?.nome)
     const resultado = { acertou: comDuvida.length === 0, tentativas: maxTentativas }
     return (
       <section className="mm-fim">
         <h1>{resultado.acertou ? 'Entendeu como tomar.' : 'Ficou dúvida em alguns remédios.'}</h1>
         <p className="lead">
           {resultado.acertou
-            ? maxTentativas === 1 ? 'Acertou todos na primeira vez.' : 'Acertou todos, alguns depois de rever juntos.'
-            : 'Explique de novo só estes, antes de a pessoa ir para casa.'}
+            ? maxTentativas === 1 ? 'Acertou todos na primeira vez.' : `Acertou todos, mas precisou rever ${juntarNomes(revistos)}. Vale reforçar antes de a pessoa ir para casa.`
+            : `Explique de novo só estes, antes de a pessoa ir para casa.${revistos.length ? ` Também precisou rever ${juntarNomes(revistos)}.` : ''}`}
         </p>
         {comDuvida.length > 0 && (
           <ul className="mm-duvidas">
