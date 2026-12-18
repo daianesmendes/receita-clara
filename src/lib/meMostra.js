@@ -54,10 +54,25 @@ export function resumoDoRemedio(med) {
 }
 
 // Explicação sem tom de bronca, para quando a pessoa se confundiu.
+// Frequência em palavras simples, calculada dos horários (não do texto abreviado da receita, como "8/8h").
+export function frequenciaSimples(med) {
+  const min = (med.horarios || []).map((h) => {
+    const [hh, mm] = h.split(':').map(Number)
+    return hh * 60 + (mm || 0)
+  }).sort((a, b) => a - b)
+  const n = min.length
+  if (n >= 2) {
+    const passo = 1440 / n
+    const igual = min.every((m, i) => ((min[(i + 1) % n] - m + 1440) % 1440 || 1440) === passo)
+    if (igual && passo % 60 === 0) return `de ${passo / 60} em ${passo / 60} horas`
+  }
+  return `${vezes(n)} por dia`
+}
+
 export function explicarRemedio(med) {
   if (med.se_necessario) return `${med.nome} não tem hora certa: é só quando precisar.`
   const r = ritmo(med)
-  return `${med.nome} é ${med.frequencia_texto || `${vezes(med.horarios.length)} por dia`}${r ? `, ${r}` : ''}: ${quandoTomar(med)}.`
+  return `${med.nome} é ${frequenciaSimples(med)}${r ? `, ${r}` : ''}: ${quandoTomar(med)}.`
 }
 
 function contar(colocacoes, medId) {

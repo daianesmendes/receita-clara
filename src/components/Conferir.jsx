@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Pilula from './Pilula'
 import Icone from './Icone'
-import { corDoIndice, gerarId } from '../lib/cores'
+import { corDoIndice, gerarId, CORES_REAIS, nomeDaCor } from '../lib/cores'
 import { ordemDoDia, DIAS_SEMANA, fraseDoRemedio, horaCurta, ritmo, nomeComDose } from '../lib/horarios'
 import { contaDaReceita, dadosFaltando } from '../lib/contaReceita'
 import { falar, falaDisponivel } from '../lib/fala'
@@ -32,6 +32,7 @@ const novoRemedio = (i) => ({
 // "não diz X nem Y": numa frase negativa, a lista termina com "nem".
 const juntarNem = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} nem ${l.at(-1)}` : l[0] || '')
 const juntar = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l[0] || '')
+const descreverCor = (m) => nomeDaCor(m.cor) + (m.forma === 'comprimido' ? `, ${m.formato === 'comprido' ? 'comprido' : 'redondo'}` : '')
 const primeiraMaiuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 const semAcento = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '')
 
@@ -59,9 +60,20 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
   const [quem, setQuem] = useState(conferidoInicial || '')
   const [abertos, setAbertos] = useState(() => new Set())
   const [ampliada, setAmpliada] = useState(false)
+  const [desenhando, setDesenhando] = useState(null) // id do remédio com o seletor de desenho aberto
 
   const alterar = (id, campo, valor) =>
     setMeds((lista) => lista.map((m) => (m.id === id ? { ...m, [campo]: valor } : m)))
+  const mudarDesenho = (id, campos) =>
+    setMeds((lista) => lista.map((m) => (m.id === id ? { ...m, ...campos, cor_real: true } : m)))
+  // Dois remédios com o mesmo desenho: a pessoa não vai conseguir diferenciar pelo cartão.
+  const chaveDesenho = (m) => `${m.forma}|${m.forma === 'comprimido' ? m.formato || 'redondo' : ''}|${m.cor}`
+  // O aviso aparece uma vez só, no último remédio do grupo.
+  const iguais = (m) => {
+    const i = meds.indexOf(m)
+    const antes = meds.slice(0, i).filter((o) => chaveDesenho(o) === chaveDesenho(m))
+    return meds.slice(i + 1).some((o) => chaveDesenho(o) === chaveDesenho(m)) ? [] : antes
+  }
   const alternarAberto = (id) =>
     setAbertos((s) => {
       const n = new Set(s)
@@ -99,7 +111,8 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
         <h1>Confere com a receita?</h1>
         <p className="cf-lead">
           Compare com a {previa ? 'foto' : 'receita'}. Esta etapa é para quem lê bem. Os horários são uma sugestão nossa e
-          podem mudar conforme a rotina da pessoa.
+          podem mudar conforme a rotina da pessoa. Toque no desenho de cada remédio para deixá-lo parecido com o remédio
+          de verdade: quem não lê reconhece o remédio pela cor e pelo formato.
         </p>
 
         {resultado.modoDemonstracao && (
@@ -124,7 +137,10 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
             return (
               <li key={m.id}>
                 <div className="cf-cabeca">
-                  <Pilula forma={m.forma} cor={m.cor} tamanho={48} />
+                  <button type="button" className="cf-desenho-botao" aria-label={`Mudar o desenho de ${m.nome || 'remédio'}`}
+                    aria-expanded={desenhando === m.id} onClick={() => setDesenhando(desenhando === m.id ? null : m.id)}>
+                    <Pilula forma={m.forma} formato={m.formato} cor={m.cor} tamanho={48} />
+                  </button>
                   <h2>{m.nome ? nomeComDose(m) : 'Remédio sem nome'}</h2>
                   <div className="cf-acoes">
                     {falaDisponivel && (
@@ -132,6 +148,10 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
                         <Icone nome="som" tamanho={22} /> Ouvir
                       </button>
                     )}
+                    <button type="button" className="link" aria-label={`Desenho de ${m.nome || 'remédio'}`} aria-expanded={desenhando === m.id}
+                      onClick={() => setDesenhando(desenhando === m.id ? null : m.id)}>
+                      Desenho
+                    </button>
                     {!forcado && (
                       <button type="button" className="link" aria-label={`${aberto ? 'Fechar' : 'Corrigir'} ${m.nome}`} aria-expanded={aberto}
                         onClick={() => alternarAberto(m.id)}>
@@ -142,6 +162,35 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
                 </div>
 
                 <Frase m={m} />
+                {desenhando === m.id && (
+                  <fieldset className="cf-desenho">
+                    <legend>Como é o remédio de verdade?</legend>
+                    <p className="cf-conta">{m.forma === 'comprimido' ? 'Escolha a cor e o formato parecidos' : 'Escolha a cor parecida'} com o que a pessoa tem em casa. O mesmo desenho aparece no Me Mostra e no cartão.</p>
+                    <div className="cf-cores">
+                      {CORES_REAIS.map(([cor, nome]) => (
+                        <button key={cor} type="button" className="cf-cor" aria-label={nome} aria-pressed={m.cor_real && m.cor === cor}
+                          style={{ background: cor }} onClick={() => mudarDesenho(m.id, { cor })} />
+                      ))}
+                    </div>
+                    {m.forma === 'comprimido' && (
+                      <div className="cf-formatos">
+                        {[['redondo', 'Redondo'], ['comprido', 'Comprido']].map(([f, r]) => (
+                          <button key={f} type="button" className="cf-formato" aria-pressed={(m.formato || 'redondo') === f}
+                            onClick={() => mudarDesenho(m.id, { formato: f })}>
+                            <Pilula forma="comprimido" formato={f} cor={m.cor} tamanho={40} /> {r}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <button type="button" className="botao" onClick={() => setDesenhando(null)}>Pronto</button>
+                  </fieldset>
+                )}
+                {iguais(m).length > 0 && (
+                  <p className="cf-aviso">
+                    {juntar([...iguais(m), m].map((o) => o.nome || 'o remédio sem nome'))} estão com o mesmo desenho
+                    {m.cor_real ? ` (${descreverCor(m)})` : ''}. A pessoa vai precisar diferenciar pela caixa: se puder, mude a cor de um deles.
+                  </p>
+                )}
                 {conta && <p className={conta.bate ? 'cf-conta' : 'cf-aviso'}>{conta.texto}</p>}
                 {duvida && m.motivo_duvida && <p className="cf-aviso">A leitura ficou em dúvida: {m.motivo_duvida}</p>}
                 {falta.length > 0 && <p className="cf-aviso">A receita não diz {juntarNem(falta)}.</p>}

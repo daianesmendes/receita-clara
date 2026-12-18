@@ -32,6 +32,11 @@ const TRACOS = {
   voltar: <path d="M25 8L13 20l12 12" />,
   mudo: <path d="M5 15v10h7l9 7V8l-9 7zM27 15l9 10M36 15l-9 10" />,
   impressora: <path d="M11 15V5h18v10M11 29H6V15h28v14h-5M11 24h18v12H11z" />,
+  check: <path d="M8 21l8 8L33 11" />,
+  refazer: <path d="M31 13A12 12 0 1 0 33 24M31 5v8h-8" />,
+  seta: <path d="M6 20h27M23 10l10 10-10 10" />,
+  caixa: <path d="M5 13l15-7 15 7v15l-15 7-15-7zM5 13l15 7 15-7M20 20v15" />,
+  x: <path d="M10 10l20 20M30 10L10 30" />,
   som: <path d="M5 15v10h7l9 7V8l-9 7zM27 14a8 8 0 0 1 0 12M31 9a15 15 0 0 1 0 22" />,
 }
 

@@ -80,7 +80,7 @@ export default function Inicio({ onImagem, onTexto, onManual, erro }) {
             </div>
             <div className="in-remedios">
               {p.meds.map((m) => (
-                <span key={m.nome} className="in-bolinha"><Pilula forma={m.forma} cor={m.cor} tamanho={42} rotulo={m.nome} /></span>
+                <span key={m.nome} className="in-bolinha"><Pilula forma={m.forma} formato={m.formato} cor={m.cor} tamanho={42} rotulo={m.nome} /></span>
               ))}
             </div>
           </div>

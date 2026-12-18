@@ -2,7 +2,7 @@
 // Forma (pela apresentação do remédio) + cor (pela ordem na receita) não se repetem numa mesma receita.
 const TINTA = '#17236B'
 
-export default function Pilula({ forma = 'comprimido', cor = '#2F6FDB', tamanho = 40, rotulo }) {
+export default function Pilula({ forma = 'comprimido', formato, cor = '#2F6FDB', tamanho = 40, rotulo }) {
   const props = {
     width: tamanho,
     height: tamanho,
@@ -77,10 +77,18 @@ export default function Pilula({ forma = 'comprimido', cor = '#2F6FDB', tamanho 
         </svg>
       )
     default:
+      if (formato === 'comprido') {
+        return (
+          <svg {...props}>
+            <rect x="4" y="12" width="32" height="16" rx="8" fill={cor} {...traco} />
+            <path d="M20 12v16" stroke={cor === '#FFFFFF' ? TINTA : '#fff'} strokeWidth="2" />
+          </svg>
+        )
+      }
       return (
         <svg {...props}>
           <circle cx="20" cy="20" r="13" fill={cor} {...traco} />
-          <path d="M10 20h20" stroke="#fff" strokeWidth="2.6" />
+          <path d="M10 20h20" stroke={cor === '#FFFFFF' ? TINTA : '#fff'} strokeWidth={cor === '#FFFFFF' ? 2 : 2.6} />
         </svg>
       )
   }

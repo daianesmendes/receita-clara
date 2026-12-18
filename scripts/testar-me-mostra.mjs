@@ -1,6 +1,8 @@
 // Testes da comparação do "Me Mostra". Uso: npm test
 import assert from 'node:assert/strict'
-import { compararDemonstracao, conferirRemedio, quandoTomar, resumoDoRemedio } from '../src/lib/meMostra.js'
+import { compararDemonstracao, conferirRemedio, quandoTomar, resumoDoRemedio, frequenciaSimples, explicarRemedio } from '../src/lib/meMostra.js'
+import { paraFala } from '../src/lib/fala.js'
+import { descreverRemedio } from '../src/lib/cores.js'
 import { horasForaDaFaixa, nomeComDose } from '../src/lib/horarios.js'
 
 const losartana = { id: 'l', nome: 'Losartana', horarios: ['08:00', '20:00'], se_necessario: false }
@@ -72,6 +74,27 @@ teste('faixa mostra a hora real quando a receita foge da referência', () => {
 teste('nome sem repetir a dosagem', () => {
   assert.equal(nomeComDose({ nome: 'Soro fisiológico 0,9%', dosagem: '0,9%' }), 'Soro fisiológico 0,9%')
   assert.equal(nomeComDose({ nome: 'Losartana', dosagem: '50 mg' }), 'Losartana 50 mg')
+})
+
+teste('frequência em palavras simples, sem abreviação', () => {
+  assert.equal(frequenciaSimples({ horarios: ['06:00', '14:00', '22:00'] }), 'de 8 em 8 horas')
+  assert.equal(frequenciaSimples({ horarios: ['08:00', '20:00'] }), 'de 12 em 12 horas')
+  assert.equal(frequenciaSimples({ horarios: ['08:00', '14:00', '20:00'] }), '3 vezes por dia')
+  assert.equal(frequenciaSimples({ horarios: ['08:00'] }), '1 vez por dia')
+  const amox = { nome: 'Amoxicilina', horarios: ['06:00', '14:00', '22:00'], frequencia_texto: '8/8h' }
+  assert.ok(!explicarRemedio(amox).includes('8/8h'))
+})
+teste('a voz não lê abreviação de receita', () => {
+  assert.equal(paraFala('é de 8/8h'), 'é de 8 em 8 horas')
+  assert.equal(paraFala('1cp VO 12/12 h'), '1 comprimido pela boca de 12 em 12 horas')
+  assert.equal(paraFala('2 cp ao dia, 50mg'), '2 comprimidos ao dia, 50 miligramas')
+  assert.equal(paraFala('1x ao dia'), '1 vez ao dia')
+})
+teste('descrição do remédio só usa a cor quando ela é a real', () => {
+  assert.equal(descreverRemedio({ forma: 'capsula', cor: '#FFFFFF', cor_real: true }), 'a cápsula branca')
+  assert.equal(descreverRemedio({ forma: 'comprimido', cor: '#FFD23F', cor_real: true, formato: 'comprido' }), 'o comprimido amarelo comprido')
+  assert.equal(descreverRemedio({ forma: 'comprimido', cor: '#2F6FDB' }), 'o comprimido')
+  assert.equal(descreverRemedio({ forma: 'outro', cor: '#2F6FDB', cor_real: true }), '')
 })
 
 console.log(`\n${n} testes passaram`)

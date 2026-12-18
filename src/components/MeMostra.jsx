@@ -4,6 +4,7 @@ import Icone from './Icone'
 import { ZONAS, conferirRemedio, explicarRemedio, resumoDoRemedio } from '../lib/meMostra'
 import { falar, falarSozinho, pararFala, falaDisponivel, vozAutomaticaLigada, definirVozAutomatica } from '../lib/fala'
 import { nomeComDose, horasForaDaFaixa } from '../lib/horarios'
+import { descreverRemedio } from '../lib/cores'
 
 // Fundo e texto de cada momento (tokens do redesenho).
 const FAIXA = {
@@ -41,11 +42,26 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
     setVozLigada(!vozLigada)
   }
 
-  const perguntar = () => falar(`Quando você toma ${med.nome}? Toque na hora do dia. Se toma mais de uma vez, toque em mais de uma.`)
+  // A pergunta falada diz o nome e como é o remédio, para quem não lê o nome escrito.
+  const textoPergunta = (m) => {
+    const desc = descreverRemedio(m)
+    return `${m.nome}${desc ? `, ${desc}` : ''}. Quando você toma este remédio? Toque na hora do dia. Se toma mais de uma vez, toque em mais de uma.`
+  }
+  const perguntar = () => falar(textoPergunta(med))
+
+  // Cada remédio novo que aparece é anunciado em voz alta (se a voz automática estiver ligada).
+  useEffect(() => {
+    if (medicamentos[indice]) falarSozinho(textoPergunta(medicamentos[indice]))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indice])
 
   const alternar = (zona) => {
     setConferido(null)
-    setMarcados((m) => (m.includes(zona) ? m.filter((z) => z !== zona) : [...m, zona]))
+    const tirando = marcados.includes(zona)
+    const z = ZONAS.find((x) => x.id === zona)
+    // Diz em voz alta o que foi tocado: quem não lê confirma pelo som.
+    falarSozinho(tirando ? `Tirou. ${z.rotulo}` : z.rotulo)
+    setMarcados((m) => (m.includes(zona) ? m.filter((x) => x !== zona) : [...m, zona]))
   }
 
   const confirmar = () => {
@@ -103,7 +119,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
           <ul className="mm-duvidas">
             {comDuvida.map((m) => (
               <li key={m.id}>
-                <Pilula forma={m.forma} cor={m.cor} tamanho={48} rotulo={m.nome} />
+                <Pilula forma={m.forma} formato={m.formato} cor={m.cor} tamanho={48} rotulo={m.nome} />
                 <span>{explicarRemedio(m)}</span>
                 {falaDisponivel && (
                   <button type="button" className="mm-som" aria-label={`Ouvir a explicação de ${m.nome}`} onClick={() => falar(explicarRemedio(m))}>
@@ -133,7 +149,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
           onPointerUp={aoSoltar}
           onPointerCancel={() => { inicio.current = null; setArrasto(null) }}
         >
-          <Pilula forma={med.forma} cor={med.cor} tamanho={84} />
+          <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={84} />
         </button>
         <div className="mm-titulo">
           <p className="mm-progresso">Remédio {indice + 1} de {medicamentos.length} · {nomeComDose(med)}</p>
@@ -151,6 +167,11 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
           </button>
         )}
       </div>
+
+      <p className="mm-caixa">
+        <Icone nome="caixa" tamanho={26} />
+        <span><strong>Para quem acompanha:</strong> mostre a caixa deste remédio para a pessoa enquanto pergunta.</span>
+      </p>
 
       <div className="mm-faixa">
         {ZONAS.map((z) => {
@@ -178,8 +199,10 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
               </span>
               {faltou && <span className="mm-marca">Faltou</span>}
               {sobrou && <span className="mm-marca">Sobrou</span>}
-              <span className={`mm-lugar ${ligado ? 'ligado' : ''}`} style={{ borderColor: ligado ? 'transparent' : texto }}>
-                {ligado && <Pilula forma={med.forma} cor={med.cor} tamanho={48} />}
+              <span className={`mm-lugar ${ligado ? 'ligado' : ''} ${faltou ? 'faltou' : ''} ${sobrou ? 'sobrou' : ''}`}
+                style={{ borderColor: ligado ? 'transparent' : texto }}>
+                {(ligado || faltou) && <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={48} />}
+                {sobrou && <span className="mm-risco"><Icone nome="x" tamanho={52} /></span>}
               </span>
             </button>
           )
@@ -188,24 +211,27 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
 
       <div className="mm-rodape">
         {conferido && (
-          <div role="status">
+          <div role="status" className={`mm-resultado ${conferido.certo ? 'certo' : 'errado'}`}>
+            <span className="mm-resultado-icone"><Icone nome={conferido.certo ? 'check' : 'refazer'} tamanho={34} /></span>
+            <span>
             <strong className="mm-msg">{conferido.certo ? 'Isso mesmo.' : 'Vamos ver de novo juntos.'}</strong>
             <span className="mm-dica">{conferido.certo ? resumoDoRemedio(med) : explicarRemedio(med)}</span>
+            </span>
           </div>
         )}
         {!conferido && (
           <button type="button" className="botao botao-primario mm-cta" disabled={!marcados.length} onClick={confirmar}>
-            É assim que eu tomo
+            <Icone nome="check" tamanho={28} /> É assim que eu tomo
           </button>
         )}
         {conferido?.certo && (
           <button type="button" className="botao botao-primario mm-cta" onClick={() => proximo(true)}>
-            {indice + 1 < medicamentos.length ? 'Próximo remédio' : 'Ver o resultado'}
+            <Icone nome="seta" tamanho={28} /> {indice + 1 < medicamentos.length ? 'Próximo remédio' : 'Ver o resultado'}
           </button>
         )}
         {conferido && !conferido.certo && (
           <>
-            <button type="button" className="botao botao-primario mm-cta" onClick={tentarDeNovo}>Tentar de novo</button>
+            <button type="button" className="botao botao-primario mm-cta" onClick={tentarDeNovo}><Icone nome="refazer" tamanho={28} /> Tentar de novo</button>
             <button type="button" className="mm-link" onClick={() => proximo(false)}>Seguir para o próximo remédio</button>
           </>
         )}
@@ -214,7 +240,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
 
       {arrasto && (
         <div className="fantasma" style={{ left: arrasto.x, top: arrasto.y }} aria-hidden>
-          <Pilula forma={med.forma} cor={med.cor} tamanho={56} />
+          <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={56} />
         </div>
       )}
     </section>

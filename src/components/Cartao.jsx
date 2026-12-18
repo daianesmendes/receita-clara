@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import Pilula from './Pilula'
 import Icone from './Icone'
+import { descreverRemedio } from '../lib/cores'
 import { PERIODOS, periodoDe, ordemDoDia, comPreposicao, fraseDoRemedio, ritmo, horaCurta, nomeComDose } from '../lib/horarios'
 import { contaDaReceita, dadosFaltando, unidadeDoTexto } from '../lib/contaReceita'
 import { buscarNaFarmaciaPopular, fonteFarmaciaPopular, dosesDoPrograma } from '../lib/farmaciaPopular'
@@ -73,8 +74,14 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
   const textoCompleto = () => {
     const partes = ['Seus remédios do dia.']
     momentos.forEach((g) => {
-      partes.push(`${g.rotulo}:`)
-      g.doses.forEach(({ hora, med }) => partes.push(`${comPreposicao(hora)}, ${med.quantidade_por_dose || ''} de ${med.nome}${ritmo(med) ? `, ${ritmo(med)}` : ''}.`))
+      partes.push(`${g.rotulo}.`)
+      g.doses.forEach(({ hora, med }) => {
+        // "Às 6 da manhã, Amoxicilina, a cápsula branca: 1 cápsula." Sem quantidade na receita, não inventa.
+        const desc = med.cor_real ? descreverRemedio(med) : ''
+        const quando = comPreposicao(hora)
+        const qtd = med.quantidade_por_dose?.trim()
+        partes.push(`${quando.charAt(0).toUpperCase()}${quando.slice(1)}, ${med.nome}${desc ? `, ${desc}` : ''}${qtd ? `: ${qtd}` : ''}${ritmo(med) ? `, ${ritmo(med)}` : ''}.`)
+      })
     })
     if (quandoPrecisar.length) partes.push(`Só quando precisar: ${quandoPrecisar.map((m) => m.nome).join(', ')}.`)
     partes.push('Em caso de dúvida, fale com o farmacêutico ou com o posto de saúde.')
@@ -156,7 +163,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             <div className="ct-doses">
               {g.doses.map(({ hora, med }, i) => (
                 <div key={i} className="ct-dose">
-                  <Pilula forma={med.forma} cor={med.cor} tamanho={44} rotulo={med.nome} />
+                  <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={44} rotulo={med.nome} />
                   <div><strong>{med.nome}</strong><br />{detalhe(med, hora, g)}</div>
                 </div>
               ))}
@@ -172,7 +179,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             <div className="ct-doses">
               {quandoPrecisar.map((med) => (
                 <div key={med.id} className="ct-dose">
-                  <Pilula forma={med.forma} cor={med.cor} tamanho={44} rotulo={med.nome} />
+                  <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={44} rotulo={med.nome} />
                   <div><strong>{med.nome}</strong><br />{detalhe(med)}</div>
                 </div>
               ))}
@@ -187,7 +194,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
               const a = ateQuando(med)
               return (
                 <div key={med.id} className="ct-dose">
-                  <Pilula forma={med.forma} cor={med.cor} tamanho={36} />
+                  <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={36} />
                   <div><strong>{a.titulo}</strong><br />{a.texto}</div>
                 </div>
               )
@@ -209,7 +216,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             const frase = fraseDoRemedio(med)
             return (
               <li key={med.id}>
-                <Pilula forma={med.forma} cor={med.cor} tamanho={44} />
+                <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={44} />
                 <div>
                   <h3>{nomeComDose(med)}</h3>
                   <p>{frase}</p>

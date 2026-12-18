@@ -385,3 +385,31 @@ main.inicio-cheia { max-width: none; padding: 0; }
 .mm-hora-real { font-weight: 800; opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .mm-voz { font-size: 16px; margin-top: 6px; }
 .dif-foto.real, .dificuldade.dif-foto { background: var(--tinta); color: #fff; }
+
+/* Me Mostra para quem não lê: dica da caixa, sinais de faltou/sobrou e resultado com ícone */
+.mm-caixa { display: flex; gap: 12px; align-items: center; margin: 0; padding: 12px 20px; background: var(--papel); font-size: 16px; line-height: 1.35; }
+.mm-lugar.faltou { border-style: solid; border-width: 3px; background: rgba(255,255,255,.55); animation: mm-pisca 1.2s ease-in-out 3; }
+.mm-lugar.faltou svg { opacity: .45; }
+.mm-lugar.sobrou { position: relative; }
+.mm-risco { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #C4271B; }
+.mm-risco svg { stroke-width: 4; }
+@keyframes mm-pisca { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .mm-lugar.faltou { animation: none; } }
+.mm-resultado { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; }
+.mm-resultado.certo { background: var(--papel); }
+.mm-resultado.errado { background: var(--aviso); }
+.mm-resultado-icone { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--tinta); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+/* Desenho do remédio igual ao de verdade */
+.cf-desenho-botao { border: 0; background: none; padding: 4px; border-radius: 8px; cursor: pointer; min-width: 56px; min-height: 56px; display: flex; align-items: center; justify-content: center; }
+.cf-desenho-botao:hover { background: var(--papel); }
+.cf-desenho { border: 2px solid var(--tinta); padding: 16px 18px 18px; margin: 16px 0 0; display: grid; gap: 14px; }
+.cf-desenho legend { font-weight: 700; font-size: 18px; padding: 0 6px; }
+.cf-desenho .cf-conta { margin: 0; }
+.cf-cores { display: flex; flex-wrap: wrap; gap: 10px; }
+.cf-cor { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--tinta); cursor: pointer; padding: 0; }
+.cf-cor[aria-pressed=true] { outline: 4px solid var(--foco); outline-offset: 3px; }
+.cf-formatos { display: flex; flex-wrap: wrap; gap: 10px; }
+.cf-formato { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px 4px 8px; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; }
+.cf-formato[aria-pressed=true] { background: var(--tinta); color: #fff; }
+.cf-desenho .botao { justify-self: start; }
