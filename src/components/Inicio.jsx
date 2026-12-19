@@ -93,7 +93,7 @@ export default function Inicio({ onImagem, onTexto, onManual, erro }) {
           <ol>
             <li><span className="in-num">1</span><span><strong>O profissional confere</strong><br />Compare a leitura com a foto da receita.</span></li>
             <li><span className="in-num">2</span><span><strong>Quem vai tomar mostra</strong><br />É só tocar nos desenhos. Não precisa saber ler.</span></li>
-            <li><span className="in-num">3</span><span><strong>O papel vai para casa</strong><br />Desenhos, quadradinhos para marcar e etiquetas para a caixa. Funciona para quem mora sozinho e não lê.</span></li>
+            <li><span className="in-num">3</span><span><strong>O papel vai para casa</strong><br />Desenhos, quadradinhos para marcar e etiquetas para a caixa. Funciona até para quem mora sozinho e não lê.</span></li>
           </ol>
         </div>
         <div className="in-exemplos">

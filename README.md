@@ -2,9 +2,9 @@
 
 **Toda consulta termina com "entendeu?". Aqui, a pergunta é "me mostra?".**
 
-Uma ferramenta para o **agente de saúde e o farmacêutico** garantirem que a pessoa entendeu como tomar os remédios, mesmo quem **mora sozinho e não lê bem**. A IA lê a receita, o profissional confere, e a própria pessoa **mostra** como vai tomar, tocando na hora do dia de cada remédio, sem precisar ler. O app aponta onde houve confusão, e ela leva para casa um papel que funciona sem ninguém para ler: desenhos, quadradinhos para marcar e etiquetas para colar na caixa.
+Uma ferramenta para o **agente de saúde e o farmacêutico** garantirem que a pessoa entendeu como tomar os remédios: **idosos com vários remédios, pessoas com baixa escolaridade e qualquer um que possa se confundir com a receita**. A IA lê a receita, o profissional confere, e a própria pessoa **mostra** como vai tomar, tocando na hora do dia de cada remédio, sem precisar ler. O app aponta onde houve confusão, e ela leva para casa um papel com desenhos, quadradinhos para marcar e etiquetas para colar na caixa.
 
-**O app é usado no posto ou na farmácia, pelo profissional. Para casa vai só o papel.** Quem tem um familiar que lê talvez nem precise do Receita Clara: ele foi pensado para quem não tem.
+**O app é usado no posto ou na farmácia, pelo profissional. Para casa vai só o papel.** Mesmo quem tem família costuma tomar o remédio sozinho: o filho trabalha, o cônjuge também é idoso, o remédio das 14h ninguém acompanha. Por isso o papel foi desenhado para o caso mais difícil, o de quem **mora sozinho e não lê**. Se funciona para essa pessoa, funciona para todo mundo, inclusive para quem lê, mas tem vista cansada ou toma muitos remédios.
 
 Projeto individual para o 1º Hackathon Tech Girls · tema Saúde Pública. **Todos os dados são fictícios.**
 
@@ -25,9 +25,9 @@ Pedir que o paciente explique ou demonstre o que entendeu é uma técnica conhec
 
 | Quem usa o app (lê bem) | Quem leva o papel para casa (pode não ler) |
 |---|---|
-| Agente comunitário de saúde, na visita | Idoso que mora sozinho e toma vários remédios |
-| Farmacêutico(a), na entrega do remédio | Quem retira na Farmácia Popular e não lê bem |
-| Enfermagem, no fim da consulta na UBS | Quem tem baixa escolaridade |
+| Agente comunitário de saúde, na visita | Idoso que toma vários remédios |
+| Farmacêutico(a), na entrega do remédio | Quem retira na Farmácia Popular e tem dúvidas |
+| Enfermagem, no fim da consulta na UBS | Quem não lê bem ou toma os remédios sozinho em casa |
 
 ## Como funciona
 
@@ -37,15 +37,15 @@ Pedir que o paciente explique ou demonstre o que entendeu é uma técnica conhec
    - **Conta da receita, feita em código:** unidades por vez × vezes por dia × dias, comparada com a quantidade total da receita. "A conta fecha: 3 por dia em 7 dias são 21 cápsulas, como na receita." Se não fechar, o app avisa e pede conferência, mas nunca corrige sozinho. A conta não é feita para uso contínuo, "se precisar" ou quando falta algum dado.
    - **Dado que falta:** se a receita não diz a quantidade ou por quantos dias, aparece o aviso, e o app não continua até alguém preencher ou marcar "O médico não definiu. Perguntar na farmácia." Nunca inventa o valor.
 4. **Me Mostra ("Quando você toma este?"):** um remédio por vez. O celular **fala sozinho** o nome e como o remédio é ("Amoxicilina, a cápsula branca. Quando você toma?"), e uma dica lembra o profissional de mostrar a caixa do remédio. A pessoa toca nos momentos do dia (ao acordar, café da manhã, almoço, tarde, janta, na cama, ou "só quando precisar"), e cada toque é falado; tocar de novo tira. Também dá para arrastar o remédio até o momento. Ao confirmar, o app mostra **"Faltou"** (o remédio aparece apagado, piscando) e **"Sobrou"** (com um X), e explica em voz alta, sem tom de bronca. Se o horário da receita não for o do momento, aparece a hora real, sem arredondar. A tela final lista os remédios em que a pessoa precisou de mais de uma tentativa, para o profissional reforçar antes de ela ir embora. A voz automática pode ser desligada.
-5. **Cartão para levar (2 folhas A4):** "Meus remédios do dia", com uma linha por momento do dia, e "Até quando tomar". Para o profissional, o botão principal é **"Imprimir cartão"**. Detalhes em "Para quem mora sozinho", logo abaixo.
+5. **Cartão para levar (2 folhas A4):** "Meus remédios do dia", com uma linha por momento do dia, e "Até quando tomar". Para o profissional, o botão principal é **"Imprimir cartão"**. Detalhes em "Um papel que funciona sem ninguém para ler", logo abaixo.
 
 **Desenho igual ao remédio de verdade.** Na conferência, o profissional escolhe a cor (9 cores) e o formato (redondo ou comprido) de cada remédio. O mesmo desenho aparece no Me Mostra, no cartão e na voz ("o comprimido rosa comprido"). Se dois remédios ficarem iguais, o app avisa.
 
 **Rotina da pessoa.** Os horários padrão são para quem acorda às 6h e dorme às 22h. Se a rotina for outra, o profissional toca em "Ajustar à rotina da pessoa" e informa quando ela acorda, come e dorme. Os remédios de tantas em tantas horas começam quando ela acorda, os de refeição acompanham a refeição, e "se precisar" continua sem horário.
 
-### Para quem mora sozinho e não lê
+### Um papel que funciona sem ninguém para ler
 
-O papel que vai para casa foi pensado para funcionar **sem ninguém para ler**:
+O papel foi pensado para o caso mais difícil, o de quem mora sozinho e não lê. Assim ele serve para todos:
 
 | A pessoa precisa saber | Como o papel mostra, sem palavras |
 |---|---|
@@ -70,7 +70,7 @@ O **[Cuidado para Todos](https://site.cff.org.br/noticia/Noticias-gerais/07/05/2
 O que o Receita Clara acrescenta:
 - **verificar se a pessoa entendeu** (Me Mostra), em vez de só entregar a receita ilustrada;
 - **leitura da receita por foto com IA**, para não precisar digitar tudo;
-- **papel que funciona para quem mora sozinho:** quantidade em desenho, quadradinhos para marcar e etiquetas para a caixa;
+- **papel que funciona sem ninguém para ler:** quantidade em desenho, quadradinhos para marcar e etiquetas para a caixa;
 - **QR code impresso com voz** e o caminho "farmacêutico confere depois";
 - **avaliação pública da leitura**, com gabarito e erros documentados.
 
@@ -139,7 +139,7 @@ Ou, à mão:
 ## Limitações e próximos passos
 
 - **Mais fotos reais:** ampliar a avaliação com receitas escritas por outras pessoas, com outras letras.
-- **Teste com pessoas:** testado com 2 adultos em dois iPhones, que fizeram o Me Mostra sem dificuldade. Ainda não foi testado com idosos nem em Android. O próximo passo seria um piloto com idosos que moram sozinhos, numa UBS ou farmácia, junto com o agente de saúde.
+- **Teste com pessoas:** testado com 2 adultos em dois iPhones, que fizeram o Me Mostra sem dificuldade. Ainda não foi testado com idosos nem em Android. O próximo passo seria um piloto com idosos, incluindo quem mora sozinho, numa UBS ou farmácia, junto com o agente de saúde.
 - **Letra manuscrita difícil** pode ser lida errado, e a IA pode confundir remédios de nome parecido. Por isso a conferência por quem lê bem é obrigatória, com a foto ao lado.
 - **Plano gratuito do Gemini:** o Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.
 - **Farmácia Popular:** o elenco foi transcrito do PDF oficial e precisa ser atualizado quando o Ministério mudar a lista. Estar no elenco não garante estoque.
