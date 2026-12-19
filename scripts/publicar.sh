@@ -43,7 +43,8 @@ echo "2/5 Montando o pacote"
 mkdir -p "$TMP/pacote/api/provedores"
 cp -R "$RAIZ/dist/." "$TMP/pacote/"
 cp "$RAIZ/api/.htaccess" "$RAIZ/api/ler-receita.php" "$RAIZ/api/prompt.php" "$TMP/pacote/api/"
-cp "$RAIZ/api/provedores/.htaccess" "$RAIZ/api/provedores/gemini.php" "$RAIZ/api/provedores/claude.php" "$TMP/pacote/api/provedores/"
+# Todos os provedores (gemini, groq, claude, falha...): uma lista à mão já deixou arquivo novo de fora.
+cp "$RAIZ/api/provedores/.htaccess" "$RAIZ"/api/provedores/*.php "$TMP/pacote/api/provedores/"
 (cd "$TMP/pacote" && zip -qr ../receita-clara-site.zip .)
 
 # Pasta inicial real (na HostGator pode ser /home4/usuario, não /home/usuario).
