@@ -464,3 +464,18 @@ main.inicio-cheia { max-width: none; padding: 0; }
   .ct-marcar-tabela th[scope=row] { padding-right: 6px; font-size: 16px; }
   .ct-etiquetas-grade { grid-template-columns: 1fr; }
 }
+
+/* Símbolo de cada remédio (estrela, bolinha, triângulo...): o mesmo no cartão, na etiqueta e no Me Mostra */
+.mm-desenho { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; }
+.mm-simbolo { display: flex; align-items: center; flex: none; }
+.mm-duvida-desenho { display: inline-flex; align-items: center; gap: 6px; }
+.ct-etq-topo { gap: 12px; }
+/* Nas linhas do dia, o símbolo fica em cima dos desenhos: a linha não alarga e o texto não é cortado */
+.ct-desenhos { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+.ct-dose > div:last-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+@media print {
+  .ct-doses, .ct-momento { padding-top: 8px; padding-bottom: 8px; }
+  .ct-fim { padding-top: 16px; gap: 16px 32px; }
+  .ct-ate { gap: 8px; }
+  .ct-rodape { margin-top: 12px; font-size: 14px; }
+}

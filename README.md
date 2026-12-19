@@ -39,7 +39,7 @@ Pedir que o paciente explique ou demonstre o que entendeu é uma técnica conhec
 4. **Me Mostra ("Quando você toma este?"):** um remédio por vez. O celular **fala sozinho** o nome e como o remédio é ("Amoxicilina, a cápsula branca. Quando você toma?"), e uma dica lembra o profissional de mostrar a caixa do remédio. A pessoa toca nos momentos do dia (ao acordar, café da manhã, almoço, tarde, janta, na cama, ou "só quando precisar"), e cada toque é falado; tocar de novo tira. Também dá para arrastar o remédio até o momento. Ao confirmar, o app mostra **"Faltou"** (o remédio aparece apagado, piscando) e **"Sobrou"** (com um X), e explica em voz alta, sem tom de bronca. Se o horário da receita não for o do momento, aparece a hora real, sem arredondar. A tela final lista os remédios em que a pessoa precisou de mais de uma tentativa, para o profissional reforçar antes de ela ir embora. A voz automática pode ser desligada.
 5. **Cartão para levar (2 folhas A4):** "Meus remédios do dia", com uma linha por momento do dia, e "Até quando tomar". Para o profissional, o botão principal é **"Imprimir cartão"**. Detalhes em "Um papel que funciona sem ninguém para ler", logo abaixo.
 
-**Desenho igual ao remédio de verdade.** Na conferência, o profissional escolhe a cor (9 cores) e o formato (redondo ou comprido) de cada remédio. O mesmo desenho aparece no Me Mostra, no cartão e na voz ("o comprimido rosa comprido"). Se dois remédios ficarem iguais, o app avisa.
+**Desenho igual ao remédio de verdade.** Na conferência, o profissional escolhe a cor (9 cores) e o formato (redondo ou comprido) de cada remédio. O mesmo desenho aparece no Me Mostra, no cartão e na voz ("o comprimido rosa comprido"). Se dois remédios ficarem iguais, o app avisa. Cada remédio também ganha um **símbolo** automático, que nunca se repete na mesma receita e funciona até em impressão preto e branco.
 
 **Rotina da pessoa.** Os horários padrão são para quem acorda às 6h e dorme às 22h. Se a rotina for outra, o profissional toca em "Ajustar à rotina da pessoa" e informa quando ela acorda, come e dorme. Os remédios de tantas em tantas horas começam quando ela acorda, os de refeição acompanham a refeição, e "se precisar" continua sem horário.
 
@@ -50,10 +50,12 @@ O papel foi pensado para o caso mais difícil, o de quem mora sozinho e não lê
 | A pessoa precisa saber | Como o papel mostra, sem palavras |
 |---|---|
 | **Quando** tomar | Desenho do momento do dia (sol nascendo, xícara, prato, lua, cama) e a hora em número |
-| **Qual** remédio | Desenho com a cor e o formato do remédio de verdade |
+| **Qual** remédio | Desenho com a cor e o formato do remédio de verdade e um **símbolo** só dele (estrela, bolinha, triângulo, quadrado, coração, losango). Mesmo que três remédios sejam brancos e redondos, "a caixa da estrela é a linha da estrela" |
 | **Quantos** | Um desenho por comprimido: 2 comprimidos são 2 desenhos, meio comprimido é meio desenho |
 | **Até quando** | **Quadradinhos para marcar com X**, um por dose. Quando acabam, acabou o remédio. Uso contínuo tem o símbolo ∞ |
-| E se perder a folha? | **Etiquetas para recortar e colar na caixa** de cada remédio, com o desenho e os momentos do dia. A própria caixa diz quando tomar |
+| E se perder a folha? | **Etiquetas para recortar e colar na caixa** de cada remédio, com o símbolo, o desenho e os momentos do dia. A própria caixa diz quando tomar |
+
+**Quem cola as etiquetas é quem entrega o remédio**, porque é quem está com as caixas na mão: o farmacêutico na hora da retirada, ou o agente comunitário na visita. Também dá para colar num porta-comprimidos, que não muda todo mês. Quando vier caixa nova, a farmácia lê o QR code do cartão e imprime as etiquetas de novo, sem digitar nada.
 
 Se a pessoa tem celular, o profissional manda o link pelo WhatsApp dela: ao abrir, aparece o botão grande **"Ouvir o cartão"**, que lê tudo em voz alta, incluindo até quando tomar. O QR code impresso abre o mesmo cartão. Não há conta nem login, e nada fica salvo em servidor.
 
@@ -76,7 +78,7 @@ O que o Receita Clara acrescenta:
 
 ## Segurança e privacidade
 
-- **A IA não decide nada sozinha.** Ela só transcreve, e uma pessoa que lê bem confere. As frases do cartão, a comparação do Me Mostra e a conta da receita são feitas por regras simples, sem IA, e têm 27 testes automáticos (`npm test`).
+- **A IA não decide nada sozinha.** Ela só transcreve, e uma pessoa que lê bem confere. As frases do cartão, a comparação do Me Mostra e a conta da receita são feitas por regras simples, sem IA, e têm 28 testes automáticos (`npm test`).
 - **Na dúvida, o app avisa.** Se a IA escrever qualquer dúvida, ou se faltar horário, o servidor nunca marca o item como "leitura clara".
 - **Sem banco de dados.** O app não guarda a foto. O cartão compartilhado vai inteiro dentro do link (depois do `#`), que nunca chega ao servidor.
 - Nome do paciente, do médico, CRM e CPF **não são extraídos**.

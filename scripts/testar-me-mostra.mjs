@@ -4,6 +4,7 @@ import { compararDemonstracao, conferirRemedio, quandoTomar, resumoDoRemedio, fr
 import { paraFala } from '../src/lib/fala.js'
 import { descreverRemedio } from '../src/lib/cores.js'
 import { unidadesDesenhaveis, tabelaDeMarcar } from '../src/lib/marcar.js'
+import { simboloDe, simboloDoIndice } from '../src/lib/simbolos.js'
 import { horasForaDaFaixa, nomeComDose, definirRotina, ajustarARotina, periodoDe, PERIODOS, ROTINA_PADRAO, rotinaEmOrdem } from '../src/lib/horarios.js'
 
 const losartana = { id: 'l', nome: 'Losartana', horarios: ['08:00', '20:00'], se_necessario: false }
@@ -157,6 +158,15 @@ teste('cartão sem leitura: tabela para marcar com X', () => {
   assert.equal(tabelaDeMarcar({ horarios: [], se_necessario: true, duracao_dias: 5 }), null)
   assert.equal(tabelaDeMarcar({ horarios: ['08:00'], duracao_dias: 0 }), null) // sem duração: não inventa
   assert.equal(tabelaDeMarcar({ horarios: ['08:00'], duracao_dias: 90 }), null) // longa demais para o papel
+})
+
+teste('cada remédio tem um símbolo diferente', () => {
+  const meds = Array.from({ length: 8 }, (_, i) => ({ id: `m${i}` }))
+  const nomes = meds.map((m) => simboloDe(meds, m).nome)
+  assert.equal(new Set(nomes).size, 8) // nunca repete na mesma receita
+  assert.deepEqual(nomes.slice(0, 3), ['estrela', 'bolinha', 'triângulo'])
+  assert.equal(simboloDoIndice(6).numero, 7) // depois do sexto, vira número
+  assert.equal(simboloDe(meds, { id: 'fora' }), null)
 })
 
 console.log(`\n${n} testes passaram`)

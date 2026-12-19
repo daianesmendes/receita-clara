@@ -3,6 +3,8 @@ import { QRCodeSVG } from 'qrcode.react'
 import Pilula from './Pilula'
 import Icone from './Icone'
 import Quantidade from './Quantidade'
+import Simbolo from './Simbolo'
+import { simboloDe } from '../lib/simbolos'
 import { tabelaDeMarcar, emBlocos } from '../lib/marcar'
 import { descreverRemedio } from '../lib/cores'
 import { PERIODOS, periodoDe, ordemDoDia, comPreposicao, fraseDoRemedio, ritmo, horaCurta, nomeComDose } from '../lib/horarios'
@@ -83,7 +85,8 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
         const desc = med.cor_real ? descreverRemedio(med) : ''
         const quando = comPreposicao(hora)
         const qtd = med.quantidade_por_dose?.trim()
-        partes.push(`${quando.charAt(0).toUpperCase()}${quando.slice(1)}, ${med.nome}${desc ? `, ${desc}` : ''}${qtd ? `: ${qtd}` : ''}${ritmo(med) ? `, ${ritmo(med)}` : ''}.`)
+        const simb = simboloDe(medicamentos, med)
+        partes.push(`${quando.charAt(0).toUpperCase()}${quando.slice(1)}, ${med.nome}${desc ? `, ${desc}` : ''}${simb ? `, símbolo ${simb.nome}` : ''}${qtd ? `: ${qtd}` : ''}${ritmo(med) ? `, ${ritmo(med)}` : ''}.`)
       })
     })
     if (quandoPrecisar.length) partes.push(`Só quando precisar: ${quandoPrecisar.map((m) => m.nome).join(', ')}.`)
@@ -173,7 +176,10 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             <div className="ct-doses">
               {g.doses.map(({ hora, med }, i) => (
                 <div key={i} className="ct-dose">
-                  <Quantidade med={med} tamanho={44} />
+                  <span className="ct-desenhos">
+                    <Simbolo medicamentos={medicamentos} med={med} tamanho={24} />
+                    <Quantidade med={med} tamanho={44} />
+                  </span>
                   <div><strong>{med.nome}</strong><br />{detalhe(med, hora, g)}</div>
                 </div>
               ))}
@@ -189,7 +195,10 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             <div className="ct-doses">
               {quandoPrecisar.map((med) => (
                 <div key={med.id} className="ct-dose">
-                  <Quantidade med={med} tamanho={44} />
+                  <span className="ct-desenhos">
+                    <Simbolo medicamentos={medicamentos} med={med} tamanho={24} />
+                    <Quantidade med={med} tamanho={44} />
+                  </span>
                   <div><strong>{med.nome}</strong><br />{detalhe(med)}</div>
                 </div>
               ))}
@@ -204,6 +213,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
               const a = ateQuando(med)
               return (
                 <div key={med.id} className="ct-dose">
+                  <Simbolo medicamentos={medicamentos} med={med} tamanho={26} />
                   <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={36} />
                   <span className="ct-ate-sinal" aria-hidden="true">
                     <Icone nome={a.icone} tamanho={30} />
@@ -230,6 +240,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             {comTabela.map(({ med, tabela }) => (
               <div key={med.id} className="ct-marcar-remedio">
                 <div className="ct-marcar-nome">
+                  <Simbolo medicamentos={medicamentos} med={med} tamanho={32} />
                   <Quantidade med={med} tamanho={36} />
                   <strong>{nomeComDose(med)}</strong>
                 </div>
@@ -260,11 +271,16 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
 
         <section className="ct-etiquetas">
           <h2><Icone nome="tesoura" tamanho={34} /> Recorte e cole na caixa de cada remédio</h2>
-          <p className="ct-anexo-dica">Assim a própria caixa mostra quando tomar, mesmo sem este cartão por perto.</p>
+          <p className="ct-anexo-dica">
+            <strong>Para quem entrega o remédio:</strong> cole cada etiqueta na caixa do remédio certo, ou no porta-comprimidos.
+            O símbolo é o mesmo do cartão. Assim a própria caixa mostra quando tomar. Quando vier caixa nova, a farmácia lê o
+            QR code do cartão e imprime as etiquetas de novo.
+          </p>
           <div className="ct-etiquetas-grade">
             {medicamentos.map((med) => (
               <div key={med.id} className="ct-etiqueta">
                 <div className="ct-etq-topo">
+                  <Simbolo medicamentos={medicamentos} med={med} tamanho={52} />
                   <Quantidade med={med} tamanho={34} />
                   <strong>{nomeComDose(med)}</strong>
                 </div>

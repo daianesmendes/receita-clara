@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Pilula from './Pilula'
+import Simbolo from './Simbolo'
 import Icone from './Icone'
 import { corDoIndice, gerarId, CORES_REAIS, nomeDaCor } from '../lib/cores'
 import { ROTINA_PADRAO, ajustarARotina, rotinaEmOrdem, ordemDoDia, DIAS_SEMANA, fraseDoRemedio, horaCurta, ritmo, nomeComDose } from '../lib/horarios'
@@ -198,6 +199,7 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
                     aria-expanded={desenhando === m.id} onClick={() => setDesenhando(desenhando === m.id ? null : m.id)}>
                     <Pilula forma={m.forma} formato={m.formato} cor={m.cor} tamanho={48} />
                   </button>
+                  <Simbolo medicamentos={meds} med={m} tamanho={30} />
                   <h2>{m.nome ? nomeComDose(m) : 'Remédio sem nome'}</h2>
                   <div className="cf-acoes">
                     {falaDisponivel && (

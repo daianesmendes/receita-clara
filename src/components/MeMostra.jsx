@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Pilula from './Pilula'
+import Simbolo from './Simbolo'
+import { simboloDe } from '../lib/simbolos'
 import Icone from './Icone'
 import { ZONAS, conferirRemedio, explicarRemedio, resumoDoRemedio } from '../lib/meMostra'
 import { falar, falarSozinho, pararFala, falaDisponivel, vozAutomaticaLigada, definirVozAutomatica } from '../lib/fala'
@@ -48,7 +50,8 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
   // A pergunta falada diz o nome e como é o remédio, para quem não lê o nome escrito.
   const textoPergunta = (m) => {
     const desc = descreverRemedio(m)
-    return `${m.nome}${desc ? `, ${desc}` : ''}. Quando você toma este remédio? Toque na hora do dia. Se toma mais de uma vez, toque em mais de uma.`
+    const simb = simboloDe(medicamentos, m)
+    return `${m.nome}${desc ? `, ${desc}` : ''}${simb ? `, símbolo ${simb.nome}` : ''}. Quando você toma este remédio? Toque na hora do dia. Se toma mais de uma vez, toque em mais de uma.`
   }
   const perguntar = () => falar(textoPergunta(med))
 
@@ -126,7 +129,10 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
           <ul className="mm-duvidas">
             {comDuvida.map((m) => (
               <li key={m.id}>
-                <Pilula forma={m.forma} formato={m.formato} cor={m.cor} tamanho={48} rotulo={m.nome} />
+                <span className="mm-duvida-desenho">
+                  <Simbolo medicamentos={medicamentos} med={m} tamanho={30} />
+                  <Pilula forma={m.forma} formato={m.formato} cor={m.cor} tamanho={48} rotulo={m.nome} />
+                </span>
                 <span>{explicarRemedio(m)}</span>
                 {falaDisponivel && (
                   <button type="button" className="mm-som" aria-label={`Ouvir a explicação de ${m.nome}`} onClick={() => falar(explicarRemedio(m))}>
@@ -147,6 +153,7 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
   return (
     <section className="mm" aria-labelledby="mm-pergunta">
       <div className="mm-topo">
+        <div className="mm-desenho">
         <button
           type="button"
           className="mm-remedio"
@@ -158,6 +165,8 @@ export default function MeMostra({ medicamentos, onConcluir, onPular }) {
         >
           <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={84} />
         </button>
+        <span className="mm-simbolo"><Simbolo medicamentos={medicamentos} med={med} tamanho={40} /></span>
+        </div>
         <div className="mm-titulo">
           <p className="mm-progresso">Remédio {indice + 1} de {medicamentos.length} · {nomeComDose(med)}</p>
           <h1 id="mm-pergunta">Quando você toma este?</h1>
