@@ -9,9 +9,17 @@ Uma ferramenta para o **agente de saúde e o farmacêutico** garantirem que a pe
 Projeto individual para o 1º Hackathon Tech Girls · tema Saúde Pública. **Todos os dados são fictícios.**
 
 - **App no ar:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br
-- **Como medimos a qualidade:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html
+- **Como medi a qualidade:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html
 
 ---
+
+## Telas
+
+| Tela inicial | Conferência | Me Mostra |
+|---|---|---|
+| ![Tela inicial com a faixa do dia](docs/prints/1-inicio.png) | ![Conferência: cada remédio vira uma frase, com desenho e símbolo](docs/prints/2-conferencia.png) | ![Me Mostra: a pessoa toca nos momentos do dia](docs/prints/3-me-mostra.png) |
+
+![Cartão A4: momentos do dia, desenho e símbolo de cada remédio, até quando tomar e QR code](docs/prints/4-cartao.png)
 
 ## O problema
 
@@ -80,29 +88,32 @@ O que o Receita Clara acrescenta:
 
 - **A IA não decide nada sozinha.** Ela só transcreve, e uma pessoa que lê bem confere. As frases do cartão, a comparação do Me Mostra e a conta da receita são feitas por regras simples, sem IA, e têm 28 testes automáticos (`npm test`).
 - **Na dúvida, o app avisa.** Se a IA escrever qualquer dúvida, ou se faltar horário, o servidor nunca marca o item como "leitura clara".
-- **Sem banco de dados.** O app não guarda a foto. O cartão compartilhado vai inteiro dentro do link (depois do `#`), que nunca chega ao servidor.
+- **Onde ficam os dados: dentro do link.** Não há banco de dados. Os remédios e horários do cartão vão codificados no próprio link, depois do `#`, parte que o navegador nunca envia ao servidor. É isso que o QR code e o WhatsApp carregam: quem tem o link vê os remédios e os horários (nunca nome, CPF ou médico, que não são extraídos). **Limitação conhecida:** um link encaminhado continua válido. Em produção, o caminho seria um link com validade e dados cifrados.
+- **Para onde vai a foto.** O servidor do Receita Clara não guarda a foto: ele a repassa ao serviço de IA (Google Gemini ou, na reserva, Groq) só para a leitura. Esses serviços recebem a imagem, e no plano gratuito o Google pode usar o conteúdo para melhorar os produtos. Por isso o projeto usa só dados fictícios. **Em produção**, exigiria um plano de API que não usa os dados para treino, além de adequação à LGPD (base legal, aviso ao paciente e contrato com o provedor).
 - Nome do paciente, do médico, CRM e CPF **não são extraídos**.
 - A chave da API fica no servidor, fora do `public_html` e fora do GitHub. Há limite de leituras por pessoa por hora.
 - Aviso fixo: o cartão não substitui médico, farmacêutico ou bula. Emergência: 192 (SAMU).
 
-## Como medimos a qualidade da leitura
+## Como medi a qualidade da leitura
 
 A página [`/avaliacao.html`](https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html) mostra o resultado de **19 receitas fictícias com gabarito**: **3 fotos de celular de receitas escritas à mão** (letra de forma, letra cursiva em papel amassado com pouca luz, e foto torta com nome escrito errado) e 16 imagens geradas no computador: digitada, escrita à mão, pediátrica, idoso com 6 remédios, foto torta e desfocada, letra a lápis apagada, foto escura, foto cortada no meio, dose riscada e corrigida, só nomes comerciais, meio comprimido, remédio semanal e de dia sim, dia não, siglas médicas (SL, SN) e uma foto que não é receita.
 
-Para cada remédio conferimos se foi encontrado, a dosagem, quantas vezes ao dia e a duração. Quando a receita pede, também o princípio ativo a partir da marca, a quantidade por dose, o intervalo de dias, o dia da semana e a orientação de uso. Contamos ainda:
+Cada **item** é uma coisa conferida contra o gabarito. Para cada remédio, confiro se foi encontrado, a dosagem, quantas vezes ao dia e a duração. Quando a receita pede, também o princípio ativo a partir da marca, a quantidade por dose, o intervalo de dias, o dia da semana e a orientação de uso. Também conto:
 - **remédios inventados:** a IA listou algo que não está na receita;
-- **erros sem aviso:** a IA errou e marcou a leitura como clara, ou deixou um remédio de fora. É o pior tipo de erro, e o número que queremos em zero.
+- **erros sem aviso:** a IA errou e marcou a leitura como clara, ou deixou um remédio de fora. É o pior tipo de erro, e o número que precisa ficar em zero.
 
-**Resultado atual:** 208 de 208 itens certos, 49 de 49 remédios encontrados, 0 inventados e 0 erros sem aviso. Antes dos ajustes motivados pelas fotos reais, eram 197 de 204, com 5 erros sem aviso.
+**Resultado atual, nas 19 receitas de teste:** 208 de 208 itens certos, 49 de 49 remédios encontrados, 0 inventados e 0 erros sem aviso. Antes dos ajustes motivados pelas fotos reais, eram 197 de 204, com 5 erros sem aviso.
 
-**O que a avaliação revelou e corrigimos:**
+**Leia com contexto:** a amostra é pequena. São 19 receitas, das quais só 3 são fotos reais escritas à mão, e receita manuscrita é o caso difícil de verdade no Brasil. O 100% diz que os casos que montei estão cobertos, não que a leitura é perfeita. O próximo passo é medir com receitas manuscritas reais, anonimizadas.
+
+**O que a avaliação revelou e eu corrigi:**
 1. **Remédio semanal virava diário.** Com "1 vez por semana" e "dia sim, dia não", o cartão mandava tomar todo dia, sem aviso. O app agora entende o intervalo de dias e o dia da semana, e avisa "não é todo dia".
 2. **Foto cortada.** A IA percebia o corte, mas marcava a leitura como clara ou deixava o remédio de fora. Agora qualquer dúvida derruba a confiança e o item fica destacado.
 3. **Serviço gratuito sobrecarregado.** O servidor tenta de novo sozinho e, se o Gemini continuar fora, passa para a **IA reserva (Groq)**. Se as duas falharem, as receitas de exemplo abrem em **modo demonstração**, com uma leitura salva, para a demo nunca parar.
 4. **Fotos reais de celular.** Elas pegaram erros que as imagens geradas não pegavam: a IA marcava "uso contínuo" sem estar escrito, leu "1 e ½ comprimido" como "meio comprimido", completou uma dosagem ausente e trocou um nome escrito errado ("Alentradona") sem avisar. As regras mudaram: ela só marca o que está escrito, avisa quando corrige um nome e trata frações escritas à mão como "confira".
-5. **IA reserva medida antes de entrar.** Passamos as 3 fotos reais pelo Groq: a letra de forma saiu perfeita (12 de 12), mas na letra cursiva e na foto torta ele trocou um nome de remédio sem avisar ("Cerevicol"). Por isso **nenhuma leitura da reserva aparece como clara**: todos os remédios vão para conferência atenta, e a tela avisa que a leitura veio da IA reserva. No plano gratuito, o Groq aceita cerca de uma leitura de foto por minuto, o que basta como reserva, mas não como IA principal.
+5. **IA reserva medida antes de entrar.** Passei as 3 fotos reais pelo Groq: a letra de forma saiu perfeita (12 de 12), mas na letra cursiva e na foto torta ele trocou um nome de remédio sem avisar ("Cerevicol"). Por isso **nenhuma leitura da reserva aparece como clara**: todos os remédios vão para conferência atenta, e a tela avisa que a leitura veio da IA reserva. No plano gratuito, o Groq aceita cerca de uma leitura de foto por minuto, o que basta como reserva, mas não como IA principal.
 
-**Limite honesto:** são só 3 fotos reais, todas escritas por nós. A IA também não responde sempre igual: numa rodada, ela deixou de fora um remédio da foto cortada, e na seguinte, não. Por isso a conferência por quem lê bem continua obrigatória.
+**Limite honesto:** são só 3 fotos reais, todas escritas por mim e por uma pessoa próxima. A IA também não responde sempre igual: numa rodada, ela deixou de fora um remédio da foto cortada, e na seguinte, não. Por isso a conferência por quem lê bem continua obrigatória.
 
 Para rodar de novo: `npm run dev`, abra `/avaliacao.html` e clique em "Rodar avaliação". O gabarito fica em `src/avaliacao/casos.json`, e as imagens são geradas com `npm run gerar-receitas`.
 
@@ -145,6 +156,10 @@ Ou, à mão:
 - **Teste com pessoas:** testado com 2 adultos em dois iPhones, que fizeram o Me Mostra sem dificuldade. Ainda não foi testado com idosos nem em Android. O próximo passo seria um piloto com idosos, incluindo quem mora sozinho, numa UBS ou farmácia, junto com o agente de saúde.
 - **Quem não lê nada, enxerga mal ou tem problema de memória** pode ter dificuldade mesmo com desenhos e símbolos: o papel ajuda a comparar ("a caixa da estrela é a linha da estrela"), mas não substitui acompanhamento. Para esse público, o que mais funciona na prática é o **porta-comprimidos semanal**, montado pelo agente de saúde ou pelo farmacêutico. O cartão e as etiquetas servem de guia para quem monta, e uma próxima versão poderia gerar um mapa do porta-comprimidos.
 - **Letra manuscrita difícil** pode ser lida errado, e a IA pode confundir remédios de nome parecido. Por isso a conferência por quem lê bem é obrigatória, com a foto ao lado.
-- **Plano gratuito do Gemini e do Groq:** limites de uso por minuto (no Groq, cerca de uma foto por minuto). O Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.
+- **Plano gratuito do Gemini e do Groq:** limites de uso por minuto (no Groq, cerca de uma foto por minuto) e uso dos dados pelo provedor (veja "Para onde vai a foto"). Para uso real, seria preciso um plano pago.
 - **Farmácia Popular:** o elenco foi transcrito do PDF oficial e precisa ser atualizado quando o Ministério mudar a lista. Estar no elenco não garante estoque.
 - **Remédio com doses diferentes ao longo do dia** (ex.: insulina com 10 UI de manhã e 6 UI à noite) ainda aparece com uma única quantidade por dose.
+
+## Licença
+
+[MIT](LICENSE). Todos os dados do projeto são fictícios.

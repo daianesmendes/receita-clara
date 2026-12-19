@@ -165,7 +165,7 @@ export default function App() {
               Receita Clara
             </button>
           </div>
-          <a className="topo-link" href="./avaliacao.html">Como medimos a leitura</a>
+          <a className="topo-link" href="./avaliacao.html">Como a leitura é medida</a>
         </div>
       </header>
 
@@ -240,8 +240,9 @@ export default function App() {
       <footer className="rodape nao-imprimir">
         <div className="rodape-dentro">
           <p>
-            O Receita Clara não guarda a foto: ela é usada só para ler a receita. Nome, CPF e dados do médico não vão
-            para o cartão. Todos os exemplos usam dados fictícios.
+            O servidor do Receita Clara não guarda a foto: ela é enviada ao serviço de IA (Google ou Groq) só para ler a
+            receita. Nome, CPF e dados do médico não vão para o cartão. Nesta versão de demonstração, use apenas dados
+            fictícios.
           </p>
           <p>O Receita Clara não substitui orientação médica ou farmacêutica. Projeto do 1º Hackathon Tech Girls, Saúde Pública.</p>
         </div>

@@ -62,11 +62,11 @@ export default function Avaliacao() {
         </div>
       </header>
       <main className="avaliacao larga">
-        <h1>Como medimos a qualidade da leitura</h1>
+        <h1>Como medi a qualidade da leitura</h1>
         <p className="lead">
-          Criamos {casos.length} receitas fictícias, das fáceis às difíceis, cada uma com um gabarito: imagens geradas no
-          computador e 3 fotos de celular de receitas escritas à mão (nomes inventados). Passamos todas
-          pelo Receita Clara e conferimos, item por item, se a IA leu certo. O mais importante: quando a IA erra,
+          Montei {casos.length} receitas fictícias, das fáceis às difíceis, cada uma com um gabarito: imagens geradas no
+          computador e 3 fotos de celular de receitas escritas à mão (nomes inventados). Passei todas
+          pelo Receita Clara e conferi, item por item, se a IA leu certo. O mais importante: quando a IA erra,
           ela avisa que a leitura estava difícil? Um erro sem aviso é o pior caso.
         </p>
 
@@ -82,7 +82,10 @@ export default function Avaliacao() {
           <div className="alerta">A avaliação ainda não foi rodada.</div>
         )}
         {execucao.rodadoEm && (
-          <p className="pequeno">Rodada em {new Date(execucao.rodadoEm).toLocaleString('pt-BR')}. Erro sem aviso = a IA errou e marcou a leitura como clara, ou deixou de fora um remédio.</p>
+          <>
+            <p className="pequeno">Rodada em {new Date(execucao.rodadoEm).toLocaleString('pt-BR')}. Item = cada coisa conferida contra o gabarito: se o remédio foi encontrado, a dosagem, quantas vezes ao dia, a duração e, quando a receita pede, outros detalhes. Erro sem aviso = a IA errou e marcou a leitura como clara, ou deixou de fora um remédio.</p>
+            <p className="pequeno"><strong>Leia com contexto:</strong> a amostra é pequena. São {casos.length} receitas, e só 3 são fotos reais escritas à mão, o caso difícil de verdade no Brasil. O resultado mostra que os casos montados estão cobertos, não que a leitura é perfeita. O próximo passo é medir com receitas manuscritas reais, anonimizadas.</p>
+          </>
         )}
 
         {PODE_RODAR && (
@@ -95,7 +98,7 @@ export default function Avaliacao() {
         )}
 
         <section className="aprendizados">
-          <h2>O que a avaliação revelou (e corrigimos)</h2>
+          <h2>O que a avaliação revelou (e eu corrigi)</h2>
           <ol>
             <li>
               <strong>Remédio semanal virava diário.</strong> Na receita com "1 vez por semana" e "dia sim, dia não", o
@@ -114,7 +117,7 @@ export default function Avaliacao() {
             <li>
               <strong>Fotos reais de celular pegaram o que as imagens geradas não pegavam.</strong> A IA marcava "uso
               contínuo" sem estar escrito, leu "1 e ½ comprimido" como "meio comprimido", completou uma dosagem que não
-              estava na receita e trocou um nome escrito errado ("Alentradona") sem avisar. Ajustamos as regras: agora ela
+              estava na receita e trocou um nome escrito errado ("Alentradona") sem avisar. Ajustei as regras: agora ela
               só marca o que está escrito, avisa quando corrige um nome e marca frações escritas à mão como "confira".
             </li>
           </ol>
