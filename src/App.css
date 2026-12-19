@@ -425,3 +425,42 @@ main.inicio-cheia { max-width: none; padding: 0; }
 .cf-rotina-campos label { display: grid; gap: 6px; font-weight: 600; font-size: 16px; min-width: 0; }
 .cf-rotina-campos input { min-height: 48px; width: 100%; box-sizing: border-box; padding: 0 10px; border: 2px solid var(--tinta); border-radius: 0; font: inherit; font-size: 18px; color: var(--tinta); background: #fff; }
 .cf-rotina .link { margin-top: 10px; }
+
+/* Quantidade desenhada: quem não lê conta os desenhos */
+.qt { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.qt-meio { display: inline-block; overflow: hidden; flex: none; position: relative; }
+.qt-meio::after { content: ''; position: absolute; right: 0; top: var(--corte); bottom: var(--corte); width: 2px; background: var(--tinta); }
+.ct-ate-sinal { display: inline-flex; align-items: center; gap: 4px; flex: none; min-width: 54px; }
+.ct-ate-sinal b { font-size: 26px; font-weight: 800; font-stretch: 75%; line-height: 1; }
+
+/* Folha 2: tabela para marcar e etiquetas para recortar */
+.ct-anexo { display: grid; gap: 28px; }
+.ct-anexo h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 28px; line-height: 1.1; }
+.ct-anexo-dica { margin: 6px 0 0; font-size: 17px; }
+.ct-marcar-remedio { border-top: 2px solid var(--tinta); padding: 14px 0 4px; margin-top: 14px; }
+.ct-marcar-nome { display: flex; align-items: center; gap: 12px; font-size: 19px; margin-bottom: 10px; }
+.ct-marcar-tabela { border-collapse: collapse; margin: 0 0 10px; }
+.ct-marcar-tabela th { font-size: 14px; font-weight: 700; padding: 0 2px 4px; text-align: center; }
+.ct-marcar-tabela th[scope=row] { text-align: left; padding: 2px 10px 2px 0; font-size: 17px; white-space: nowrap; }
+.ct-marcar-hora { display: inline-flex; align-items: center; gap: 6px; }
+.ct-marcar-tabela td { padding: 2px; }
+.ct-quadrado { display: block; width: 30px; height: 30px; border: 2px solid var(--tinta); background: #fff; }
+.ct-etiquetas-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+.ct-etiqueta { border: 2px dashed var(--tinta); padding: 12px 14px; display: grid; gap: 10px; break-inside: avoid; }
+.ct-etq-topo { display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 1.2; }
+.ct-etq-horas { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 22px; font-weight: 800; font-stretch: 75%; }
+.ct-etq-horas span, .ct-etq-fim span { display: inline-flex; align-items: center; gap: 6px; }
+.ct-etq-fim { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 17px; font-weight: 600; }
+.ct-etq-fim:empty { display: none; }
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media print {
+  .ct-anexo { break-before: page; }
+  .ct-marcar-remedio, .ct-etiqueta { break-inside: avoid; }
+  .ct-quadrado { width: 26px; height: 26px; }
+}
+@media (max-width: 700px) {
+  .ct-quadrado { width: 26px; height: 26px; }
+  .ct-marcar-tabela td { padding: 1px; }
+  .ct-marcar-tabela th[scope=row] { padding-right: 6px; font-size: 16px; }
+  .ct-etiquetas-grade { grid-template-columns: 1fr; }
+}

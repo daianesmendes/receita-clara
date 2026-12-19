@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import Pilula from './Pilula'
 import Icone from './Icone'
+import Quantidade from './Quantidade'
+import { tabelaDeMarcar, emBlocos } from '../lib/marcar'
 import { descreverRemedio } from '../lib/cores'
 import { PERIODOS, periodoDe, ordemDoDia, comPreposicao, fraseDoRemedio, ritmo, horaCurta, nomeComDose } from '../lib/horarios'
 import { contaDaReceita, dadosFaltando, unidadeDoTexto } from '../lib/contaReceita'
@@ -25,19 +27,19 @@ function detalhe(med, hora, periodo) {
 // "Até quando tomar": nunca inventa duração; usa a conta da receita só quando ela fecha.
 function ateQuando(med) {
   const nome = med.nome
-  if (med.se_necessario) return { titulo: `${nome}, só quando precisar`, texto: med.instrucoes || 'Sem hora certa. Siga o que o médico explicou.' }
-  if (med.uso_continuo) return { titulo: `${nome}, uso contínuo`, texto: 'Todos os dias. Não pare sem falar com o médico.' }
+  if (med.se_necessario) return { icone: 'sos', titulo: `${nome}, só quando precisar`, texto: med.instrucoes || 'Sem hora certa. Siga o que o médico explicou.' }
+  if (med.uso_continuo) return { icone: 'sempre', titulo: `${nome}, uso contínuo`, texto: 'Todos os dias. Não pare sem falar com o médico.' }
   if (dadosFaltando(med).includes('por quantos dias') || med.perguntar_farmacia) {
-    return { titulo: `${nome}, confirmar na farmácia`, texto: 'A receita não diz por quantos dias.' }
+    return { icone: 'calendario', numero: '?', titulo: `${nome}, confirmar na farmácia`, texto: 'A receita não diz por quantos dias.' }
   }
   const conta = contaDaReceita(med)
   const dias = `${med.duracao_dias} ${med.duracao_dias === 1 ? 'dia' : 'dias'}`
   if (conta?.bate) {
     const unidade = unidadeDoTexto(med.quantidade_por_dose) || med.forma
     const nomeUnidade = { comprimido: 'comprimidos', capsula: 'cápsulas', sache: 'sachês' }[unidade] || ''
-    return { titulo: `${nome}, ${dias}`, texto: `São ${med.quantidade_receitada} ${nomeUnidade}. Tome até acabar.` }
+    return { icone: 'calendario', numero: med.duracao_dias, titulo: `${nome}, ${dias}`, texto: `São ${med.quantidade_receitada} ${nomeUnidade}. Tome até acabar.` }
   }
-  return { titulo: `${nome}, ${dias}`, texto: conta ? 'A quantidade da receita não bate com a conta: confirme na farmácia.' : `Durante ${dias}.` }
+  return { icone: 'calendario', numero: med.duracao_dias, titulo: `${nome}, ${dias}`, texto: conta ? 'A quantidade da receita não bate com a conta: confirme na farmácia.' : `Durante ${dias}.` }
 }
 
 export default function Cartao({ medicamentos, compartilhado, conferidoPor, demonstracao, rotina, onNova, onEditar, onMeMostra, onConferirRecebido }) {
@@ -59,6 +61,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
   }, [medicamentos])
 
   const quandoPrecisar = medicamentos.filter((m) => m.se_necessario)
+  const comTabela = medicamentos.map((m) => ({ med: m, tabela: tabelaDeMarcar(m) })).filter((x) => x.tabela)
   const link = useMemo(() => linkDoCartao(medicamentos, { conferidoPor, demonstracao, rotina }), [medicamentos, conferidoPor, demonstracao, rotina])
 
   const tocar = (chave, texto) => {
@@ -84,6 +87,13 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
       })
     })
     if (quandoPrecisar.length) partes.push(`Só quando precisar: ${quandoPrecisar.map((m) => m.nome).join(', ')}.`)
+    partes.push('Até quando tomar.')
+    medicamentos.forEach((m) => {
+      const a = ateQuando(m)
+      const texto = a.texto.trim().replace(/\.?$/, '.')
+      partes.push(`${a.titulo}. ${texto.charAt(0).toUpperCase()}${texto.slice(1)}`)
+    })
+    if (comTabela.length) partes.push('No papel, marque um X num quadradinho cada vez que tomar. Quando acabarem os quadradinhos, acabou o remédio.')
     partes.push('Em caso de dúvida, fale com o farmacêutico ou com o posto de saúde.')
     return partes.join(' ')
   }
@@ -108,7 +118,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
     <section className="ct-pagina">
       {compartilhado && (
         <div className="ct-aviso nao-imprimir">
-          <p>Alguém compartilhou este cartão de remédios com você. Toque em "Ouvir o cartão" para escutar.</p>
+          <p>Cartão de remédios. Toque em "Ouvir o cartão" para escutar.</p>
           {!conferidoPor && (
             <button type="button" className="botao botao-primario" onClick={onConferirRecebido}>Sou profissional de saúde: conferir agora</button>
           )}
@@ -141,7 +151,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
                   <Icone nome="som" tamanho={22} /> {falando === 'tudo' ? 'Parar' : 'Ouvir'}
                 </button>
               )}
-              <button type="button" className="link" onClick={() => setMostrarQr(true)}>Enviar para a família</button>
+              <button type="button" className="link" onClick={() => setMostrarQr(true)}>Enviar para a pessoa ou a família</button>
               <button type="button" className="link" onClick={() => gerarLembretes(medicamentos)}>Lembretes no celular</button>
             </div>
           </>
@@ -163,7 +173,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             <div className="ct-doses">
               {g.doses.map(({ hora, med }, i) => (
                 <div key={i} className="ct-dose">
-                  <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={44} rotulo={med.nome} />
+                  <Quantidade med={med} tamanho={44} />
                   <div><strong>{med.nome}</strong><br />{detalhe(med, hora, g)}</div>
                 </div>
               ))}
@@ -179,7 +189,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
             <div className="ct-doses">
               {quandoPrecisar.map((med) => (
                 <div key={med.id} className="ct-dose">
-                  <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={44} rotulo={med.nome} />
+                  <Quantidade med={med} tamanho={44} />
                   <div><strong>{med.nome}</strong><br />{detalhe(med)}</div>
                 </div>
               ))}
@@ -195,6 +205,10 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
               return (
                 <div key={med.id} className="ct-dose">
                   <Pilula forma={med.forma} formato={med.formato} cor={med.cor} tamanho={36} />
+                  <span className="ct-ate-sinal" aria-hidden="true">
+                    <Icone nome={a.icone} tamanho={30} />
+                    {a.numero && <b>{a.numero}</b>}
+                  </span>
                   <div><strong>{a.titulo}</strong><br />{a.texto}</div>
                 </div>
               )
@@ -206,6 +220,75 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
           </div>
         </div>
         <p className="ct-rodape">{rodape}</p>
+      </article>
+
+      <article className="ct ct-anexo" aria-label="Tabela para marcar e etiquetas">
+        {comTabela.length > 0 && (
+          <section className="ct-marcar">
+            <h2><Icone nome="check" tamanho={34} /> Marque um X cada vez que tomar</h2>
+            <p className="ct-anexo-dica">Um quadradinho por vez. Quando acabarem os quadradinhos, acabou o remédio.</p>
+            {comTabela.map(({ med, tabela }) => (
+              <div key={med.id} className="ct-marcar-remedio">
+                <div className="ct-marcar-nome">
+                  <Quantidade med={med} tamanho={36} />
+                  <strong>{nomeComDose(med)}</strong>
+                </div>
+                {emBlocos(tabela.dias).map((bloco, b) => (
+                  <table key={b} className="ct-marcar-tabela">
+                    <thead>
+                      <tr>
+                        <th scope="col"><span className="visualmente-oculto">Hora</span></th>
+                        {bloco.map((d) => <th key={d} scope="col">{d}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {tabela.linhas.map(({ hora, periodo }) => (
+                        <tr key={hora}>
+                          <th scope="row">
+                            <span className="ct-marcar-hora"><Icone nome={periodo.id} tamanho={26} /> {horaCurta(hora)}</span>
+                          </th>
+                          {bloco.map((d) => <td key={d}><span className="ct-quadrado" aria-label={`Dia ${d}, ${horaCurta(hora)}`} /></td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ))}
+              </div>
+            ))}
+          </section>
+        )}
+
+        <section className="ct-etiquetas">
+          <h2><Icone nome="tesoura" tamanho={34} /> Recorte e cole na caixa de cada remédio</h2>
+          <p className="ct-anexo-dica">Assim a própria caixa mostra quando tomar, mesmo sem este cartão por perto.</p>
+          <div className="ct-etiquetas-grade">
+            {medicamentos.map((med) => (
+              <div key={med.id} className="ct-etiqueta">
+                <div className="ct-etq-topo">
+                  <Quantidade med={med} tamanho={34} />
+                  <strong>{nomeComDose(med)}</strong>
+                </div>
+                <div className="ct-etq-horas">
+                  {med.se_necessario ? (
+                    <span><Icone nome="sos" tamanho={30} /> Só se precisar</span>
+                  ) : (
+                    [...med.horarios].sort((a, b) => ordemDoDia(a) - ordemDoDia(b)).map((h) => (
+                      <span key={h}><Icone nome={periodoDe(h).id} tamanho={30} /> {horaCurta(h)}</span>
+                    ))
+                  )}
+                </div>
+                <div className="ct-etq-fim">
+                  {med.uso_continuo ? (
+                    <span><Icone nome="sempre" tamanho={26} /> Todo dia</span>
+                  ) : med.duracao_dias && !med.se_necessario ? (
+                    <span><Icone nome="calendario" tamanho={26} /> {med.duracao_dias} {med.duracao_dias === 1 ? 'dia' : 'dias'}</span>
+                  ) : null}
+                  {ritmo(med) && <span>{ritmo(med)}</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </article>
 
       <section className="ct-extra nao-imprimir">
@@ -263,8 +346,12 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
       {mostrarQr && (
         <div className="modal-fundo nao-imprimir" onClick={() => setMostrarQr(false)}>
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-qr" onClick={(e) => e.stopPropagation()}>
-            <h2 id="titulo-qr">Envie para quem cuida de você</h2>
-            <p>A pessoa aponta a câmera do celular para o código e vê o mesmo cartão. Nada fica salvo em servidor: tudo está dentro do link.</p>
+            <h2 id="titulo-qr">Envie para a pessoa ou para a família</h2>
+            <p>
+              Se a pessoa tem WhatsApp, mande para ela mesma: ao abrir o link, ela toca no botão grande "Ouvir o cartão" e
+              escuta tudo, sem precisar ler e sem depender de ninguém. A família também pode apontar a câmera para o código.
+              Nada fica salvo em servidor: tudo está dentro do link.
+            </p>
             <div className="qr"><QRCodeSVG value={link} size={240} level="L" marginSize={2} /></div>
             <div className="acoes">
               <button type="button" className="botao botao-primario" onClick={copiar}>{copiado ? 'Link copiado' : 'Copiar link'}</button>

@@ -1,5 +1,14 @@
 // Ícones de traço do redesenho (redesenho/icones). Usam a cor do texto (currentColor).
 const TRACOS = {
+  tesoura: (
+    <>
+      <circle cx="10" cy="11" r="5" />
+      <circle cx="10" cy="29" r="5" />
+      <path d="M14 14l22 14M14 26l22-14" />
+    </>
+  ),
+  sempre: <path d="M20 20c-3-4-5.5-6-8.5-6a6 6 0 0 0 0 12c3 0 5.5-2 8.5-6s5.5-6 8.5-6a6 6 0 0 1 0 12c-3 0-5.5-2-8.5-6z" />,
+  calendario: <path d="M7 10h26v24H7zM7 17h26M13 6v7M27 6v7" />,
   acordar: <path d="M3 30h34M10 30a10 10 0 0 1 20 0M20 9v5M6.5 16.5l3.5 3M33.5 16.5l-3.5 3" />,
   cafe: <path d="M7 16h21v10a7 7 0 0 1-7 7h-7a7 7 0 0 1-7-7zM28 19h2a4.5 4.5 0 0 1 0 9h-2M14 5v5M21 5v5" />,
   almoco: (

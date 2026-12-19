@@ -3,6 +3,8 @@ export const falaDisponivel = typeof window !== 'undefined' && 'speechSynthesis'
 // Abreviações de receita que a voz leria errado ("8/8h" vira "oito barra oito agá").
 export function paraFala(texto) {
   return (texto || '')
+    .replace(/(\d+)\s*e\s*(?:½|1\/2)/g, '$1 e meio')
+    .replace(/½|\b1\/2\b/g, 'meio')
     .replace(/(?:de\s+)?(\d+)\s*\/\s*(\d+)\s*h(?:oras)?\b/gi, 'de $1 em $2 horas')
     .replace(/(\d+(?:,\d+)?)\s*mg\b/gi, '$1 miligramas')
     .replace(/(\d+(?:,\d+)?)\s*mcg\b/gi, '$1 microgramas')

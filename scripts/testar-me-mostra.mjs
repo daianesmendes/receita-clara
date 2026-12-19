@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { compararDemonstracao, conferirRemedio, quandoTomar, resumoDoRemedio, frequenciaSimples, explicarRemedio } from '../src/lib/meMostra.js'
 import { paraFala } from '../src/lib/fala.js'
 import { descreverRemedio } from '../src/lib/cores.js'
+import { unidadesDesenhaveis, tabelaDeMarcar } from '../src/lib/marcar.js'
 import { horasForaDaFaixa, nomeComDose, definirRotina, ajustarARotina, periodoDe, PERIODOS, ROTINA_PADRAO, rotinaEmOrdem } from '../src/lib/horarios.js'
 
 const losartana = { id: 'l', nome: 'Losartana', horarios: ['08:00', '20:00'], se_necessario: false }
@@ -127,6 +128,35 @@ teste('rotina da pessoa: acorda 8h, almoça 12h30, janta 19h, dorme 23h', () => 
   assert.equal(periodoDe('08:00').id, 'cafe')
   assert.equal(rotinaEmOrdem(rotina), true)
   assert.equal(rotinaEmOrdem({ ...rotina, janta: '11:00' }), false)
+})
+
+teste('a voz lê meio comprimido', () => {
+  assert.equal(paraFala('1 e ½ comprimido'), '1 e meio comprimido')
+  assert.equal(paraFala('½ comprimido'), 'meio comprimido')
+})
+
+teste('cartão sem leitura: quantos desenhos por dose', () => {
+  const cp = (q, forma = 'comprimido') => unidadesDesenhaveis({ forma, quantidade_por_dose: q })
+  assert.equal(cp('1 comprimido'), 1)
+  assert.equal(cp('2 comprimidos'), 2)
+  assert.equal(cp('meio comprimido'), 0.5)
+  assert.equal(cp('1 e ½ comprimido'), 1.5)
+  assert.equal(cp('1 cápsula', 'capsula'), 1)
+  assert.equal(cp('20 gotas', 'gotas'), null) // gotas continuam com número escrito
+  assert.equal(cp('6 comprimidos'), null) // muitos desenhos confundem
+  assert.equal(cp(''), null)
+})
+
+teste('cartão sem leitura: tabela para marcar com X', () => {
+  const amox = { horarios: ['22:00', '06:00', '14:00'], duracao_dias: 7 }
+  const t = tabelaDeMarcar(amox)
+  assert.equal(t.total, 21) // 3 por dia em 7 dias
+  assert.deepEqual(t.linhas.map((l) => l.hora), ['06:00', '14:00', '22:00']) // na ordem do dia
+  assert.deepEqual(tabelaDeMarcar({ horarios: ['06:00'], duracao_dias: 7, intervalo_dias: 2 }).dias, [1, 3, 5, 7]) // dia sim, dia não
+  assert.equal(tabelaDeMarcar({ horarios: ['08:00'], uso_continuo: true }), null) // sem fim: sem tabela
+  assert.equal(tabelaDeMarcar({ horarios: [], se_necessario: true, duracao_dias: 5 }), null)
+  assert.equal(tabelaDeMarcar({ horarios: ['08:00'], duracao_dias: 0 }), null) // sem duração: não inventa
+  assert.equal(tabelaDeMarcar({ horarios: ['08:00'], duracao_dias: 90 }), null) // longa demais para o papel
 })
 
 console.log(`\n${n} testes passaram`)
