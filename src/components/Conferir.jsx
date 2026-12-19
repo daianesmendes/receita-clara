@@ -63,6 +63,7 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
   const [abertos, setAbertos] = useState(() => new Set())
   const [ampliada, setAmpliada] = useState(false)
   const [rotinaMudou, setRotinaMudou] = useState(false)
+  const [rotinaAberta, setRotinaAberta] = useState(false)
   // A rotina da pessoa mudou: os horários dos remédios acompanham (veja ajustarARotina).
   const mudarRotina = (campo, valor) => {
     if (!valor) return
@@ -121,8 +122,7 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
       <div className="cf-principal">
         <h1>Confere com a receita?</h1>
         <p className="cf-lead">
-          Compare com a {previa ? 'foto' : 'receita'}. Esta etapa é para quem lê bem. Os horários são uma sugestão nossa e
-          podem mudar conforme a rotina da pessoa. Toque no desenho de cada remédio para deixá-lo parecido com o remédio
+          Compare com a {previa ? 'foto' : 'receita'}. Esta etapa é para quem lê bem. Toque no desenho de cada remédio para deixá-lo parecido com o remédio
           de verdade: quem não lê reconhece o remédio pela cor e pelo formato.
         </p>
 
@@ -138,36 +138,51 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
         )}
         {resultado.observacoes_gerais && <p className="cf-aviso">{resultado.observacoes_gerais}</p>}
 
-        <fieldset className="cf-rotina">
-          <legend>Rotina da pessoa</legend>
-          <p className="cf-conta">
-            Os horários sugeridos seguem esta rotina. Se a pessoa acorda, come ou dorme em outra hora, mude aqui: os
-            remédios de tantas em tantas horas começam quando ela acorda, e os da refeição acompanham a refeição.
-          </p>
-          <div className="cf-rotina-campos">
-            {ROTINA_CAMPOS.map(([id, rotulo]) => (
-              <label key={id}>
-                {rotulo}
-                <input type="time" step="1800" value={rotina[id]} onChange={(e) => mudarRotina(id, e.target.value)} />
-              </label>
-            ))}
-          </div>
-          {!rotinaEmOrdem(rotina) && (
-            <p className="cf-aviso">Confira a rotina: acordar, café, almoço, janta e dormir precisam estar na ordem do dia.</p>
+        <div className="cf-rotina">
+          {!rotinaAberta ? (
+            <div className="cf-rotina-resumo">
+              <p>Horários para quem acorda às {horaCurta(rotina.acordar)} e dorme às {horaCurta(rotina.cama)}.</p>
+              <button type="button" className="link" aria-expanded="false" onClick={() => setRotinaAberta(true)}>
+                Ajustar à rotina da pessoa
+              </button>
+            </div>
+          ) : (
+            <fieldset>
+              <legend>Rotina da pessoa</legend>
+              <p className="cf-conta">
+                Se a pessoa acorda, come ou dorme em outra hora, mude aqui: os remédios de tantas em tantas horas começam
+                quando ela acorda, e os da refeição acompanham a refeição.
+              </p>
+              <div className="cf-rotina-campos">
+                {ROTINA_CAMPOS.map(([id, rotulo]) => (
+                  <label key={id}>
+                    {rotulo}
+                    <input type="time" step="1800" value={rotina[id]} onChange={(e) => mudarRotina(id, e.target.value)} />
+                  </label>
+                ))}
+              </div>
+              {!rotinaEmOrdem(rotina) && (
+                <p className="cf-aviso">Confira a rotina: acordar, café, almoço, janta e dormir precisam estar na ordem do dia.</p>
+              )}
+              {rotinaMudou && rotinaEmOrdem(rotina) && (
+                <p className="cf-conta" role="status">
+                  Horários ajustados à rotina. Se a receita marca uma hora exata, corrija no remédio.
+                </p>
+              )}
+              <div className="cf-rotina-acoes">
+                {JSON.stringify(rotina) !== JSON.stringify(ROTINA_PADRAO) && (
+                  <button type="button" className="link" onClick={() => {
+                    setMeds((lista) => ajustarARotina(lista, rotina, ROTINA_PADRAO))
+                    onRotina(ROTINA_PADRAO)
+                    setRotinaMudou(false)
+                  }}>Voltar à rotina padrão</button>
+                )}
+                <button type="button" className="link" aria-expanded="true" onClick={() => setRotinaAberta(false)}
+                  disabled={!rotinaEmOrdem(rotina)}>Fechar</button>
+              </div>
+            </fieldset>
           )}
-          {rotinaMudou && rotinaEmOrdem(rotina) && (
-            <p className="cf-conta" role="status">
-              Horários ajustados à rotina. Se a receita marca uma hora exata, corrija no remédio.
-            </p>
-          )}
-          {JSON.stringify(rotina) !== JSON.stringify(ROTINA_PADRAO) && (
-            <button type="button" className="link" onClick={() => {
-              setMeds((lista) => ajustarARotina(lista, rotina, ROTINA_PADRAO))
-              onRotina(ROTINA_PADRAO)
-              setRotinaMudou(false)
-            }}>Voltar à rotina padrão</button>
-          )}
-        </fieldset>
+        </div>
 
         <ul className="cf-lista">
           {meds.map((m) => {
