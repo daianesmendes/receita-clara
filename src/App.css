@@ -485,3 +485,5 @@ main.inicio-cheia { max-width: none; padding: 0; }
 .cf-pendente { display: grid; gap: 6px; }
 .cf-pendente p { margin: 0; }
 .cf-pendente .link { justify-self: start; }
+
+.in-video { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 600; }

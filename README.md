@@ -9,6 +9,7 @@ Uma ferramenta para o **agente de saúde e o farmacêutico** garantirem que a pe
 Projeto individual para o 1º Hackathon Tech Girls · tema Saúde Pública. **Todos os dados são fictícios.**
 
 - **App no ar:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br
+- **Vídeo de 1 minuto:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/demo.mp4 (também em [`public/demo.mp4`](public/demo.mp4))
 - **Como medi a qualidade:** https://daianedasilvamendes1797419626670.1770097.meusitehostgator.com.br/avaliacao.html
 
 ---

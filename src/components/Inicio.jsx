@@ -57,6 +57,9 @@ export default function Inicio({ onImagem, onTexto, onManual, erro }) {
             <button type="button" className="link" aria-expanded={colando} onClick={() => setColando((v) => !v)}>Colar texto</button>
             <button type="button" className="link" onClick={onManual}>Digitar</button>
           </div>
+          <a className="link in-video" href="./demo.mp4" target="_blank" rel="noreferrer">
+            <Icone nome="seta" tamanho={20} /> Ver o vídeo de 1 minuto
+          </a>
           <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={escolher} />
           <input ref={galeria} type="file" accept="image/*" hidden onChange={escolher} />
           {colando && (
