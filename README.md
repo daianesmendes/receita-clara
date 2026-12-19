@@ -142,6 +142,7 @@ Ou, à mão:
 
 - **Mais fotos reais:** ampliar a avaliação com receitas escritas por outras pessoas, com outras letras.
 - **Teste com pessoas:** testado com 2 adultos em dois iPhones, que fizeram o Me Mostra sem dificuldade. Ainda não foi testado com idosos nem em Android. O próximo passo seria um piloto com idosos, incluindo quem mora sozinho, numa UBS ou farmácia, junto com o agente de saúde.
+- **Quem não lê nada, enxerga mal ou tem problema de memória** pode ter dificuldade mesmo com desenhos e símbolos: o papel ajuda a comparar ("a caixa da estrela é a linha da estrela"), mas não substitui acompanhamento. Para esse público, o que mais funciona na prática é o **porta-comprimidos semanal**, montado pelo agente de saúde ou pelo farmacêutico. O cartão e as etiquetas servem de guia para quem monta, e uma próxima versão poderia gerar um mapa do porta-comprimidos.
 - **Letra manuscrita difícil** pode ser lida errado, e a IA pode confundir remédios de nome parecido. Por isso a conferência por quem lê bem é obrigatória, com a foto ao lado.
 - **Plano gratuito do Gemini:** o Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.
 - **Farmácia Popular:** o elenco foi transcrito do PDF oficial e precisa ser atualizado quando o Ministério mudar a lista. Estar no elenco não garante estoque.
