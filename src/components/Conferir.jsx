@@ -127,6 +127,12 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
           de verdade: quem não lê reconhece o remédio pela cor e pelo formato.
         </p>
 
+        {resultado.leitura_reserva && (
+          <p className="cf-aviso">
+            O serviço principal de leitura não respondeu, então usamos uma IA reserva. Ela erra mais nomes de remédio:
+            confira cada um com a {previa ? 'foto' : 'receita'}, com atenção.
+          </p>
+        )}
         {resultado.modoDemonstracao && (
           <p className="cf-aviso">
             Modo demonstração: o serviço de leitura não respondeu agora, então mostramos uma leitura que a IA já tinha

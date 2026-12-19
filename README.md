@@ -98,8 +98,9 @@ Para cada remédio conferimos se foi encontrado, a dosagem, quantas vezes ao dia
 **O que a avaliação revelou e corrigimos:**
 1. **Remédio semanal virava diário.** Com "1 vez por semana" e "dia sim, dia não", o cartão mandava tomar todo dia, sem aviso. O app agora entende o intervalo de dias e o dia da semana, e avisa "não é todo dia".
 2. **Foto cortada.** A IA percebia o corte, mas marcava a leitura como clara ou deixava o remédio de fora. Agora qualquer dúvida derruba a confiança e o item fica destacado.
-3. **Serviço gratuito sobrecarregado.** O servidor tenta de novo sozinho. Se mesmo assim a leitura falhar, as receitas de exemplo abrem em **modo demonstração**, com uma leitura salva, para a demo nunca parar.
+3. **Serviço gratuito sobrecarregado.** O servidor tenta de novo sozinho e, se o Gemini continuar fora, passa para a **IA reserva (Groq)**. Se as duas falharem, as receitas de exemplo abrem em **modo demonstração**, com uma leitura salva, para a demo nunca parar.
 4. **Fotos reais de celular.** Elas pegaram erros que as imagens geradas não pegavam: a IA marcava "uso contínuo" sem estar escrito, leu "1 e ½ comprimido" como "meio comprimido", completou uma dosagem ausente e trocou um nome escrito errado ("Alentradona") sem avisar. As regras mudaram: ela só marca o que está escrito, avisa quando corrige um nome e trata frações escritas à mão como "confira".
+5. **IA reserva medida antes de entrar.** Passamos as 3 fotos reais pelo Groq: a letra de forma saiu perfeita (12 de 12), mas na letra cursiva e na foto torta ele trocou um nome de remédio sem avisar ("Cerevicol"). Por isso **nenhuma leitura da reserva aparece como clara**: todos os remédios vão para conferência atenta, e a tela avisa que a leitura veio da IA reserva. No plano gratuito, o Groq aceita cerca de uma leitura de foto por minuto, o que basta como reserva, mas não como IA principal.
 
 **Limite honesto:** são só 3 fotos reais, todas escritas por nós. A IA também não responde sempre igual: numa rodada, ela deixou de fora um remédio da foto cortada, e na seguinte, não. Por isso a conferência por quem lê bem continua obrigatória.
 
@@ -109,7 +110,7 @@ Para rodar de novo: `npm run dev`, abra `/avaliacao.html` e clique em "Rodar ava
 
 - **Front:** React + Vite (gera arquivos estáticos)
 - **Back:** um endpoint PHP (`api/ler-receita.php`), sem banco de dados, rodando em hospedagem compartilhada (HostGator)
-- **IA:** Google Gemini (plano gratuito do Google AI Studio), com leitura de imagem e saída estruturada em JSON Schema. O mesmo endpoint também funciona com o Claude, da Anthropic: basta trocar `provedor` no `config.php`
+- **IA:** Google Gemini (plano gratuito do Google AI Studio), com leitura de imagem e saída estruturada em JSON Schema. **IA reserva: Groq** (`qwen/qwen3.8-27b`, também gratuito), tentada automaticamente quando o Gemini falha. O mesmo endpoint também funciona com o Claude, da Anthropic: basta trocar `provedor` ou `reserva` no `config.php`
 - **No navegador:** Web Speech API (voz), `qrcode.react` (QR code), toque e arrastar com Pointer Events (dedo e mouse), canvas (reduz a foto antes de enviar), geração de .ics (lembretes), History API (Voltar)
 - **Design:** fonte Archivo, cores chapadas da faixa do dia, ícones em SVG próprios, sem emoji; áreas de toque de pelo menos 44px, foco visível, tudo usável pelo teclado e com nomes para leitor de tela; testado em 360px, 1280px e imitando o Chrome do Android. O cartão é pensado para A4.
 - **Dados:** elenco oficial da Farmácia Popular (PDF do Ministério da Saúde, atualizado em 31/08/2026) transcrito em JSON, com as dosagens (`src/data/farmacia-popular.json`)
@@ -144,6 +145,6 @@ Ou, à mão:
 - **Teste com pessoas:** testado com 2 adultos em dois iPhones, que fizeram o Me Mostra sem dificuldade. Ainda não foi testado com idosos nem em Android. O próximo passo seria um piloto com idosos, incluindo quem mora sozinho, numa UBS ou farmácia, junto com o agente de saúde.
 - **Quem não lê nada, enxerga mal ou tem problema de memória** pode ter dificuldade mesmo com desenhos e símbolos: o papel ajuda a comparar ("a caixa da estrela é a linha da estrela"), mas não substitui acompanhamento. Para esse público, o que mais funciona na prática é o **porta-comprimidos semanal**, montado pelo agente de saúde ou pelo farmacêutico. O cartão e as etiquetas servem de guia para quem monta, e uma próxima versão poderia gerar um mapa do porta-comprimidos.
 - **Letra manuscrita difícil** pode ser lida errado, e a IA pode confundir remédios de nome parecido. Por isso a conferência por quem lê bem é obrigatória, com a foto ao lado.
-- **Plano gratuito do Gemini:** o Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.
+- **Plano gratuito do Gemini e do Groq:** limites de uso por minuto (no Groq, cerca de uma foto por minuto). O Google pode usar o conteúdo enviado para melhorar os produtos dele, e há limite de pedidos por minuto. Por isso o projeto usa só dados fictícios. Para uso real, seria preciso o plano pago.
 - **Farmácia Popular:** o elenco foi transcrito do PDF oficial e precisa ser atualizado quando o Ministério mudar a lista. Estar no elenco não garante estoque.
 - **Remédio com doses diferentes ao longo do dia** (ex.: insulina com 10 UI de manhã e 6 UI à noite) ainda aparece com uma única quantidade por dose.

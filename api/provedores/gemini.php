@@ -36,7 +36,8 @@ function lerComGemini(array $config, ?array $imagem, ?string $texto): array
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 90,
+        // Com uma IA reserva configurada, desiste mais cedo para dar tempo de tentar a reserva.
+        CURLOPT_TIMEOUT => empty($config['_com_reserva']) ? 90 : 30,
         CURLOPT_CONNECTTIMEOUT => 10,
         CURLOPT_HTTPHEADER => [
             'Content-Type: application/json',
@@ -44,13 +45,14 @@ function lerComGemini(array $config, ?array $imagem, ?string $texto): array
         ],
         CURLOPT_POSTFIELDS => json_encode($corpo, JSON_UNESCAPED_UNICODE),
     ]);
-    // O plano gratuito às vezes responde "sobrecarregado" (429/5xx): tenta de novo até 3 vezes.
-    for ($tentativa = 1; $tentativa <= 3; $tentativa++) {
+    // O plano gratuito às vezes responde "sobrecarregado" (429/5xx): tenta de novo (3 vezes; 2 se houver reserva).
+    $maximo = empty($config['_com_reserva']) ? 3 : 2;
+    for ($tentativa = 1; $tentativa <= $maximo; $tentativa++) {
         $resposta = curl_exec($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         $erroRede = curl_error($ch);
         $temporario = $resposta === false || $status === 429 || $status >= 500;
-        if (!$temporario || $tentativa === 3) {
+        if (!$temporario || $tentativa === $maximo) {
             break;
         }
         usleep($tentativa * 1_500_000); // 1,5 s e depois 3 s
@@ -58,7 +60,7 @@ function lerComGemini(array $config, ?array $imagem, ?string $texto): array
 
     if ($resposta === false) {
         error_log('Receita Clara Gemini (rede): ' . $erroRede);
-        erro(504, 'conexao', 'Sem conexão com o serviço de leitura. Tente de novo.');
+        falha(504, 'conexao', 'Sem conexão com o serviço de leitura. Tente de novo.');
     }
     $dados = json_decode((string) $resposta, true) ?: [];
 
@@ -66,27 +68,27 @@ function lerComGemini(array $config, ?array $imagem, ?string $texto): array
         error_log("Receita Clara Gemini HTTP {$status}: " . ($dados['error']['message'] ?? substr((string) $resposta, 0, 300)));
         $chaveInvalida = stripos((string) ($dados['error']['message'] ?? ''), 'api key') !== false;
         match (true) {
-            $chaveInvalida => erro(500, 'configuracao', 'A chave da API do servidor é inválida.'),
-            $status === 429 => erro(503, 'ocupado', 'Muita gente usando agora. Espere um minuto e tente de novo.'),
-            in_array($status, [401, 403], true) => erro(500, 'configuracao', 'A chave da API do servidor é inválida.'),
-            $status === 404 => erro(500, 'configuracao', 'O modelo configurado no servidor não existe.'),
-            $status === 400 => erro(400, 'imagem', 'Não consegui processar essa imagem. Tente outra foto.'),
-            $status >= 500 => erro(503, 'ocupado', 'O serviço de leitura está instável. Tente de novo em instantes.'),
-            default => erro(502, 'servico', 'Falha ao ler a receita. Tente de novo.'),
+            $chaveInvalida => falha(500, 'configuracao', 'A chave da API do servidor é inválida.'),
+            $status === 429 => falha(503, 'ocupado', 'Muita gente usando agora. Espere um minuto e tente de novo.'),
+            in_array($status, [401, 403], true) => falha(500, 'configuracao', 'A chave da API do servidor é inválida.'),
+            $status === 404 => falha(500, 'configuracao', 'O modelo configurado no servidor não existe.'),
+            $status === 400 => falha(400, 'imagem', 'Não consegui processar essa imagem. Tente outra foto.'),
+            $status >= 500 => falha(503, 'ocupado', 'O serviço de leitura está instável. Tente de novo em instantes.'),
+            default => falha(502, 'servico', 'Falha ao ler a receita. Tente de novo.'),
         };
     }
 
     if (!empty($dados['promptFeedback']['blockReason']) || !empty($dados['blockReason'])) {
-        erro(422, 'recusa', 'Não consegui ler essa imagem como uma receita.');
+        falha(422, 'recusa', 'Não consegui ler essa imagem como uma receita.');
     }
 
     $candidato = $dados['candidates'][0] ?? null;
     $fim = $candidato['finishReason'] ?? 'OTHER';
     if ($fim === 'MAX_TOKENS') {
-        erro(422, 'longa', 'A receita é longa demais para ler de uma vez.');
+        falha(422, 'longa', 'A receita é longa demais para ler de uma vez.');
     }
     if ($fim !== 'STOP') {
-        erro(422, 'recusa', 'Não consegui ler essa imagem como uma receita.');
+        falha(422, 'recusa', 'Não consegui ler essa imagem como uma receita.');
     }
 
     $textoResposta = '';
@@ -97,7 +99,7 @@ function lerComGemini(array $config, ?array $imagem, ?string $texto): array
     }
     $json = json_decode($textoResposta, true);
     if (!is_array($json)) {
-        erro(502, 'servico', 'A leitura veio incompleta. Tente de novo.');
+        falha(502, 'servico', 'A leitura veio incompleta. Tente de novo.');
     }
     return $json;
 }

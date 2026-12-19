@@ -19,8 +19,10 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
 require __DIR__ . '/prompt.php';
+require __DIR__ . '/provedores/falha.php';
 require __DIR__ . '/provedores/gemini.php';
 require __DIR__ . '/provedores/claude.php';
+require __DIR__ . '/provedores/groq.php';
 
 const TAMANHO_MAXIMO_BYTES = 6_000_000;
 const TIPOS_ACEITOS = ['image/jpeg', 'image/png', 'image/webp'];
@@ -43,12 +45,15 @@ function erro(int $status, string $codigo, string $mensagem): never
 function carregarConfig(): array
 {
     $padrao = [
-        'provedor' => 'gemini',                    // 'gemini' (gratuito) ou 'claude'
+        'provedor' => 'gemini',                    // 'gemini' (gratuito), 'groq' (gratuito) ou 'claude'
+        'reserva' => 'groq',                       // IA tentada se a principal falhar; '' para desligar
         'gemini_api_key' => '',
         'gemini_modelo' => 'gemini-3.5-flash-lite',
         'gemini_raciocinio' => '',                 // '', 'low', 'medium' ou 'high' (só em modelos que aceitam)
         'anthropic_api_key' => '',
         'claude_modelo' => 'claude-opus-5-5',
+        'groq_api_key' => '',
+        'groq_modelo' => 'qwen/qwen3.8-27b',
         'limite_por_hora' => 20,
     ];
     $candidatos = [
@@ -61,7 +66,7 @@ function carregarConfig(): array
             break;
         }
     }
-    foreach (['GEMINI_API_KEY' => 'gemini_api_key', 'ANTHROPIC_API_KEY' => 'anthropic_api_key'] as $var => $campo) {
+    foreach (['GEMINI_API_KEY' => 'gemini_api_key', 'ANTHROPIC_API_KEY' => 'anthropic_api_key', 'GROQ_API_KEY' => 'groq_api_key'] as $var => $campo) {
         $env = getenv($var);
         if (is_string($env) && $env !== '') {
             $padrao[$campo] = $env;
@@ -149,6 +154,28 @@ function limparResultado(array $r): array
     ];
 }
 
+/**
+ * A IA reserva erra mais nomes de remédio em foto difícil (medido na avaliação).
+ * Por isso nenhuma leitura dela aparece como "clara": tudo vai para conferência atenta.
+ */
+function marcarLeituraReserva(array $r): array
+{
+    foreach ($r['medicamentos'] as &$m) {
+        if ($m['confianca'] === 'alta') {
+            $m['confianca'] = 'media';
+        }
+        if ($m['motivo_duvida'] === '') {
+            $m['motivo_duvida'] = 'Lido pela IA reserva: confira o nome e a dose com a foto.';
+        }
+    }
+    unset($m);
+    if ($r['legibilidade'] === 'boa') {
+        $r['legibilidade'] = 'parcial';
+    }
+    $r['leitura_reserva'] = true;
+    return $r;
+}
+
 // ---------------------------------------------------------------------------
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -156,10 +183,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 $config = carregarConfig();
-$provedor = $config['provedor'] === 'claude' ? 'claude' : 'gemini';
-if ($config[$provedor === 'claude' ? 'anthropic_api_key' : 'gemini_api_key'] === '') {
+const CHAVE_DO_PROVEDOR = ['gemini' => 'gemini_api_key', 'groq' => 'groq_api_key', 'claude' => 'anthropic_api_key'];
+// Ordem de tentativa: a IA principal e, se ela falhar, a reserva (só as que têm chave configurada).
+$provedores = array_values(array_unique(array_filter(
+    [(string) $config['provedor'], (string) $config['reserva']],
+    fn ($p) => isset(CHAVE_DO_PROVEDOR[$p]) && $config[CHAVE_DO_PROVEDOR[$p]] !== ''
+)));
+if (!$provedores) {
     erro(500, 'configuracao', 'O servidor ainda não tem a chave da API configurada.');
 }
+$config['_com_reserva'] = count($provedores) > 1;
 
 $bruto = file_get_contents('php://input', false, null, 0, TAMANHO_MAXIMO_BYTES + 1);
 if ($bruto === false || strlen($bruto) > TAMANHO_MAXIMO_BYTES) {
@@ -187,8 +220,25 @@ if (!empty($entrada['imagem'])) {
 
 verificarLimite((int) $config['limite_por_hora']);
 
-$json = $provedor === 'claude'
-    ? lerComClaude($config, $imagem, $texto)
-    : lerComGemini($config, $imagem, $texto);
-
-responder(200, ['ok' => true, 'resultado' => limparResultado($json)]);
+foreach ($provedores as $i => $provedor) {
+    try {
+        $json = match ($provedor) {
+            'claude' => lerComClaude($config, $imagem, $texto),
+            'groq' => lerComGroq($config, $imagem, $texto),
+            default => lerComGemini($config, $imagem, $texto),
+        };
+        header('X-Receita-Clara-IA: ' . $provedor); // qual IA leu (para testes; não vai para o cartão)
+        $resultado = limparResultado($json);
+        if ($i > 0) {
+            $resultado = marcarLeituraReserva($resultado);
+        }
+        responder(200, ['ok' => true, 'resultado' => $resultado]);
+    } catch (FalhaLeitura $e) {
+        error_log("Receita Clara: {$provedor} falhou ({$e->codigo})");
+        // "Não é receita" vale para qualquer IA: não adianta tentar a reserva.
+        $ultima = $i === count($provedores) - 1;
+        if ($ultima || $e->codigo === 'recusa') {
+            erro($e->status, $e->codigo, $e->getMessage());
+        }
+    }
+}

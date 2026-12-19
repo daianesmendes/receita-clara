@@ -18,7 +18,7 @@ function lerComClaude(array $config, ?array $imagem, ?string $texto): array
 {
     $autoload = dirname(__DIR__) . '/vendor/autoload.php';
     if (!is_readable($autoload)) {
-        erro(500, 'configuracao', 'Faltam as dependências do servidor (composer install).');
+        falha(500, 'configuracao', 'Faltam as dependências do servidor (composer install).');
     }
     require_once $autoload;
 
@@ -42,24 +42,24 @@ function lerComClaude(array $config, ?array $imagem, ?string $texto): array
             fallbacks: 'default',
         );
     } catch (AuthenticationException) {
-        erro(500, 'configuracao', 'A chave da API do servidor é inválida.');
+        falha(500, 'configuracao', 'A chave da API do servidor é inválida.');
     } catch (RateLimitException | OverloadedException) {
-        erro(503, 'ocupado', 'O serviço está ocupado agora. Tente de novo em alguns segundos.');
+        falha(503, 'ocupado', 'O serviço está ocupado agora. Tente de novo em alguns segundos.');
     } catch (BadRequestException $e) {
         error_log('Receita Clara Claude 400: ' . $e->getMessage());
-        erro(400, 'imagem', 'Não consegui processar essa imagem. Tente outra foto.');
+        falha(400, 'imagem', 'Não consegui processar essa imagem. Tente outra foto.');
     } catch (APIStatusException $e) {
         error_log('Receita Clara Claude: ' . $e->getMessage());
-        erro(502, 'servico', 'Falha ao ler a receita. Tente de novo.');
+        falha(502, 'servico', 'Falha ao ler a receita. Tente de novo.');
     } catch (APIConnectionException) {
-        erro(504, 'conexao', 'Sem conexão com o serviço de leitura. Tente de novo.');
+        falha(504, 'conexao', 'Sem conexão com o serviço de leitura. Tente de novo.');
     }
 
     if ($mensagem->stopReason === 'refusal') {
-        erro(422, 'recusa', 'Não consegui ler essa imagem como uma receita.');
+        falha(422, 'recusa', 'Não consegui ler essa imagem como uma receita.');
     }
     if ($mensagem->stopReason === 'max_tokens') {
-        erro(422, 'longa', 'A receita é longa demais para ler de uma vez.');
+        falha(422, 'longa', 'A receita é longa demais para ler de uma vez.');
     }
     foreach ($mensagem->content as $bloco) {
         if ($bloco->type === 'text') {
@@ -69,5 +69,5 @@ function lerComClaude(array $config, ?array $imagem, ?string $texto): array
             }
         }
     }
-    erro(502, 'servico', 'A leitura veio incompleta. Tente de novo.');
+    falha(502, 'servico', 'A leitura veio incompleta. Tente de novo.');
 }

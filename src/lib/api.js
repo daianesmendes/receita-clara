@@ -3,7 +3,7 @@ const URL_API = './api/ler-receita.php'
 export async function lerReceita(corpo) {
   let resposta
   const controle = new AbortController()
-  const limite = setTimeout(() => controle.abort(), 60_000) // o servidor tenta até 3 vezes antes de desistir
+  const limite = setTimeout(() => controle.abort(), 90_000) // o servidor tenta a IA principal e, se falhar, a reserva
   try {
     resposta = await fetch(URL_API, {
       method: 'POST',
