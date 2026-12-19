@@ -45,8 +45,8 @@ export default function Inicio({ onImagem, onTexto, onManual, erro }) {
         <h1>Me mostra como você vai tomar?</h1>
         <div className="in-hero-lado">
           <p>
-            Fotografe a receita e peça para a pessoa colocar cada remédio na hora do dia. Onde ela se confundir, você
-            explica antes de ela ir para casa.
+            Para o agente de saúde ou o farmacêutico: fotografe a receita e peça para a pessoa colocar cada remédio na hora
+            do dia. Onde ela se confundir, você explica antes de ela ir para casa.
           </p>
           {erro && <p className="cf-aviso" role="alert">{erro}</p>}
           <button type="button" className="botao botao-primario" onClick={() => camera.current.click()}>
@@ -91,9 +91,9 @@ export default function Inicio({ onImagem, onTexto, onManual, erro }) {
         <div className="in-como">
           <h2>Como funciona</h2>
           <ol>
-            <li><span className="in-num">1</span><span><strong>Quem lê bem confere</strong><br />Compare a leitura com a foto da receita.</span></li>
+            <li><span className="in-num">1</span><span><strong>O profissional confere</strong><br />Compare a leitura com a foto da receita.</span></li>
             <li><span className="in-num">2</span><span><strong>Quem vai tomar mostra</strong><br />É só tocar nos desenhos. Não precisa saber ler.</span></li>
-            <li><span className="in-num">3</span><span><strong>O cartão vai para casa</strong><br />Com os mesmos desenhos, áudio e QR code para a família.</span></li>
+            <li><span className="in-num">3</span><span><strong>O papel vai para casa</strong><br />Desenhos, quadradinhos para marcar e etiquetas para a caixa. Funciona para quem mora sozinho e não lê.</span></li>
           </ol>
         </div>
         <div className="in-exemplos">

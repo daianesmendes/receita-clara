@@ -20,7 +20,7 @@ const UNIDADES = [
 const ROTINA_CAMPOS = [['acordar', 'Acorda'], ['cafe', 'Café da manhã'], ['almoco', 'Almoço'], ['janta', 'Janta'], ['cama', 'Dorme']]
 
 const QUEM = [
-  ['familiar', 'Familiar ou cuidador'], ['farmaceutico', 'Farmacêutico'], ['agente', 'Agente de saúde ou enfermagem'],
+  ['farmaceutico', 'Farmacêutico'], ['agente', 'Agente de saúde ou enfermagem'], ['familiar', 'Familiar ou cuidador'],
   ['proprio', 'A própria pessoa'], ['ninguem', 'Ninguém ainda'],
 ]
 

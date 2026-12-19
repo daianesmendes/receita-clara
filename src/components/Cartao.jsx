@@ -126,7 +126,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
       )}
 
       {/* Quem monta o cartão é o profissional: o principal é imprimir.
-          Quem abre pelo QR code (a família) recebe "Ouvir o cartão" como principal. */}
+          Quem abre pelo link ou pelo QR code (a própria pessoa, no celular dela) recebe "Ouvir o cartão" como principal. */}
       <div className="ct-barra nao-imprimir">
         {compartilhado ? (
           <>
@@ -151,7 +151,7 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
                   <Icone nome="som" tamanho={22} /> {falando === 'tudo' ? 'Parar' : 'Ouvir'}
                 </button>
               )}
-              <button type="button" className="link" onClick={() => setMostrarQr(true)}>Enviar para a pessoa ou a família</button>
+              <button type="button" className="link" onClick={() => setMostrarQr(true)}>Enviar para o celular da pessoa</button>
               <button type="button" className="link" onClick={() => gerarLembretes(medicamentos)}>Lembretes no celular</button>
             </div>
           </>
@@ -346,11 +346,11 @@ export default function Cartao({ medicamentos, compartilhado, conferidoPor, demo
       {mostrarQr && (
         <div className="modal-fundo nao-imprimir" onClick={() => setMostrarQr(false)}>
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-qr" onClick={(e) => e.stopPropagation()}>
-            <h2 id="titulo-qr">Envie para a pessoa ou para a família</h2>
+            <h2 id="titulo-qr">Envie para o celular da pessoa</h2>
             <p>
-              Se a pessoa tem WhatsApp, mande para ela mesma: ao abrir o link, ela toca no botão grande "Ouvir o cartão" e
-              escuta tudo, sem precisar ler e sem depender de ninguém. A família também pode apontar a câmera para o código.
-              Nada fica salvo em servidor: tudo está dentro do link.
+              Mande o link pelo WhatsApp da própria pessoa: ao abrir, ela toca no botão grande "Ouvir o cartão" e escuta
+              tudo, sem precisar ler e sem depender de ninguém. Se ela não tem celular, o papel impresso já basta. Nada fica
+              salvo em servidor: tudo está dentro do link.
             </p>
             <div className="qr"><QRCodeSVG value={link} size={240} level="L" marginSize={2} /></div>
             <div className="acoes">
