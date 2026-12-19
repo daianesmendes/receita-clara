@@ -479,3 +479,9 @@ main.inicio-cheia { max-width: none; padding: 0; }
   .ct-ate { gap: 8px; }
   .ct-rodape { margin-top: 12px; font-size: 14px; }
 }
+
+/* Campo que falta preencher: destacado em amarelo, e o aviso diz qual é */
+.cf-falta { border-color: var(--tinta) !important; border-width: 3px !important; background: #FFF6D6 !important; }
+.cf-pendente { display: grid; gap: 6px; }
+.cf-pendente p { margin: 0; }
+.cf-pendente .link { justify-self: start; }

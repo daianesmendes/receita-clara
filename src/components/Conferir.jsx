@@ -199,7 +199,7 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
             const aberto = forcado || abertos.has(m.id)
             const conta = contaDaReceita(m)
             return (
-              <li key={m.id}>
+              <li key={m.id} id={`remedio-${m.id}`}>
                 <div className="cf-cabeca">
                   <button type="button" className="cf-desenho-botao" aria-label={`Mudar o desenho de ${m.nome || 'remédio'}`}
                     aria-expanded={desenhando === m.id} onClick={() => setDesenhando(desenhando === m.id ? null : m.id)}>
@@ -269,7 +269,9 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
                         {FORMAS.map(([v, r]) => <option key={v} value={v}>{r}</option>)}
                       </select>
                     </label>
-                    <label>Quanto por vez<input value={m.quantidade_por_dose} placeholder="ex.: 1 jato" onChange={(e) => alterar(m.id, 'quantidade_por_dose', e.target.value)} /></label>
+                    <label>Quanto por vez<input value={m.quantidade_por_dose} placeholder="ex.: 1 jato"
+                      className={!m.perguntar_farmacia && falta.includes('quanto usar de cada vez') ? 'cf-falta' : undefined}
+                      aria-invalid={!m.perguntar_farmacia && falta.includes('quanto usar de cada vez')} onChange={(e) => alterar(m.id, 'quantidade_por_dose', e.target.value)} /></label>
 
                     <div className="cf-largo cf-linha">
                       <label className="cf-check">
@@ -324,6 +326,8 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
                     {!m.uso_continuo && !m.se_necessario && (
                       <label>Por quantos dias
                         <input type="number" min="0" max="365" value={m.duracao_dias || ''} placeholder="ex.: 5"
+                          className={!m.perguntar_farmacia && falta.includes('por quantos dias') ? 'cf-falta' : undefined}
+                          aria-invalid={!m.perguntar_farmacia && falta.includes('por quantos dias')}
                           onChange={(e) => alterar(m.id, 'duracao_dias', Number(e.target.value) || 0)} />
                       </label>
                     )}
@@ -381,9 +385,18 @@ export default function Conferir({ resultado, previa, previaTexto, conferidoInic
         </fieldset>
 
         {pendentes.length > 0 && (
-          <p className="cf-conta" role="status">
-            Antes de continuar: complete ou marque "perguntar na farmácia" em {juntar(pendentes.map((m) => m.nome || 'remédio sem nome'))}.
-          </p>
+          <div className="cf-aviso cf-pendente" role="status">
+            <p>
+              Antes de continuar, falta:{' '}
+              {juntar(pendentes.map((m) => `${m.nome || 'remédio sem nome'} (${juntar(dadosFaltando(m))})`))}.
+              Preencha o campo destacado ou marque "O médico não definiu. Perguntar na farmácia." no remédio.
+            </p>
+            <button type="button" className="link" onClick={() => {
+              const li = document.getElementById(`remedio-${pendentes[0].id}`)
+              li?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              setTimeout(() => (li?.querySelector('.cf-falta') || li?.querySelector('input'))?.focus({ preventScroll: true }), 400)
+            }}>Ir para o remédio</button>
+          </div>
         )}
         {!valido && <p className="cf-conta" role="status">Cada remédio precisa de um nome e de pelo menos um horário.</p>}
 
